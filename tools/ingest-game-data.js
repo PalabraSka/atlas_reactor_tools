@@ -136,7 +136,6 @@
     let skippedMirrorOrInvalid = 0;
     let count4L = 0;
     let countNormal = 0;
-    let debugSamples = 0;
 
     try {
       for (const file of files) {
@@ -159,14 +158,14 @@
             continue;
           }
 
-          // Normalisation des variantes saisonnières (ex: "Christmas Cloudspire" -> "cloudspire")
-          const cleanMapName = rawMapName.replace(/^christmas\s+/i, "").toLowerCase();
+          // Retire les préfixes "PvP " et "Christmas " (ex: "PvP EvoS Labs" -> "evos", "PvP Christmas Cloudspire" -> "cloudspire")
+          const cleanMapName = rawMapName
+            .replace(/^(?:pvp|christmas)\s+/gi, "")
+            .trim()
+            .toLowerCase();
+
           const mapId = MAP_NAME_TO_ID.get(cleanMapName);
           if (!mapId) {
-            if (debugSamples < 5) {
-              console.warn("[DEBUG Unknown Map]", embed.title, embed);
-              debugSamples++;
-            }
             skippedMirrorOrInvalid++;
             continue;
           }
@@ -175,10 +174,6 @@
             /Team ([AB]) Won (\d+)-(\d+) \((\d+) turns\)/
           );
           if (!descMatch) {
-            if (debugSamples < 5) {
-              console.warn("[DEBUG Bad Description]", embed.description, embed);
-              debugSamples++;
-            }
             skippedMirrorOrInvalid++;
             continue;
           }
@@ -194,19 +189,19 @@
             }
             const nameMatch = field.name.match(/^(.+?)\s+\(([^()]+)\)$/);
             if (!nameMatch) {
-              invalidReason = `Bad slot name: "${field.name}"`;
+              invalidReason = "Bad slot name";
               return;
             }
             const [, playerId, rawCharName] = nameMatch;
 
             if (!playerId.includes("#")) {
-              invalidReason = `Bot detected: "${playerId}"`;
+              invalidReason = "Bot detected";
               return;
             }
 
             const characterId = freelancerByName.get(rawCharName.toLowerCase());
             if (!characterId) {
-              invalidReason = `Unknown freelancer: "${rawCharName}"`;
+              invalidReason = "Unknown freelancer";
               return;
             }
 
@@ -214,7 +209,7 @@
               /\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]\s*\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]/
             );
             if (!statsMatch) {
-              invalidReason = `Bad stats format: "${field.value}"`;
+              invalidReason = "Bad stats format";
               return;
             }
             const [, td, deaths, db, dmg, heal, recv] = statsMatch.map(Number);
@@ -239,13 +234,9 @@
           TEAM_B_INDICES.forEach((idx) => parseSlot(embed.fields[idx], "B"));
 
           if (invalidReason || participants.length !== 8) {
-            if (invalidReason && invalidReason.startsWith("Bot detected")) {
+            if (invalidReason === "Bot detected") {
               skippedBotOrCoop++;
             } else {
-              if (debugSamples < 5) {
-                console.warn("[DEBUG Invalid Slot]", invalidReason, embed.fields);
-                debugSamples++;
-              }
               skippedMirrorOrInvalid++;
             }
             continue;
@@ -253,10 +244,6 @@
 
           // Unicité stricte : les 8 personnages de la partie doivent être différents
           if (new Set(participants.map((p) => p.characterId)).size !== 8) {
-            if (debugSamples < 5) {
-              console.info("[DEBUG Duplicate Character]", participants.map((p) => `${p.playerId} (${p.characterId})`));
-              debugSamples++;
-            }
             skippedMirrorOrInvalid++;
             continue;
           }
@@ -270,10 +257,6 @@
             gameMode = "Normal";
             countNormal++;
           } else {
-            if (debugSamples < 5) {
-              console.info("[DEBUG Hybrid Player Count]", [...uniquePlayers]);
-              debugSamples++;
-            }
             skippedMirrorOrInvalid++;
             continue;
           }
