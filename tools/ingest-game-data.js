@@ -118,7 +118,7 @@
       announce(`Failed to load existing files: ${error.message}`, true);
     }
   }
-  async function processIngestion() {
+    async function processIngestion() {
     const files = elements.discordFile.files;
     if (!files || files.length === 0) {
       announce("Please select at least one Discord export JSON file.", true);
@@ -133,9 +133,17 @@
     let added = 0;
     let skippedDuplicate = 0;
     let skippedBotOrCoop = 0;
-    let skippedMirrorOrInvalid = 0;
     let count4L = 0;
     let countNormal = 0;
+
+    // Compteur détaillé des rejets : { raison: { count: 0, sample: "..." } }
+    const rejectionReasons = new Map();
+    const recordRejection = (reason, sample = "") => {
+      const entry = rejectionReasons.get(reason) || { count: 0, sample };
+      entry.count++;
+      if (!entry.sample && sample) entry.sample = sample;
+      rejectionReasons.set(reason, entry);
+    };
 
     try {
       for (const file of files) {
@@ -158,15 +166,17 @@
             continue;
           }
 
-          // Retire les préfixes "PvP " et "Christmas " (ex: "PvP EvoS Labs" -> "evos", "PvP Christmas Cloudspire" -> "cloudspire")
-          const cleanMapName = rawMapName
-            .replace(/^(?:pvp|christmas)\s+/gi, "")
-            .trim()
-            .toLowerCase();
+          const lowerTitle = rawMapName.toLowerCase();
+          let mapId = null;
+          for (const [mapName, id] of MAP_NAME_TO_ID.entries()) {
+            if (lowerTitle.endsWith(mapName) || lowerTitle.includes(mapName)) {
+              mapId = id;
+              break;
+            }
+          }
 
-          const mapId = MAP_NAME_TO_ID.get(cleanMapName);
           if (!mapId) {
-            skippedMirrorOrInvalid++;
+            recordRejection("Unknown map name", embed.title);
             continue;
           }
 
@@ -174,22 +184,24 @@
             /Team ([AB]) Won (\d+)-(\d+) \((\d+) turns\)/
           );
           if (!descMatch) {
-            skippedMirrorOrInvalid++;
+            recordRejection("Unrecognized result description (e.g. Draw / Tie)", embed.description || "(empty)");
             continue;
           }
           const [, winner, scoreA, scoreB, turns] = descMatch;
 
           const participants = [];
           let invalidReason = null;
+          let invalidSample = "";
 
           const parseSlot = (field, team) => {
             if (!field) {
-              invalidReason = "Missing field";
+              invalidReason = "Missing embed field";
               return;
             }
             const nameMatch = field.name.match(/^(.+?)\s+\(([^()]+)\)$/);
             if (!nameMatch) {
-              invalidReason = "Bad slot name";
+              invalidReason = "Unrecognized slot name format";
+              invalidSample = field.name;
               return;
             }
             const [, playerId, rawCharName] = nameMatch;
@@ -201,7 +213,8 @@
 
             const characterId = freelancerByName.get(rawCharName.toLowerCase());
             if (!characterId) {
-              invalidReason = "Unknown freelancer";
+              invalidReason = "Unknown freelancer name";
+              invalidSample = rawCharName;
               return;
             }
 
@@ -209,7 +222,8 @@
               /\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]\s*\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]/
             );
             if (!statsMatch) {
-              invalidReason = "Bad stats format";
+              invalidReason = "Unrecognized stats format";
+              invalidSample = field.value;
               return;
             }
             const [, td, deaths, db, dmg, heal, recv] = statsMatch.map(Number);
@@ -237,14 +251,17 @@
             if (invalidReason === "Bot detected") {
               skippedBotOrCoop++;
             } else {
-              skippedMirrorOrInvalid++;
+              recordRejection(invalidReason || "Incomplete roster (< 8 slots)", invalidSample);
             }
             continue;
           }
 
           // Unicité stricte : les 8 personnages de la partie doivent être différents
           if (new Set(participants.map((p) => p.characterId)).size !== 8) {
-            skippedMirrorOrInvalid++;
+            recordRejection(
+              "Duplicate character in match",
+              participants.map((p) => p.characterId).join(", ")
+            );
             continue;
           }
 
@@ -257,7 +274,10 @@
             gameMode = "Normal";
             countNormal++;
           } else {
-            skippedMirrorOrInvalid++;
+            recordRejection(
+              `Hybrid player count (${uniquePlayers.size} unique players)`,
+              [...uniquePlayers].join(", ")
+            );
             continue;
           }
 
@@ -302,12 +322,22 @@
 
       updateCounters();
       elements.summaryPanel.hidden = false;
+
+      let totalInvalid = 0;
+      let breakdownHtml = "";
+      for (const [reason, info] of [...rejectionReasons.entries()].sort((a, b) => b[1].count - a[1].count)) {
+        totalInvalid += info.count;
+        const sampleText = info.sample ? ` — <code>${info.sample.slice(0, 65)}</code>` : "";
+        breakdownHtml += `<li style="margin-left: 1.2rem;">↳ ${reason}: <strong>${info.count}</strong>${sampleText}</li>`;
+      }
+
       elements.statsList.innerHTML = `
         <li>New <strong>Normal</strong> matches added: <strong>${countNormal}</strong></li>
         <li>New <strong>4L</strong> matches added: <strong>${count4L}</strong></li>
         <li>Skipped (already in database): <strong>${skippedDuplicate}</strong></li>
         <li>Skipped (Bots / Coop): <strong>${skippedBotOrCoop}</strong></li>
-        <li>Skipped (Mirror characters / Custom / Invalid): <strong>${skippedMirrorOrInvalid}</strong></li>
+        <li>Skipped (Invalid / Filtered): <strong>${totalInvalid}</strong></li>
+        ${breakdownHtml}
       `;
       announce(`Ingestion complete: ${added} new matches merged.`);
     } catch (error) {
@@ -364,6 +394,10 @@
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => activateTab(tab));
   });
+
+  initAutoLoad();
+})();
+
 
   initAutoLoad();
 })();
