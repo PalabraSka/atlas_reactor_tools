@@ -11,8 +11,8 @@
     ["hexcellence", "hexcellence"]
   ]);
 
-  const TEAM_A_INDICES =;
-  const TEAM_B_INDICES =;
+  const TEAM_A_INDICES = new Array(4, 7, 10, 13);
+  const TEAM_B_INDICES = new Array(6, 9, 12, 15);
 
   const elements = {
     view: document.querySelector("#ingest-editor-view"),
@@ -90,12 +90,13 @@
 
       updateCounters();
     } catch (_) {
-      // Mode fichier local (file://) : l'utilisateur chargera manuellement si nécessaire
+      // Fallback manuel si ouvert sans serveur local
     }
   }
+
   async function loadExistingFiles(fileList) {
     if (!fileList || fileList.length === 0) return;
-    let loadedNames = [];
+    const loadedNames = [];
 
     try {
       for (const file of fileList) {
@@ -117,7 +118,6 @@
       announce(`Failed to load existing files: ${error.message}`, true);
     }
   }
-
   async function processIngestion() {
     const files = elements.discordFile.files;
     if (!files || files.length === 0) {
@@ -136,6 +136,7 @@
     let skippedMirrorOrInvalid = 0;
     let count4L = 0;
     let countNormal = 0;
+    let debugSamples = 0;
 
     try {
       for (const file of files) {
@@ -158,8 +159,14 @@
             continue;
           }
 
-          const mapId = MAP_NAME_TO_ID.get(rawMapName.toLowerCase());
+          // Normalisation des variantes saisonnières (ex: "Christmas Cloudspire" -> "cloudspire")
+          const cleanMapName = rawMapName.replace(/^christmas\s+/i, "").toLowerCase();
+          const mapId = MAP_NAME_TO_ID.get(cleanMapName);
           if (!mapId) {
+            if (debugSamples < 5) {
+              console.warn("[DEBUG Unknown Map]", embed.title, embed);
+              debugSamples++;
+            }
             skippedMirrorOrInvalid++;
             continue;
           }
@@ -168,35 +175,46 @@
             /Team ([AB]) Won (\d+)-(\d+) \((\d+) turns\)/
           );
           if (!descMatch) {
+            if (debugSamples < 5) {
+              console.warn("[DEBUG Bad Description]", embed.description, embed);
+              debugSamples++;
+            }
             skippedMirrorOrInvalid++;
             continue;
           }
           const [, winner, scoreA, scoreB, turns] = descMatch;
 
           const participants = [];
-          let invalidSlot = false;
+          let invalidReason = null;
 
           const parseSlot = (field, team) => {
             if (!field) {
-              invalidSlot = true;
+              invalidReason = "Missing field";
               return;
             }
-            const nameMatch = field.name.match(/^(.+#\d+)\s+\((.+)\)$/);
+            const nameMatch = field.name.match(/^(.+?)\s+\(([^()]+)\)$/);
             if (!nameMatch) {
-              invalidSlot = true;
+              invalidReason = `Bad slot name: "${field.name}"`;
               return;
             }
             const [, playerId, rawCharName] = nameMatch;
-            const characterId = freelancerByName.get(rawCharName.toLowerCase());
-            if (!characterId) {
-              invalidSlot = true;
+
+            if (!playerId.includes("#")) {
+              invalidReason = `Bot detected: "${playerId}"`;
               return;
             }
+
+            const characterId = freelancerByName.get(rawCharName.toLowerCase());
+            if (!characterId) {
+              invalidReason = `Unknown freelancer: "${rawCharName}"`;
+              return;
+            }
+
             const statsMatch = field.value.match(
               /\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]\s*\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]/
             );
             if (!statsMatch) {
-              invalidSlot = true;
+              invalidReason = `Bad stats format: "${field.value}"`;
               return;
             }
             const [, td, deaths, db, dmg, heal, recv] = statsMatch.map(Number);
@@ -220,12 +238,25 @@
           TEAM_A_INDICES.forEach((idx) => parseSlot(embed.fields[idx], "A"));
           TEAM_B_INDICES.forEach((idx) => parseSlot(embed.fields[idx], "B"));
 
-          if (invalidSlot || participants.length !== 8) {
-            skippedBotOrCoop++;
+          if (invalidReason || participants.length !== 8) {
+            if (invalidReason && invalidReason.startsWith("Bot detected")) {
+              skippedBotOrCoop++;
+            } else {
+              if (debugSamples < 5) {
+                console.warn("[DEBUG Invalid Slot]", invalidReason, embed.fields);
+                debugSamples++;
+              }
+              skippedMirrorOrInvalid++;
+            }
             continue;
           }
 
+          // Unicité stricte : les 8 personnages de la partie doivent être différents
           if (new Set(participants.map((p) => p.characterId)).size !== 8) {
+            if (debugSamples < 5) {
+              console.info("[DEBUG Duplicate Character]", participants.map((p) => `${p.playerId} (${p.characterId})`));
+              debugSamples++;
+            }
             skippedMirrorOrInvalid++;
             continue;
           }
@@ -239,6 +270,10 @@
             gameMode = "Normal";
             countNormal++;
           } else {
+            if (debugSamples < 5) {
+              console.info("[DEBUG Hybrid Player Count]", [...uniquePlayers]);
+              debugSamples++;
+            }
             skippedMirrorOrInvalid++;
             continue;
           }
@@ -312,6 +347,40 @@
   elements.runButton.addEventListener("click", processIngestion);
   elements.downloadMatches.addEventListener("click", () => downloadJson(mergedMatches, "matches.json"));
   elements.downloadPlayers.addEventListener("click", () => downloadJson(mergedPlayers, "players.json"));
+
+  // Gestion de la navigation entre les 3 onglets
+  const tabs = Array.from(document.querySelectorAll(".editor-tab"));
+  const views = Array.from(document.querySelectorAll(".editor-view"));
+  const contextLabel = document.querySelector("#editor-context");
+
+  const CONTEXT_TITLES = {
+    "map-editor-view": 'MAP EDITOR <span class="version">V1</span>',
+    "freelancer-editor-view": 'FREELANCER EDITOR <span class="version">V1</span>',
+    "ingest-editor-view": 'MATCH INGESTION <span class="version">V1</span>'
+  };
+
+  function activateTab(selectedTab) {
+    const targetId = selectedTab.getAttribute("aria-controls");
+
+    tabs.forEach((tab) => {
+      const isSelected = tab === selectedTab;
+      tab.classList.toggle("is-active", isSelected);
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+    });
+
+    views.forEach((view) => {
+      view.hidden = view.id !== targetId;
+    });
+
+    if (contextLabel && CONTEXT_TITLES[targetId]) {
+      contextLabel.innerHTML = CONTEXT_TITLES[targetId];
+    }
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => activateTab(tab));
+  });
 
   initAutoLoad();
 })();
