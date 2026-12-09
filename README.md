@@ -4,7 +4,7 @@ Tools for the game Atlas Reactor.
 
 ## Freelancer data
 
-The freelancer roster is stored in `data/freelancers.json`. Each entry includes an ID, name, portrait path, role, affiliation ID, hit points, and health/damage/survival/difficulty hints (ratings from 1 to 10). Roles are `Firepower`, `Frontline`, or `Support`; trust IDs, names, and images are listed in `data/trusts.json`. Unfilled values are `null`; ability data is kept separately from the freelancer records.
+The freelancer roster is stored in `data/freelancers.json`. Each entry includes an ID, name, portrait path, role, affiliation ID, hit points, and health/damage/survival/difficulty hints (ratings from 1 to 10). Missing hint values default to `1`; other unfilled values are `null`. Roles are `Firepower`, `Frontline`, or `Support`; trust IDs, names, and images are listed in `data/trusts.json`. Ability data is kept separately from the freelancer records.
 
 Open `tools/tools.html` through a local web server and choose the **Freelancer editor** tab; it loads both data files automatically. Browsers block pages opened as `file://` from reading other local files, so use **Load JSON** to select both files in that case. Export the finished freelancer JSON and replace the source file with the downloaded copy.
 

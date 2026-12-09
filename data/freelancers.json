@@ -8,7 +8,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "aurora",
@@ -17,7 +17,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "blackburn",
@@ -26,7 +26,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "brynn",
@@ -35,7 +35,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "celeste",
@@ -44,7 +44,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "dr-finn",
@@ -53,7 +53,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "elle",
@@ -62,7 +62,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "garrison",
@@ -71,7 +71,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "gremolitions-inc",
@@ -80,7 +80,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "grey",
@@ -89,7 +89,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "helio",
@@ -98,7 +98,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "isadora",
@@ -107,7 +107,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "juno",
@@ -116,7 +116,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "kaigin",
@@ -125,7 +125,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "khita",
@@ -134,7 +134,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "lex",
@@ -143,7 +143,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "lockwood",
@@ -152,7 +152,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "magnus",
@@ -161,7 +161,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "meridian",
@@ -170,7 +170,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "nev",
@@ -179,7 +179,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "nix",
@@ -188,7 +188,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "orion",
@@ -197,7 +197,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "oz",
@@ -206,7 +206,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "phaedra",
@@ -215,7 +215,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "pup",
@@ -224,7 +224,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "quark",
@@ -233,7 +233,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "rampart",
@@ -242,7 +242,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "rask",
@@ -251,7 +251,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "su-ren",
@@ -260,7 +260,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "titus",
@@ -269,7 +269,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "tol-ren",
@@ -278,7 +278,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "vonn",
@@ -287,7 +287,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     },
     {
       "id": "zuki",
@@ -296,7 +296,7 @@
       "role": null,
       "affiliation": null,
       "hitPoints": null,
-      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
     }
   ]
 }

@@ -57,10 +57,10 @@
     return value;
   }
 
-  function nullableHint(value, label) {
-    if (value === null || value === "") return null;
+  function hintValue(value, label) {
+    if (value === null || value === undefined || value === "") return 1;
     if (!Number.isInteger(value) || value < 1 || value > 10) {
-      throw new Error(`${label} must be a whole number from 1 to 10 or null.`);
+      throw new Error(`${label} must be a whole number from 1 to 10.`);
     }
     return value;
   }
@@ -128,14 +128,10 @@
       if (typeof record.image !== "string" || !record.image.trim()) {
         throw new Error(`${label} needs an image path.`);
       }
-      if (!record.hints || typeof record.hints !== "object" || Array.isArray(record.hints)) {
-        throw new Error(`${label} needs a hints object.`);
+      const recordHints = record.hints === null || record.hints === undefined ? {} : record.hints;
+      if (typeof recordHints !== "object" || Array.isArray(recordHints)) {
+        throw new Error(`${label} hints must be an object.`);
       }
-      HINTS.forEach((hint) => {
-        if (!Object.prototype.hasOwnProperty.call(record.hints, hint)) {
-          throw new Error(`${label} is missing the "${hint}" hint.`);
-        }
-      });
 
       return {
         id,
@@ -146,7 +142,7 @@
         hitPoints: nullableNumber(record.hitPoints, `${label} hit points`),
         hints: Object.fromEntries(HINTS.map((hint) => [
           hint,
-          nullableHint(record.hints[hint], `${label} ${hint} hint`)
+          hintValue(recordHints[hint], `${label} ${hint} hint`)
         ]))
       };
     });
@@ -241,47 +237,20 @@
     slider.min = "1";
     slider.max = "10";
     slider.step = "1";
-    slider.value = String(record.hints[hint] === null ? 1 : record.hints[hint]);
-    slider.disabled = record.hints[hint] === null;
+    slider.value = String(record.hints[hint]);
     slider.setAttribute("aria-label", `${record.name} ${hint} hint`);
 
-    const controls = document.createElement("span");
-    controls.className = "hint-slider-controls";
     const value = document.createElement("output");
     value.htmlFor = sliderId;
-    value.textContent = record.hints[hint] === null ? "Not set" : String(record.hints[hint]);
-    const toggle = document.createElement("button");
-    toggle.className = "hint-toggle-button";
-    toggle.type = "button";
-    controls.append(value, toggle);
-
-    function updateToggle() {
-      const isSet = record.hints[hint] !== null;
-      toggle.textContent = isSet ? "Clear" : "Set";
-      toggle.setAttribute("aria-label", `${isSet ? "Clear" : "Set"} ${hint} hint for ${record.name}`);
-    }
+    value.textContent = String(record.hints[hint]);
 
     slider.addEventListener("input", () => {
       const rating = Number(slider.value);
       record.hints[hint] = rating;
       value.textContent = String(rating);
-      updateToggle();
     });
-    toggle.addEventListener("click", () => {
-      if (record.hints[hint] === null) {
-        record.hints[hint] = Number(slider.value);
-        slider.disabled = false;
-        value.textContent = String(record.hints[hint]);
-      } else {
-        record.hints[hint] = null;
-        slider.disabled = true;
-        value.textContent = "Not set";
-      }
-      updateToggle();
-    });
-    updateToggle();
 
-    header.append(caption, controls);
+    header.append(caption, value);
     field.append(header, slider);
     return field;
   }
