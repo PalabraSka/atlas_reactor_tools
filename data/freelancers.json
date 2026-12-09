@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "freelancers": [
+    {
+      "id": "asana",
+      "name": "Asana",
+      "image": "assets/freelancers/Asana-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "image": "assets/freelancers/Aurora-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "blackburn",
+      "name": "Blackburn",
+      "image": "assets/freelancers/Blackburn-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "brynn",
+      "name": "Brynn",
+      "image": "assets/freelancers/Brynn-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "image": "assets/freelancers/Celeste-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "dr-finn",
+      "name": "Dr. Finn",
+      "image": "assets/freelancers/Dr._Finn-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "elle",
+      "name": "Elle",
+      "image": "assets/freelancers/Elle-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "garrison",
+      "name": "Garrison",
+      "image": "assets/freelancers/Garrison-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "gremolitions-inc",
+      "name": "Gremolitions Inc.",
+      "image": "assets/freelancers/Gremolitions_Inc.-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "image": "assets/freelancers/Grey-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "helio",
+      "name": "Helio",
+      "image": "assets/freelancers/Helio-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "isadora",
+      "name": "Isadora",
+      "image": "assets/freelancers/Isadora-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "juno",
+      "name": "Juno",
+      "image": "assets/freelancers/Juno-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "kaigin",
+      "name": "Kaigin",
+      "image": "assets/freelancers/Kaigin-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "khita",
+      "name": "Khita",
+      "image": "assets/freelancers/Khita-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "lex",
+      "name": "Lex",
+      "image": "assets/freelancers/Lex-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "lockwood",
+      "name": "Lockwood",
+      "image": "assets/freelancers/Lockwood-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "magnus",
+      "name": "Magnus",
+      "image": "assets/freelancers/Magnus-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian",
+      "image": "assets/freelancers/Meridian-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "nev",
+      "name": "Nev",
+      "image": "assets/freelancers/Nev-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "nix",
+      "name": "Nix",
+      "image": "assets/freelancers/Nix-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "image": "assets/freelancers/Orion-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "oz",
+      "name": "Oz",
+      "image": "assets/freelancers/Oz-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "phaedra",
+      "name": "Phaedra",
+      "image": "assets/freelancers/Phaedra-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "pup",
+      "name": "PuP",
+      "image": "assets/freelancers/PuP-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "quark",
+      "name": "Quark",
+      "image": "assets/freelancers/Quark-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "rampart",
+      "name": "Rampart",
+      "image": "assets/freelancers/Rampart-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "rask",
+      "name": "Rask",
+      "image": "assets/freelancers/Rask-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "su-ren",
+      "name": "Su-Ren",
+      "image": "assets/freelancers/Su-Ren-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "titus",
+      "name": "Titus",
+      "image": "assets/freelancers/Titus-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "tol-ren",
+      "name": "Tol-Ren",
+      "image": "assets/freelancers/Tol-Ren-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "vonn",
+      "name": "Vonn",
+      "image": "assets/freelancers/Vonn-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    },
+    {
+      "id": "zuki",
+      "name": "Zuki",
+      "image": "assets/freelancers/Zuki-Game_Portrait.webp",
+      "role": null,
+      "affiliation": null,
+      "hitPoints": null,
+      "hints": { "health": null, "damage": null, "survival": null, "difficulty": null }
+    }
+  ]
+}

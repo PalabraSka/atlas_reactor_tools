@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "trusts": [
+    {
+      "id": "evos",
+      "name": "Evos",
+      "image": "assets/trusts/TrustIcon_evos.webp"
+    },
+    {
+      "id": "helio-corps",
+      "name": "Helio Corps",
+      "image": "assets/trusts/TrustIcon_helioCorps.webp"
+    },
+    {
+      "id": "hyperbotics",
+      "name": "Hyperbotics",
+      "image": "assets/trusts/TrustIcon_Hyperbotics.webp"
+    },
+    {
+      "id": "omni",
+      "name": "Omni",
+      "image": "assets/trusts/TrustIcon_omni.webp"
+    },
+    {
+      "id": "wildcard",
+      "name": "Wildcard",
+      "image": "assets/trusts/TrustIcon_Wildcard.webp"
+    }
+  ]
+}

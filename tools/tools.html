@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101511">
+    <title>Atlas Reactor — Tool Editors</title>
+    <link rel="stylesheet" href="tools.css">
+    <script src="tools.js" defer></script>
+    <script src="freelancer-editor.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="Atlas Reactor tools home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ATLAS <span class="brand-muted">REACTOR</span></span>
+      </a>
+      <span class="topbar-label" id="editor-context">MAP EDITOR <span class="version">V1</span></span>
+    </header>
+
+    <main class="workspace">
+      <nav class="editor-tabs" role="tablist" aria-label="Editor type">
+        <button class="editor-tab is-active" id="map-editor-tab" type="button" role="tab"
+          aria-selected="true" aria-controls="map-editor-view" tabindex="0">
+          <span class="editor-tab-index" aria-hidden="true">01</span>Map editor
+        </button>
+        <button class="editor-tab" id="freelancer-editor-tab" type="button" role="tab"
+          aria-selected="false" aria-controls="freelancer-editor-view" tabindex="-1">
+          <span class="editor-tab-index" aria-hidden="true">02</span>Freelancer editor
+        </button>
+      </nav>
+
+      <section id="map-editor-view" class="editor-view" role="tabpanel" aria-labelledby="map-editor-tab" tabindex="0">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">BATTLEFIELD TOOLKIT / 01</p>
+          <h1>Map editor</h1>
+          <p class="subtitle">Lay out terrain, place power-ups, and shape the battlefield.</p>
+        </div>
+        <div class="file-actions">
+          <button class="button button-secondary" id="import-button" type="button">Import JSON</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+          <button class="button button-primary" id="export-button" type="button">
+            <span aria-hidden="true">↓</span> Export JSON
+          </button>
+        </div>
+      </section>
+
+      <section class="map-settings panel" aria-label="Map settings">
+        <label class="field map-name-field">
+          <span class="field-label">MAP NAME</span>
+          <input id="map-name" type="text" value="Untitled map" maxlength="80">
+        </label>
+        <div class="dimension-fields">
+          <label class="field">
+            <span class="field-label">WIDTH</span>
+            <input id="map-width" type="number" min="1" max="40" value="12">
+          </label>
+          <span class="dimension-separator" aria-hidden="true">×</span>
+          <label class="field">
+            <span class="field-label">HEIGHT</span>
+            <input id="map-height" type="number" min="1" max="40" value="10">
+          </label>
+          <button class="button button-secondary resize-button" id="resize-button" type="button">Resize map</button>
+        </div>
+      </section>
+
+      <section class="map-images panel" aria-label="Map images">
+        <div class="asset-header">
+          <div>
+            <p class="eyebrow">MAP ASSETS</p>
+            <h2>Images</h2>
+          </div>
+          <p>Images are previewed while editing; place them in <code>data/images/</code> to load them again later.</p>
+        </div>
+        <div class="asset-grid">
+          <section class="image-asset" aria-label="Editor background image">
+            <div class="image-asset-heading">
+              <div><h3>Editor background</h3><p>Displayed beneath the tile grid</p></div>
+              <span class="asset-tag">REFERENCE</span>
+            </div>
+            <div class="image-preview background-preview" id="background-preview">
+              <span>No background image</span>
+            </div>
+            <div class="image-asset-controls">
+              <div class="upload-actions">
+                <button class="button button-secondary" id="background-upload-button" type="button">Import background</button>
+                <input id="background-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                <button class="button button-quiet" id="background-clear-button" type="button" disabled>Remove</button>
+              </div>
+              <label class="opacity-control" for="background-opacity">
+                <span>OPACITY</span>
+                <input id="background-opacity" type="range" min="10" max="100" value="55">
+                <output id="background-opacity-value" for="background-opacity">55%</output>
+              </label>
+            </div>
+          </section>
+          <section class="image-asset" aria-label="Map-list cover image">
+            <div class="image-asset-heading">
+              <div><h3>Map-list image</h3><p>Saved with the map as its card artwork</p></div>
+              <span class="asset-tag">THUMBNAIL</span>
+            </div>
+            <div class="image-preview thumbnail-preview" id="thumbnail-preview">
+              <span>No map-list image</span>
+            </div>
+            <div class="image-asset-controls thumbnail-controls">
+              <div class="upload-actions">
+                <button class="button button-secondary" id="thumbnail-upload-button" type="button">Choose image</button>
+                <input id="thumbnail-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                <button class="button button-quiet" id="thumbnail-clear-button" type="button" disabled>Remove</button>
+              </div>
+              <span class="asset-note">Up to 5 MB · PNG, JPG, WebP, GIF</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="editor-layout">
+        <aside class="tool-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PAINT TOOLS</p>
+              <h2>Terrain</h2>
+            </div>
+            <span class="heading-index">01</span>
+          </div>
+          <div class="tool-list" id="tile-tools" role="radiogroup" aria-label="Tile type">
+            <button class="tile-tool is-selected" type="button" role="radio" aria-checked="true" data-tile="normal">
+              <span class="swatch swatch-normal" aria-hidden="true"></span><span>Normal</span><kbd>1</kbd>
+            </button>
+            <button class="tile-tool" type="button" role="radio" aria-checked="false" data-tile="wall">
+              <span class="swatch swatch-wall" aria-hidden="true"></span><span>Wall</span><kbd>2</kbd>
+            </button>
+            <button class="tile-tool" type="button" role="radio" aria-checked="false" data-tile="semiWall">
+              <span class="swatch swatch-semi" aria-hidden="true"></span><span>Semi-wall</span><kbd>3</kbd>
+            </button>
+            <button class="tile-tool" type="button" role="radio" aria-checked="false" data-tile="bush">
+              <span class="swatch swatch-bush" aria-hidden="true"></span><span>Bush</span><kbd>4</kbd>
+            </button>
+          </div>
+
+          <div class="section-divider"></div>
+          <div class="subsection-heading">
+            <h3>Power-up pad</h3>
+            <span class="swatch swatch-pad" aria-hidden="true"></span>
+          </div>
+          <label class="field power-field">
+            <span class="field-label">POWER-UP TYPE</span>
+            <select id="power-type">
+              <option value="might">Might</option>
+              <option value="heal">Heal</option>
+              <option value="energy">Energy</option>
+              <option value="haste">Haste</option>
+              <option value="xRay">X-Ray vision</option>
+              <option value="carousel">Carousel</option>
+            </select>
+          </label>
+          <button class="tile-tool power-tool" type="button" role="radio" aria-checked="false" data-tile="powerup">
+            <span class="power-icon" aria-hidden="true">✦</span><span>Place pad</span><kbd>5</kbd>
+          </button>
+          <p class="tool-hint">Choose a pad type, then click tiles to paint. Carousel starts with Might.</p>
+
+          <div class="section-divider"></div>
+          <div class="panel-heading cover-heading">
+            <div>
+              <p class="eyebrow">EDGE DETAIL</p>
+              <h2>Half cover</h2>
+            </div>
+            <span class="heading-index">02</span>
+          </div>
+          <button class="cover-toggle" id="cover-toggle" type="button" aria-pressed="false">
+            <span class="cover-icon" aria-hidden="true"></span>
+            <span><strong>Place cover</strong><small>Toggle shared edges</small></span>
+            <kbd>C</kbd>
+          </button>
+          <p class="tool-hint">Cover sits between tiles. Turn this on, then click an inner tile edge.</p>
+          <div class="legend">
+            <span><i class="legend-cover" aria-hidden="true"></i> Half cover</span>
+            <span><i class="legend-pad" aria-hidden="true">✦</i> Power-up</span>
+          </div>
+        </aside>
+
+        <section class="map-panel panel" aria-label="Map canvas">
+          <div class="canvas-toolbar">
+            <div class="canvas-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              <strong id="canvas-map-name">Untitled map</strong>
+              <span class="canvas-dimensions" id="canvas-dimensions">12 × 10</span>
+            </div>
+            <p class="canvas-help" id="canvas-help">Click or drag to paint tiles</p>
+          </div>
+          <div class="canvas-scroll" id="canvas-scroll">
+            <div class="map-grid" id="map-grid" role="grid" aria-label="Editable map grid"></div>
+          </div>
+          <div class="canvas-footer">
+            <span><kbd>Click + drag</kbd> paint tiles</span>
+            <span><kbd>Edge click</kbd> toggle cover</span>
+            <span id="tile-count">120 tiles</span>
+          </div>
+        </section>
+      </section>
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="freelancer-editor-view" class="editor-view" role="tabpanel"
+        aria-labelledby="freelancer-editor-tab" tabindex="0" hidden>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">ROSTER DATABASE / 02</p>
+            <h1>Freelancer editor</h1>
+            <p class="subtitle">Edit roster details and export the complete freelancer list.</p>
+          </div>
+          <div class="file-actions">
+            <button class="button button-secondary" id="freelancer-import-button" type="button">Load JSON</button>
+            <input id="freelancer-import-file" type="file" accept=".json,application/json" multiple hidden>
+            <button class="button button-primary" id="freelancer-export-button" type="button" disabled>
+              <span aria-hidden="true">↓</span> Export JSON
+            </button>
+          </div>
+        </section>
+
+        <section class="freelancer-data panel" aria-label="Freelancer records">
+          <div class="asset-header">
+            <div>
+              <p class="eyebrow">FREELANCER DATA</p>
+              <h2><span id="freelancer-record-count">0</span> records</h2>
+            </div>
+            <p>The editor loads freelancer and trust data automatically when served locally. Export edits and replace <code>data/freelancers.json</code> with the download. Ability data remains separate.</p>
+          </div>
+          <div class="freelancer-editor-controls">
+            <label class="field freelancer-search-field">
+              <span class="field-label">SEARCH ROSTER</span>
+              <input id="freelancer-editor-search" type="search" placeholder="Search by freelancer name..." autocomplete="off" disabled>
+            </label>
+            <p id="freelancer-editor-results" aria-live="polite">Loading freelancer and trust data...</p>
+          </div>
+          <p class="freelancer-editor-empty" id="freelancer-editor-empty">
+            No roster loaded yet. If the default data does not load automatically, use <strong>Load JSON</strong> to select both <code>data/freelancers.json</code> and <code>data/trusts.json</code>.
+          </p>
+          <div class="freelancer-editor-list" id="freelancer-editor-list"></div>
+        </section>
+        <p class="status-message" id="freelancer-editor-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>
