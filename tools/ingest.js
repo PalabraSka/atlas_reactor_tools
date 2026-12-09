@@ -1,190 +1,248 @@
-const fs = require('fs');
+"use strict";
 
-// Chemins des fichiers
-const EXPORT_FILE = './discord_export.json';
-const FREELANCERS_FILE = './freelancers.json';
-const MAPS_FILE = './maps.json';
-const MATCHES_FILE = './matches.json';
-const PLAYERS_FILE = './players.json';
+(() => {
+  const MAP_NAME_TO_ID = new Map([
+    ["oblivion", "oblivion"],
+    ["flyway freighter", "flyway"],
+    ["cloudspire", "cloudspire"],
+    ["hyperforge", "hyperforge"],
+    ["omni reactor core", "omni"],
+    ["evos labs", "evos"],
+    ["hexcellence", "hexcellence"]
+  ]);
 
-// 1. Chargement des référentiels
-const freelancersData = JSON.parse(fs.readFileSync(FREELANCERS_FILE, 'utf8'));
-const freelancerByName = new Map(
-  freelancersData.freelancers.map(f => [f.name.toLowerCase(), f.id])
-);
+  const TEAM_A_INDICES =;
+  const TEAM_B_INDICES =;
 
-const mapsData = JSON.parse(fs.readFileSync(MAPS_FILE, 'utf8'));
-const mapByName = new Map(
-  mapsData.maps.map(m => [m.name.toLowerCase(), m.id])
-);
+  const elements = {
+    view: document.querySelector("#ingest-view"),
+    discordFiles: document.querySelector("#discord-export-file"),
+    matchesFile: document.querySelector("#existing-matches-file"),
+    playersFile: document.querySelector("#existing-players-file"),
+    runButton: document.querySelector("#run-ingest-button"),
+    downloadMatches: document.querySelector("#download-matches-button"),
+    downloadPlayers: document.querySelector("#download-players-button"),
+    status: document.querySelector("#ingest-status"),
+    statsList: document.querySelector("#ingest-stats-list")
+  };
 
-// Chargement de la base existante (ou initialisation)
-const matches = fs.existsSync(MATCHES_FILE)
-  ? JSON.parse(fs.readFileSync(MATCHES_FILE, 'utf8'))
-  : {};
+  if (!elements.view) return;
 
-const players = fs.existsSync(PLAYERS_FILE)
-  ? JSON.parse(fs.readFileSync(PLAYERS_FILE, 'utf8'))
-  : {};
+  let mergedMatches = {};
+  let mergedPlayers = {};
 
-// 2. Lecture du nouvel export Discord
-const discordExport = JSON.parse(fs.readFileSync(EXPORT_FILE, 'utf8'));
-
-let addedCount = 0;
-let skippedCount = 0;
-
-// Index des champs dans l'embed Discord : Team A (4, 7, 10, 13) | Team B (6, 9, 12, 15)
-const TEAM_A_INDICES =;
-const TEAM_B_INDICES =;
-
-for (const msg of discordExport.messages) {
-  // Ignorer si déjà importé ou si pas d'embed
-  if (matches[msg.id] || !msg.embeds || msg.embeds.length === 0) {
-    skippedCount++;
-    continue;
+  function setStatus(message, isError = false) {
+    elements.status.textContent = message;
+    elements.status.classList.toggle("is-error", isError);
   }
 
-  const embed = msg.embeds[0];
-  if (!embed.title || !embed.title.startsWith('Game Result for ')) {
-    skippedCount++;
-    continue;
+  function downloadJson(data, filename) {
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // Exclure les parties Coop
-  const rawMapName = embed.title.replace('Game Result for ', '').trim();
-  if (rawMapName.toLowerCase().startsWith('coop')) {
-    skippedCount++;
-    continue;
+  async function loadFreelancerMap() {
+    const response = await fetch("../data/freelancers.json");
+    if (!response.ok) {
+      throw new Error("Could not load ../data/freelancers.json");
+    }
+    const data = await response.json();
+    return new Map(data.freelancers.map((f) => [f.name.toLowerCase(), f.id]));
   }
 
-  const mapId = mapByName.get(rawMapName.toLowerCase());
-  if (!mapId) {
-    console.warn(`[Map inconnue] "${rawMapName}" (Message ${msg.id}) -> ignoré`);
-    skippedCount++;
-    continue;
-  }
-
-  // Parsing du résultat : "Team B Won 3-4 (20 turns)"
-  const descMatch = embed.description.match(/Team ([AB]) Won (\d+)-(\d+) \((\d+) turns\)/);
-  if (!descMatch) {
-    skippedCount++;
-    continue;
-  }
-  const [, winner, scoreA, scoreB, turns] = descMatch;
-
-  // Parsing des 8 participants
-  const participants = [];
-  let isInvalidMatch = false;
-
-  const parseSlot = (field, team) => {
-    if (!field) {
-      isInvalidMatch = true;
+  async function processIngestion() {
+    const exportFileList = elements.discordFiles.files;
+    if (!exportFileList || exportFileList.length === 0) {
+      setStatus("Please select at least one Discord export JSON file.", true);
       return;
     }
 
-    // Format attendu : "zheneq#412 (Celeste)"
-    const nameMatch = field.name.match(/^(.+#\d+)\s+\((.+)\)$/);
-    if (!nameMatch) {
-      isInvalidMatch = true; // Pas de #tag = Bot
-      return;
-    }
+    try {
+      setStatus("Loading reference data and processing logs...");
+      const freelancerByName = await loadFreelancerMap();
 
-    const [, playerId, rawCharName] = nameMatch;
-    const characterId = freelancerByName.get(rawCharName.toLowerCase());
-    if (!characterId) {
-      console.warn(`[Personnage inconnu] "${rawCharName}" (Message ${msg.id}) -> ignoré`);
-      isInvalidMatch = true;
-      return;
-    }
+      // Charger les fichiers existants si fournis
+      mergedMatches = elements.matchesFile.files[0]
+        ? JSON.parse(await elements.matchesFile.files[0].text())
+        : {};
+      mergedPlayers = elements.playersFile.files[0]
+        ? JSON.parse(await elements.playersFile.files[0].text())
+        : {};
 
-    // Format stats : "**[ 3 : 0 : 3 ] [ 485 : 0 : 194 ]**"
-    const statsMatch = field.value.match(/\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]\s*\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]/);
-    if (!statsMatch) {
-      isInvalidMatch = true;
-      return;
-    }
+      let added = 0;
+      let skippedDuplicate = 0;
+      let skippedBotOrCoop = 0;
+      let skippedMirrorOrInvalid = 0;
+      let count4L = 0;
+      let countNormal = 0;
 
-    const [, td, deaths, db, dmg, heal, recv] = statsMatch.map(Number);
+      for (const file of exportFileList) {
+        const exportData = JSON.parse(await file.text());
+        const messages = exportData.messages || [];
 
-    participants.push({
-      playerId,
-      team,
-      characterId,
-      won: team === winner,
-      stats: {
-        takedowns: td,
-        deaths,
-        deathblows: db,
-        damage: dmg,
-        healing: heal,
-        received: recv
+        for (const msg of messages) {
+          if (mergedMatches[msg.id]) {
+            skippedDuplicate++;
+            continue;
+          }
+
+          if (!msg.embeds || msg.embeds.length === 0) continue;
+          const embed = msg.embeds[0];
+          if (!embed.title || !embed.title.startsWith("Game Result for ")) continue;
+
+          const rawMapName = embed.title.replace("Game Result for ", "").trim();
+          if (rawMapName.toLowerCase().startsWith("coop")) {
+            skippedBotOrCoop++;
+            continue;
+          }
+
+          const mapId = MAP_NAME_TO_ID.get(rawMapName.toLowerCase());
+          if (!mapId) {
+            skippedMirrorOrInvalid++;
+            continue;
+          }
+
+          const descMatch = (embed.description || "").match(/Team ([AB]) Won (\d+)-(\d+) \((\d+) turns\)/);
+          if (!descMatch) {
+            skippedMirrorOrInvalid++;
+            continue;
+          }
+          const [, winner, scoreA, scoreB, turns] = descMatch;
+
+          const participants = [];
+          let invalidSlot = false;
+
+          const parseSlot = (field, team) => {
+            if (!field) {
+              invalidSlot = true;
+              return;
+            }
+            const nameMatch = field.name.match(/^(.+#\d+)\s+\((.+)\)$/);
+            if (!nameMatch) {
+              invalidSlot = true; // Bot détecté
+              return;
+            }
+            const [, playerId, rawCharName] = nameMatch;
+            const characterId = freelancerByName.get(rawCharName.toLowerCase());
+            if (!characterId) {
+              invalidSlot = true;
+              return;
+            }
+            const statsMatch = field.value.match(/\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]\s*\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]/);
+            if (!statsMatch) {
+              invalidSlot = true;
+              return;
+            }
+            const [, td, deaths, db, dmg, heal, recv] = statsMatch.map(Number);
+
+            participants.push({
+              playerId,
+              team,
+              characterId,
+              won: team === winner,
+              stats: {
+                takedowns: td,
+                deaths,
+                deathblows: db,
+                damage: dmg,
+                healing: heal,
+                received: recv
+              }
+            });
+          };
+
+          TEAM_A_INDICES.forEach((idx) => parseSlot(embed.fields[idx], "A"));
+          TEAM_B_INDICES.forEach((idx) => parseSlot(embed.fields[idx], "B"));
+
+          if (invalidSlot || participants.length !== 8) {
+            skippedBotOrCoop++;
+            continue;
+          }
+
+          // Rejeter les doublons de personnages dans la partie
+          if (new Set(participants.map((p) => p.characterId)).size !== 8) {
+            skippedMirrorOrInvalid++;
+            continue;
+          }
+
+          // Détection 4L vs Normal
+          const uniquePlayers = new Set(participants.map((p) => p.playerId));
+          let gameMode;
+          if (uniquePlayers.size === 2) {
+            gameMode = "4L";
+            count4L++;
+          } else if (uniquePlayers.size === 8) {
+            gameMode = "Normal";
+            countNormal++;
+          } else {
+            skippedMirrorOrInvalid++;
+            continue;
+          }
+
+          // Mise à jour des joueurs
+          for (const pId of uniquePlayers) {
+            if (!mergedPlayers[pId]) {
+              const [name, tag] = pId.split("#");
+              mergedPlayers[pId] = {
+                id: pId,
+                name,
+                tag,
+                firstSeen: msg.timestamp,
+                lastSeen: msg.timestamp
+              };
+            } else {
+              if (msg.timestamp < mergedPlayers[pId].firstSeen) mergedPlayers[pId].firstSeen = msg.timestamp;
+              if (msg.timestamp > mergedPlayers[pId].lastSeen) mergedPlayers[pId].lastSeen = msg.timestamp;
+            }
+          }
+
+          const footerParts = (embed.footer?.text || "").split(" - ");
+          mergedMatches[msg.id] = {
+            id: msg.id,
+            timestamp: msg.timestamp,
+            mapId,
+            gameMode,
+            server: footerParts[0] || null,
+            version: footerParts[1] || null,
+            winner,
+            scoreA: Number(scoreA),
+            scoreB: Number(scoreB),
+            turns: Number(turns),
+            participants
+          };
+
+          added++;
+        }
       }
-    });
-  };
 
-  TEAM_A_INDICES.forEach(idx => parseSlot(embed.fields[idx], 'A'));
-  TEAM_B_INDICES.forEach(idx => parseSlot(embed.fields[idx], 'B'));
+      const totalMatches = Object.keys(mergedMatches).length;
+      const totalPlayers = Object.keys(mergedPlayers).length;
 
-  if (isInvalidMatch || participants.length !== 8) {
-    skippedCount++;
-    continue;
-  }
+      setStatus(`Done! Added ${added} new matches (${totalMatches} total matches, ${totalPlayers} total players).`);
+      elements.statsList.innerHTML = `
+        <li>New Normal matches: <strong>${countNormal}</strong></li>
+        <li>New 4L matches: <strong>${count4L}</strong></li>
+        <li>Skipped (already in DB): <strong>${skippedDuplicate}</strong></li>
+        <li>Skipped (Bots / Coop): <strong>${skippedBotOrCoop}</strong></li>
+        <li>Skipped (Mirror / Custom / Invalid): <strong>${skippedMirrorOrInvalid}</strong></li>
+      `;
 
-  // RÈGLE : Rejeter si un personnage apparaît plus d'une fois dans la partie
-  const uniqueCharacters = new Set(participants.map(p => p.characterId));
-  if (uniqueCharacters.size !== 8) {
-    skippedCount++;
-    continue;
-  }
-
-  // Détection du mode de jeu : 4L (2 joueurs uniques) vs Normal (8 joueurs uniques)
-  const uniquePlayers = new Set(participants.map(p => p.playerId));
-  let gameMode;
-  if (uniquePlayers.size === 2) {
-    gameMode = '4L';
-  } else if (uniquePlayers.size === 8) {
-    gameMode = 'Normal';
-  } else {
-    // Rejeter les parties asymétriques ou hybrides (ex: 3v3 ou mélange)
-    skippedCount++;
-    continue;
-  }
-
-  // Enregistrement / mise à jour des joueurs dans players.json
-  for (const pId of uniquePlayers) {
-    if (!players[pId]) {
-      const [name, tag] = pId.split('#');
-      players[pId] = {
-        id: pId,
-        name,
-        tag,
-        firstSeen: msg.timestamp
-      };
+      elements.downloadMatches.disabled = totalMatches === 0;
+      elements.downloadPlayers.disabled = totalPlayers === 0;
+    } catch (error) {
+      setStatus(`Ingestion failed: ${error.message}`, true);
     }
-    players[pId].lastSeen = msg.timestamp;
   }
 
-  // Enregistrement du match
-  const footerParts = (embed.footer?.text || '').split(' - ');
-  matches[msg.id] = {
-    id: msg.id,
-    timestamp: msg.timestamp,
-    mapId,
-    gameMode,
-    server: footerParts[0] || null,
-    version: footerParts[1] || null,
-    winner,
-    scoreA: Number(scoreA),
-    scoreB: Number(scoreB),
-    turns: Number(turns),
-    participants
-  };
-
-  addedCount++;
-}
-
-// 3. Sauvegarde
-fs.writeFileSync(MATCHES_FILE, JSON.stringify(matches, null, 2));
-fs.writeFileSync(PLAYERS_FILE, JSON.stringify(players, null, 2));
-
-console.log(`Terminé ! ${addedCount} matchs valides ajoutés, ${skippedCount} ignorés.`);
+  elements.runButton.addEventListener("click", processIngestion);
+  elements.downloadMatches.addEventListener("click", () => downloadJson(mergedMatches, "matches.json"));
+  elements.downloadPlayers.addEventListener("click", () => downloadJson(mergedPlayers, "players.json"));
+})();
