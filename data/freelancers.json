@@ -5,298 +5,463 @@
       "id": "asana",
       "name": "Asana",
       "image": "assets/freelancers/Asana-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "wildcard",
+      "hitPoints": 165,
+      "hints": {
+        "health": 6,
+        "damage": 4,
+        "survival": 10,
+        "difficulty": 5
+      }
     },
     {
       "id": "aurora",
       "name": "Aurora",
       "image": "assets/freelancers/Aurora-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "omni",
+      "hitPoints": 160,
+      "hints": {
+        "health": 5,
+        "damage": 2,
+        "survival": 6,
+        "difficulty": 2
+      }
     },
     {
       "id": "blackburn",
       "name": "Blackburn",
       "image": "assets/freelancers/Blackburn-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "hyperbotics",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 8,
+        "survival": 5,
+        "difficulty": 1
+      }
     },
     {
       "id": "brynn",
       "name": "Brynn",
       "image": "assets/freelancers/Brynn-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "hyperbotics",
+      "hitPoints": 195,
+      "hints": {
+        "health": 6,
+        "damage": 3,
+        "survival": 6,
+        "difficulty": 3
+      }
     },
     {
       "id": "celeste",
       "name": "Celeste",
       "image": "assets/freelancers/Celeste-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "helio-corps",
+      "hitPoints": 120,
+      "hints": {
+        "health": 3,
+        "damage": 7,
+        "survival": 6,
+        "difficulty": 8
+      }
     },
     {
       "id": "dr-finn",
       "name": "Dr. Finn",
       "image": "assets/freelancers/Dr._Finn-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "evos",
+      "hitPoints": 165,
+      "hints": {
+        "health": 6,
+        "damage": 4,
+        "survival": 5,
+        "difficulty": 5
+      }
     },
     {
       "id": "elle",
       "name": "Elle",
       "image": "assets/freelancers/Elle-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "omni",
+      "hitPoints": 150,
+      "hints": {
+        "health": 4,
+        "damage": 9,
+        "survival": 4,
+        "difficulty": 5
+      }
     },
     {
       "id": "garrison",
       "name": "Garrison",
       "image": "assets/freelancers/Garrison-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "hyperbotics",
+      "hitPoints": 190,
+      "hints": {
+        "health": 9,
+        "damage": 6,
+        "survival": 7,
+        "difficulty": 2
+      }
     },
     {
       "id": "gremolitions-inc",
       "name": "Gremolitions Inc.",
       "image": "assets/freelancers/Gremolitions_Inc.-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "evos",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 9,
+        "survival": 4,
+        "difficulty": 3
+      }
     },
     {
       "id": "grey",
       "name": "Grey",
       "image": "assets/freelancers/Grey-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "wildcard",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 7,
+        "survival": 5,
+        "difficulty": 5
+      }
     },
     {
       "id": "helio",
       "name": "Helio",
       "image": "assets/freelancers/Helio-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "helio-corps",
+      "hitPoints": 160,
+      "hints": {
+        "health": 6,
+        "damage": 4,
+        "survival": 5,
+        "difficulty": 5
+      }
     },
     {
       "id": "isadora",
       "name": "Isadora",
       "image": "assets/freelancers/Isadora-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "evos",
+      "hitPoints": 80,
+      "hints": {
+        "health": 8,
+        "damage": 5,
+        "survival": 7,
+        "difficulty": 9
+      }
     },
     {
       "id": "juno",
       "name": "Juno",
       "image": "assets/freelancers/Juno-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "omni",
+      "hitPoints": 150,
+      "hints": {
+        "health": 3,
+        "damage": 8,
+        "survival": 5,
+        "difficulty": 3
+      }
     },
     {
       "id": "kaigin",
       "name": "Kaigin",
       "image": "assets/freelancers/Kaigin-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "wildcard",
+      "hitPoints": 130,
+      "hints": {
+        "health": 4,
+        "damage": 7,
+        "survival": 3,
+        "difficulty": 8
+      }
     },
     {
       "id": "khita",
       "name": "Khita",
       "image": "assets/freelancers/Khita-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "helio-corps",
+      "hitPoints": 130,
+      "hints": {
+        "health": 6,
+        "damage": 3,
+        "survival": 6,
+        "difficulty": 3
+      }
     },
     {
       "id": "lex",
       "name": "Lex",
       "image": "assets/freelancers/Lex-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "hyperbotics",
+      "hitPoints": 145,
+      "hints": {
+        "health": 4,
+        "damage": 7,
+        "survival": 5,
+        "difficulty": 6
+      }
     },
     {
       "id": "lockwood",
       "name": "Lockwood",
       "image": "assets/freelancers/Lockwood-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "helio-corps",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 9,
+        "survival": 8,
+        "difficulty": 2
+      }
     },
     {
       "id": "magnus",
       "name": "Magnus",
       "image": "assets/freelancers/Magnus-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "evos",
+      "hitPoints": 200,
+      "hints": {
+        "health": 10,
+        "damage": 5,
+        "survival": 7,
+        "difficulty": 5
+      }
     },
     {
       "id": "meridian",
       "name": "Meridian",
       "image": "assets/freelancers/Meridian-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "hyperbotics",
+      "hitPoints": 180,
+      "hints": {
+        "health": 6,
+        "damage": 7,
+        "survival": 5,
+        "difficulty": 3
+      }
     },
     {
       "id": "nev",
       "name": "Nev",
       "image": "assets/freelancers/Nev-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "evos",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 8,
+        "survival": 6,
+        "difficulty": 4
+      }
     },
     {
       "id": "nix",
       "name": "Nix",
       "image": "assets/freelancers/Nix-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "evos",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 10,
+        "survival": 4,
+        "difficulty": 4
+      }
     },
     {
       "id": "orion",
       "name": "Orion",
       "image": "assets/freelancers/Orion-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "omni",
+      "hitPoints": 170,
+      "hints": {
+        "health": 6,
+        "damage": 5,
+        "survival": 5,
+        "difficulty": 8
+      }
     },
     {
       "id": "oz",
       "name": "Oz",
       "image": "assets/freelancers/Oz-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "hyperbotics",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 8,
+        "survival": 6,
+        "difficulty": 8
+      }
     },
     {
       "id": "phaedra",
       "name": "Phaedra",
       "image": "assets/freelancers/Phaedra-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "evos",
+      "hitPoints": 180,
+      "hints": {
+        "health": 8,
+        "damage": 4,
+        "survival": 8,
+        "difficulty": 3
+      }
     },
     {
       "id": "pup",
       "name": "PuP",
       "image": "assets/freelancers/PuP-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "helio-corps",
+      "hitPoints": 160,
+      "hints": {
+        "health": 6,
+        "damage": 8,
+        "survival": 6,
+        "difficulty": 6
+      }
     },
     {
       "id": "quark",
       "name": "Quark",
       "image": "assets/freelancers/Quark-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "wildcard",
+      "hitPoints": 130,
+      "hints": {
+        "health": 6,
+        "damage": 1,
+        "survival": 6,
+        "difficulty": 7
+      }
     },
     {
       "id": "rampart",
       "name": "Rampart",
       "image": "assets/freelancers/Rampart-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "helio-corps",
+      "hitPoints": 200,
+      "hints": {
+        "health": 10,
+        "damage": 3,
+        "survival": 8,
+        "difficulty": 8
+      }
     },
     {
       "id": "rask",
       "name": "Rask",
       "image": "assets/freelancers/Rask-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "evos",
+      "hitPoints": 200,
+      "hints": {
+        "health": 8,
+        "damage": 4,
+        "survival": 8,
+        "difficulty": 4
+      }
     },
     {
       "id": "su-ren",
       "name": "Su-Ren",
       "image": "assets/freelancers/Su-Ren-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Support",
+      "affiliation": "omni",
+      "hitPoints": 140,
+      "hints": {
+        "health": 5,
+        "damage": 2,
+        "survival": 8,
+        "difficulty": 6
+      }
     },
     {
       "id": "titus",
       "name": "Titus",
       "image": "assets/freelancers/Titus-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Frontline",
+      "affiliation": "helio-corps",
+      "hitPoints": 200,
+      "hints": {
+        "health": 10,
+        "damage": 5,
+        "survival": 6,
+        "difficulty": 3
+      }
     },
     {
       "id": "tol-ren",
       "name": "Tol-Ren",
       "image": "assets/freelancers/Tol-Ren-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "omni",
+      "hitPoints": 145,
+      "hints": {
+        "health": 6,
+        "damage": 7,
+        "survival": 5,
+        "difficulty": 2
+      }
     },
     {
       "id": "vonn",
       "name": "Vonn",
       "image": "assets/freelancers/Vonn-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "hyperbotics",
+      "hitPoints": 135,
+      "hints": {
+        "health": 3,
+        "damage": 8,
+        "survival": 6,
+        "difficulty": 4
+      }
     },
     {
       "id": "zuki",
       "name": "Zuki",
       "image": "assets/freelancers/Zuki-Game_Portrait.webp",
-      "role": null,
-      "affiliation": null,
-      "hitPoints": null,
-      "hints": { "health": 1, "damage": 1, "survival": 1, "difficulty": 1 }
+      "role": "Firepower",
+      "affiliation": "helio-corps",
+      "hitPoints": 120,
+      "hints": {
+        "health": 2,
+        "damage": 9,
+        "survival": 3,
+        "difficulty": 8
+      }
     }
   ]
 }
