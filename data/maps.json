@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "maps": [
+    {
+      "id": "oblivion",
+      "name": "Oblivion",
+      "thumbnail": "assets/maps/Oblivion-Thumbnail.webp",
+      "background": "assets/maps/Oblivion-Background.webp",
+      "topologyFile": "data/topography/oblivion.json"
+    },
+    {
+      "id": "flyway",
+      "name": "Flyway Freighter",
+      "thumbnail": "assets/maps/Flyway_Freighter-Thumbnail.webp",
+      "background": "assets/maps/Flyway_Freighter-Background.webp",
+      "topologyFile": "data/topography/flyway.json"
+    },
+    {
+      "id": "cloudspire",
+      "name": "Cloudspire",
+      "thumbnail": "assets/maps/Cloudspire-Thumbnail.webp",
+      "background": "assets/maps/Cloudspire-Background.webp",
+      "topologyFile": "data/topography/cloudspire.json"
+    },
+    {
+      "id": "hyperforge",
+      "name": "Hyperforge",
+      "thumbnail": "assets/maps/Hyperforge-Thumbnail.webp",
+      "background": "assets/maps/Hyperforge-Background.webp",
+      "topologyFile": "data/topography/hyperforge.json"
+    },
+    {
+      "id": "omni",
+      "name": "Omni Reactor Core",
+      "thumbnail": "assets/maps/Omni_Reactor_Core-Thumbnail.webp",
+      "background": "assets/maps/Omni_Reactor_Core-Background.webp",
+      "topologyFile": "data/topography/omni.json"
+    },
+    {
+      "id": "evos",
+      "name": "EvoS Labs",
+      "thumbnail": "assets/maps/EvoS_Labs-Thumbnail.webp",
+      "background": "assets/maps/EvoS_Labs-Background.webp",
+      "topologyFile": "data/topography/evos.json"
+    },
+    {
+      "id": "hexcellence",
+      "name": "Hexcellence",
+      "thumbnail": "assets/maps/Hexcellence-Thumbnail.webp",
+      "background": "assets/maps/Hexcellence-Background.webp",
+      "topologyFile": "data/topography/hexcellence.json"
+    }
+  ]
+}
