@@ -44,8 +44,8 @@
       "topologyFile": "data/topography/evos.json"
     },
     {
-      "id": "hexcellence",
-      "name": "Hexcellence",
+      "id": "hexcelence",
+      "name": "Hexcelence",
       "thumbnail": "assets/maps/Hexcellence-Thumbnail.webp",
       "background": "assets/maps/Hexcellence-Background.webp",
       "topologyFile": "data/topography/hexcellence.json"
