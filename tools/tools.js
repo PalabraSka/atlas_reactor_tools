@@ -8,7 +8,7 @@
     ["hyperforge", "hyperforge"],
     ["omni reactor core", "omni"],
     ["evos labs", "evos"],
-    ["hexcellence", "hexcellence"]
+    ["hexcelence", "hexcelence"]
   ]);
 
   const TEAM_A_INDICES = new Array(4, 7, 10, 13);
