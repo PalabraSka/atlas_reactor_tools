@@ -118,7 +118,7 @@
       announce(`Failed to load existing files: ${error.message}`, true);
     }
   }
-    async function processIngestion() {
+  async function processIngestion() {
     const files = elements.discordFile.files;
     if (!files || files.length === 0) {
       announce("Please select at least one Discord export JSON file.", true);
@@ -136,7 +136,6 @@
     let count4L = 0;
     let countNormal = 0;
 
-    // Compteur détaillé des rejets : { raison: { count: 0, sample: "..." } }
     const rejectionReasons = new Map();
     const recordRejection = (reason, sample = "") => {
       const entry = rejectionReasons.get(reason) || { count: 0, sample };
@@ -256,7 +255,6 @@
             continue;
           }
 
-          // Unicité stricte : les 8 personnages de la partie doivent être différents
           if (new Set(participants.map((p) => p.characterId)).size !== 8) {
             recordRejection(
               "Duplicate character in match",
@@ -361,7 +359,6 @@
   elements.downloadMatches.addEventListener("click", () => downloadJson(mergedMatches, "matches.json"));
   elements.downloadPlayers.addEventListener("click", () => downloadJson(mergedPlayers, "players.json"));
 
-  // Gestion de la navigation entre les 3 onglets
   const tabs = Array.from(document.querySelectorAll(".editor-tab"));
   const views = Array.from(document.querySelectorAll(".editor-view"));
   const contextLabel = document.querySelector("#editor-context");
@@ -394,10 +391,6 @@
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => activateTab(tab));
   });
-
-  initAutoLoad();
-})();
-
 
   initAutoLoad();
 })();
