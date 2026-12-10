@@ -4,10 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101511">
-    <meta name="description" content="Normal game statistics and player performance for an Atlas Reactor freelancer.">
+    <meta name="description" content="Game statistics and player performance for an Atlas Reactor freelancer.">
     <title>Freelancer Stats | Atlas Reactor Tools</title>
     <link rel="stylesheet" href="style.css">
     <script src="game-data-loader.js" defer></script>
+    <script src="game-mode.js" defer></script>
     <script src="freelancer.js" defer></script>
   </head>
   <body>
@@ -16,7 +17,13 @@
         <span class="brand-mark" aria-hidden="true">A</span>
         <span>ATLAS <span class="brand-muted">REACTOR</span></span>
       </a>
-      <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span>TACTICAL OPERATIONS</span>
+      <div class="topbar-actions">
+        <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span>TACTICAL OPERATIONS</span>
+        <div class="game-mode-switch" role="group" aria-label="Game mode">
+          <button class="game-mode-button" type="button" data-game-mode="Normal" aria-pressed="true">Normal</button>
+          <button class="game-mode-button" type="button" data-game-mode="4L" aria-pressed="false">4 Lancers</button>
+        </div>
+      </div>
     </header>
 
     <main class="workspace">
@@ -53,7 +60,7 @@
                 <span class="profile-portrait-fallback" id="profile-image-fallback" aria-hidden="true" hidden></span>
               </div>
               <div>
-                <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>NORMAL MATCH PROFILE</p>
+                <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span id="profile-mode-label">NORMAL MATCH PROFILE</span></p>
                 <h1 id="profile-name"></h1>
                 <p class="subtitle" id="profile-details"></p>
               </div>
@@ -132,7 +139,7 @@
               </div>
               <p class="results-count" id="map-count"></p>
             </div>
-            <p class="section-note">Win rate and pick rate for this freelancer on each map. Pick rate is based on all Normal games played on that map.</p>
+            <p class="section-note" id="map-section-note">Win rate and pick rate for this freelancer on each map. Pick rate is based on all Normal games played on that map.</p>
             <div class="stats-scroll">
               <table class="player-table">
                 <thead>
@@ -157,7 +164,7 @@
               </div>
               <p class="results-count" id="qualified-player-count"></p>
             </div>
-            <p class="section-note">Players with at least 20 Normal games on this freelancer. Select a column heading to sort.</p>
+            <p class="section-note" id="player-section-note">Players with at least 20 Normal games on this freelancer. Select a column heading to sort.</p>
             <div class="player-toolbar">
               <label class="search-box player-search-box">
                 <span class="visually-hidden">Filter players</span>
@@ -187,7 +194,7 @@
 
       <footer class="page-footer">
         <span>ATLAS REACTOR TOOLKIT</span>
-        <span>NORMAL GAME STATS <span class="footer-divider">/</span> V1</span>
+        <span id="footer-mode-label">NORMAL GAME STATS <span class="footer-divider">/</span> V1</span>
       </footer>
     </main>
   </body>

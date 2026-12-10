@@ -61,6 +61,12 @@ button, input { font: inherit; }
 .topbar-label, .eyebrow, .total-label, .nav-soon, .page-footer { font-family: "DM Mono", monospace; }
 .topbar-label { display: flex; align-items: center; gap: 8px; color: #a4b0a7; font-size: 9px; letter-spacing: .1em; }
 .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px #c4f26b60; }
+.topbar-actions { display: flex; align-items: center; gap: 18px; }
+.game-mode-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid #303c33; border-radius: 4px; background: #141b16; }
+.game-mode-button { padding: 5px 9px; border: 0; border-radius: 2px; background: transparent; color: #89968c; font: 9px "DM Mono", monospace; cursor: pointer; }
+.game-mode-button:hover { color: var(--text); }
+.game-mode-button.is-selected { background: #283426; color: var(--green); }
+.game-mode-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
 .workspace { width: min(1440px, 100%); margin: 0 auto; padding: 27px 32px 32px; }
 .tool-nav { display: flex; gap: 5px; padding-bottom: 23px; border-bottom: 1px solid #29342c; }
@@ -236,7 +242,9 @@ kbd { padding: 2px 5px; border: 1px solid #3a463d; border-radius: 3px; color: #7
 
 @media (max-width: 560px) {
   .topbar { height: 58px; padding: 0 16px; }
-  .topbar-label { font-size: 8px; }
+  .topbar-label { display: none; }
+  .topbar-actions { gap: 8px; }
+  .game-mode-button { padding: 5px 7px; font-size: 8px; }
   .workspace { padding: 15px 13px 25px; }
   .tool-nav { gap: 2px; padding-bottom: 17px; overflow-x: auto; }
   .nav-item { min-height: 36px; gap: 6px; padding: 0 9px; font-size: 10px; white-space: nowrap; }

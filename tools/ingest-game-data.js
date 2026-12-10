@@ -16,7 +16,7 @@
   const FREELANCER_NAME_ALIASES = new Map([
     ["nev:3", "nev"]
   ]);
-  const MAX_GAME_SHARD_BYTES = 50 * 1024 * 1024;
+  const MAX_GAME_SHARD_BYTES = 50 * 1000 * 1000;
 
   const elements = {
     view: document.querySelector("#ingest-editor-view"),
@@ -105,7 +105,7 @@
     const filenames = shards.map((_, index) => `games-${String(index + 1).padStart(3, "0")}.json`);
     shards.forEach((content, index) => triggerDownload(content, filenames[index]));
     triggerDownload(JSON.stringify({ schemaVersion: 1, files: filenames }, null, 2), "index.json");
-    announce(`Exported ${shards.length} game shards and index.json. Place all downloads in data/games/. Allow multiple downloads if prompted.`);
+    announce(`Exported ${shards.length} game shards (maximum 50 MB each) and index.json. Place all downloads in data/games/. Allow multiple downloads if prompted.`);
   }
 
   async function initAutoLoad() {

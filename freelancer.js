@@ -12,6 +12,12 @@
   const content = document.querySelector("#profile-content");
   const playerRows = document.querySelector("#player-rows");
   const playerCount = document.querySelector("#qualified-player-count");
+  const mapSectionNote = document.querySelector("#map-section-note");
+  const playerSectionNote = document.querySelector("#player-section-note");
+  const profileModeLabel = document.querySelector("#profile-mode-label");
+  const footerModeLabel = document.querySelector("#footer-mode-label");
+  const profileImage = document.querySelector("#profile-image");
+  const profileImageFallback = document.querySelector("#profile-image-fallback");
   const filteredPlayerCount = document.querySelector("#filtered-player-count");
   const playerSearch = document.querySelector("#player-search");
   const playerEmptyState = document.querySelector("#player-empty-state");
@@ -20,6 +26,8 @@
   const playerSortButtons = [...document.querySelectorAll(".player-sort-button")];
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const freelancerId = new URLSearchParams(window.location.search).get("id");
+  let selectedGameMode = window.atlasGameMode.current();
+  let loadedProfileData = null;
   const averageFormatter = new Intl.NumberFormat("en-US", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1
@@ -113,7 +121,7 @@
     element.title = `Average for other ${role} freelancers: ${formatAverage(average)}`;
   }
 
-  function summarizeGames(games, freelancers, maps, selectedFreelancerId) {
+  function summarizeGames(games, freelancers, maps, selectedFreelancerId, gameMode) {
     const freelancerStats = new Map(freelancers.map((freelancer) => [
       freelancer.id,
       {
@@ -130,30 +138,30 @@
     const playerStats = new Map();
     const playerFreelancerStats = new Map();
     const combatFields = ["takedowns", "deaths", "deathblows", "damage", "healing", "received"];
-    let normalGameCount = 0;
+    let gameCount = 0;
 
     Object.values(games).forEach((game) => {
-      if (game.gameMode !== "Normal") return;
+      if (game.gameMode !== gameMode) return;
       if (!Array.isArray(game.participants)) {
-        throw new Error(`Normal game ${game.id || "(unknown)"} has no participant list.`);
+        throw new Error(`${window.atlasGameMode.label(gameMode)} game ${game.id || "(unknown)"} has no participant list.`);
       }
       const mapRecord = mapStats.get(game.mapId);
       if (!mapRecord) {
-        throw new Error(`Normal game ${game.id || "(unknown)"} references unknown map "${game.mapId}".`);
+        throw new Error(`${window.atlasGameMode.label(gameMode)} game ${game.id || "(unknown)"} references unknown map "${game.mapId}".`);
       }
       if (!Number.isFinite(game.turns) || game.turns <= 0) {
-        throw new Error(`Normal game ${game.id || "(unknown)"} has invalid turn data.`);
+        throw new Error(`${window.atlasGameMode.label(gameMode)} game ${game.id || "(unknown)"} has invalid turn data.`);
       }
 
-      normalGameCount++;
+      gameCount++;
       mapRecord.games++;
       game.participants.forEach((participant) => {
         const freelancerRecord = freelancerStats.get(participant.characterId);
         if (!freelancerRecord || !participant.playerId || typeof participant.won !== "boolean") {
-          throw new Error(`Normal game ${game.id || "(unknown)"} contains invalid participant data.`);
+          throw new Error(`${window.atlasGameMode.label(gameMode)} game ${game.id || "(unknown)"} contains invalid participant data.`);
         }
         if (!participant.stats || combatFields.some((field) => !Number.isFinite(participant.stats[field]))) {
-          throw new Error(`Normal game ${game.id || "(unknown)"} contains invalid combat statistics.`);
+          throw new Error(`${window.atlasGameMode.label(gameMode)} game ${game.id || "(unknown)"} contains invalid combat statistics.`);
         }
 
         freelancerRecord.games++;
@@ -185,7 +193,7 @@
       if (selectedParticipant.won) mapRecord.freelancerWins++;
     });
 
-    return { freelancerStats, mapStats, playerStats, playerFreelancerStats, normalGameCount };
+    return { freelancerStats, mapStats, playerStats, playerFreelancerStats, gameCount };
   }
 
   function createQualifiedPlayers(freelancer, summary, players) {
@@ -343,7 +351,7 @@
     ].join(" · "));
     setText("#profile-rank", formatInteger(rank));
     setText("#profile-win-rate", formatRate(winRate));
-    setText("#profile-pick-rate", formatRate(summary.normalGameCount > 0 ? stats.games / summary.normalGameCount : null));
+    setText("#profile-pick-rate", formatRate(summary.gameCount > 0 ? stats.games / summary.gameCount : null));
     setText("#profile-games", formatInteger(stats.games));
     setText("#profile-corrected-win-rate", "—");
 
@@ -362,15 +370,8 @@
     renderMetricDelta("#profile-delta-healing", averageMetrics?.healing ?? null, peerAverages.healing, true, freelancer.role);
     renderMetricDelta("#profile-delta-received", averageMetrics?.received ?? null, peerAverages.received, false, freelancer.role);
 
-    const image = document.querySelector("#profile-image");
-    image.src = freelancer.image;
-    image.alt = `${freelancer.name} portrait`;
-    image.addEventListener("error", () => {
-      image.hidden = true;
-      const fallback = document.querySelector("#profile-image-fallback");
-      fallback.textContent = freelancer.name.charAt(0);
-      fallback.hidden = false;
-    }, { once: true });
+    profileImage.src = freelancer.image;
+    profileImage.alt = `${freelancer.name} portrait`;
 
     qualifiedPlayers = createQualifiedPlayers(freelancer, summary, players)
       .map((player, index) => ({ ...player, rank: index + 1 }));
@@ -379,6 +380,30 @@
     renderMapTable(summary);
     status.hidden = true;
     content.hidden = false;
+  }
+
+  function updateModeText() {
+    const modeLabel = window.atlasGameMode.label(selectedGameMode);
+    profileModeLabel.textContent = `${modeLabel.toUpperCase()} MATCH PROFILE`;
+    mapSectionNote.textContent = `Win rate and pick rate for this freelancer on each map. Pick rate is based on all ${modeLabel} games played on that map.`;
+    playerSectionNote.textContent = `Players with at least ${MIN_PLAYER_GAMES} ${modeLabel} games on this freelancer. Select a column heading to sort.`;
+    footerModeLabel.firstChild.textContent = `${modeLabel.toUpperCase()} GAME STATS `;
+  }
+
+  function renderSelectedMode() {
+    const summary = summarizeGames(
+      loadedProfileData.games,
+      loadedProfileData.freelancers,
+      loadedProfileData.maps,
+      loadedProfileData.freelancer.id,
+      selectedGameMode
+    );
+    renderProfile(
+      loadedProfileData.freelancer,
+      loadedProfileData.freelancers,
+      summary,
+      loadedProfileData.players
+    );
   }
 
   async function loadProfile() {
@@ -425,13 +450,31 @@
         throw new Error("Freelancer data is missing an id, name, or portrait path.");
       }
 
-      const summary = summarizeGames(games, freelancerData.freelancers, mapData.maps, freelancerId);
-      renderProfile(freelancer, freelancerData.freelancers, summary, players);
+      loadedProfileData = {
+        freelancer,
+        freelancers: freelancerData.freelancers,
+        games,
+        maps: mapData.maps,
+        players
+      };
+      renderSelectedMode();
     } catch (error) {
       console.error("Failed to load freelancer profile.", error);
       showError(`Unable to load freelancer statistics: ${error.message}`);
     }
   }
+
+  profileImage.addEventListener("error", () => {
+    profileImage.hidden = true;
+    profileImageFallback.textContent = profileImage.alt.charAt(0);
+    profileImageFallback.hidden = false;
+  }, { once: true });
+
+  document.addEventListener("atlas:game-mode-change", (event) => {
+    selectedGameMode = event.detail.mode;
+    updateModeText();
+    if (loadedProfileData) renderSelectedMode();
+  });
 
   function activateTab(tab, focus = false) {
     tabs.forEach((currentTab) => {
@@ -474,5 +517,6 @@
     });
   });
 
+  updateModeText();
   loadProfile();
 })();

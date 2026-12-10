@@ -4,10 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101511">
-    <meta name="description" content="Atlas Reactor tactical tools and Normal game freelancer statistics.">
+    <meta name="description" content="Atlas Reactor tactical tools and game-mode freelancer statistics.">
     <title>Atlas Reactor Tools</title>
     <link rel="stylesheet" href="style.css">
     <script src="game-data-loader.js" defer></script>
+    <script src="game-mode.js" defer></script>
     <script src="main.js" defer></script>
   </head>
   <body>
@@ -16,7 +17,13 @@
         <span class="brand-mark" aria-hidden="true">A</span>
         <span>ATLAS <span class="brand-muted">REACTOR</span></span>
       </a>
-      <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span>TACTICAL OPERATIONS</span>
+      <div class="topbar-actions">
+        <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span>TACTICAL OPERATIONS</span>
+        <div class="game-mode-switch" role="group" aria-label="Game mode">
+          <button class="game-mode-button" type="button" data-game-mode="Normal" aria-pressed="true">Normal</button>
+          <button class="game-mode-button" type="button" data-game-mode="4L" aria-pressed="false">4 Lancers</button>
+        </div>
+      </div>
     </header>
 
     <main class="workspace">
@@ -44,9 +51,9 @@
       <section class="roster-section" aria-labelledby="page-title">
         <div class="page-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>ATLAS REACTOR / NORMAL MATCH STATS</p>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span id="mode-eyebrow">ATLAS REACTOR / NORMAL MATCH STATS</span></p>
             <h1 id="page-title">Freelancers</h1>
-            <p class="subtitle">Normal game performance across the freelancer roster.</p>
+            <p class="subtitle" id="mode-subtitle">Normal game performance across the freelancer roster.</p>
           </div>
           <div class="roster-total" aria-label="Total freelancers">
             <span class="total-number" id="roster-total">—</span>
@@ -64,10 +71,10 @@
             <input id="freelancer-search" type="search" placeholder="Search freelancers..." autocomplete="off">
             <kbd>/</kbd>
           </label>
-          <p class="results-count" id="results-count" aria-live="polite">Loading Normal game data...</p>
+          <p class="results-count" id="results-count" aria-live="polite">Loading game data...</p>
         </div>
 
-        <p class="load-status" id="load-status" role="status" aria-live="polite">Loading freelancer and Normal game data...</p>
+        <p class="load-status" id="load-status" role="status" aria-live="polite">Loading freelancer and game data...</p>
         <div class="stats-scroll" id="stats-scroll" hidden>
           <table class="freelancer-table">
             <thead>
@@ -117,7 +124,7 @@
 
       <footer class="page-footer">
         <span>ATLAS REACTOR TOOLKIT</span>
-        <span>NORMAL GAME STATS <span class="footer-divider">/</span> V1</span>
+        <span id="footer-mode-label">NORMAL GAME STATS <span class="footer-divider">/</span> V1</span>
       </footer>
     </main>
   </body>
