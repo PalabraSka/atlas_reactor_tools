@@ -253,17 +253,20 @@
 
   async function loadRoster() {
     try {
-      const responses = await Promise.all([
+      const [freelancerResponse, games, playerResponse] = await Promise.all([
         fetch("data/freelancers.json"),
-        fetch("data/games.json"),
+        window.loadGameDataShards("data/games/"),
         fetch("data/players.json")
       ]);
-      const failedResponse = responses.find((response) => !response.ok);
+      const failedResponse = [freelancerResponse, playerResponse].find((response) => !response.ok);
       if (failedResponse) {
         throw new Error(`Could not load ${failedResponse.url} (${failedResponse.status}).`);
       }
 
-      const [freelancerData, games, players] = await Promise.all(responses.map((response) => response.json()));
+      const [freelancerData, players] = await Promise.all([
+        freelancerResponse.json(),
+        playerResponse.json()
+      ]);
       if (!freelancerData || !Array.isArray(freelancerData.freelancers)) {
         throw new Error("Freelancer data has an invalid format.");
       }

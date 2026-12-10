@@ -16,6 +16,7 @@
   const FREELANCER_NAME_ALIASES = new Map([
     ["nev:3", "nev"]
   ]);
+  const MAX_GAME_SHARD_BYTES = 50 * 1024 * 1024;
 
   const elements = {
     view: document.querySelector("#ingest-editor-view"),
@@ -55,9 +56,8 @@
     elements.downloadPlayers.disabled = pCount === 0;
   }
 
-  function downloadJson(data, filename) {
-    const json = JSON.stringify(data, null, 2);
-    const blob = new Blob([json], { type: "application/json" });
+  function triggerDownload(content, filename) {
+    const blob = new Blob([content], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -66,37 +66,92 @@
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadJson(data, filename) {
+    triggerDownload(JSON.stringify(data, null, 2), filename);
     announce(`Exported ${filename}. Replace data/${filename} with the download.`);
+  }
+
+  function createGameShardTexts(games) {
+    const shards = [];
+    let entries = [];
+    let shardBytes = 2;
+
+    Object.entries(games).forEach(([gameId, game]) => {
+      const serializedEntry = `${JSON.stringify(gameId)}:${JSON.stringify(game)}`;
+      const entryBytes = new Blob([serializedEntry]).size;
+      const commaBytes = entries.length > 0 ? 1 : 0;
+      if (entries.length > 0 && shardBytes + commaBytes + entryBytes > MAX_GAME_SHARD_BYTES) {
+        shards.push(`{${entries.join(",")}}`);
+        entries = [];
+        shardBytes = 2;
+      }
+
+      const nextCommaBytes = entries.length > 0 ? 1 : 0;
+      if (shardBytes + nextCommaBytes + entryBytes > MAX_GAME_SHARD_BYTES) {
+        throw new Error(`Game ${gameId} exceeds the maximum shard size.`);
+      }
+      entries.push(serializedEntry);
+      shardBytes += nextCommaBytes + entryBytes;
+    });
+
+    if (entries.length > 0) shards.push(`{${entries.join(",")}}`);
+    return shards;
+  }
+
+  function downloadGameShards(games) {
+    const shards = createGameShardTexts(games);
+    const filenames = shards.map((_, index) => `games-${String(index + 1).padStart(3, "0")}.json`);
+    shards.forEach((content, index) => triggerDownload(content, filenames[index]));
+    triggerDownload(JSON.stringify({ schemaVersion: 1, files: filenames }, null, 2), "index.json");
+    announce(`Exported ${shards.length} game shards and index.json. Place all downloads in data/games/. Allow multiple downloads if prompted.`);
   }
 
   async function initAutoLoad() {
     try {
       const fRes = await fetch("../data/freelancers.json");
-      if (fRes.ok) {
-        const fData = await fRes.json();
-        freelancerByName = new Map(
-          (fData.freelancers || []).map((f) => [f.name.toLowerCase(), f.id])
-        );
-        FREELANCER_NAME_ALIASES.forEach((freelancerId, alias) => {
-          freelancerByName.set(alias, freelancerId);
-        });
+      if (!fRes.ok) {
+        throw new Error(`Could not load ${fRes.url} (${fRes.status}).`);
       }
+      const fData = await fRes.json();
+      if (!fData || !Array.isArray(fData.freelancers)) {
+        throw new Error("Freelancer data has an invalid format.");
+      }
+      freelancerByName = new Map(
+        fData.freelancers.map((freelancer) => [freelancer.name.toLowerCase(), freelancer.id])
+      );
+      FREELANCER_NAME_ALIASES.forEach((freelancerId, alias) => {
+        freelancerByName.set(alias, freelancerId);
+      });
 
-      const [mRes, pRes] = await Promise.allSettled([
-        fetch("../data/games.json"),
-        fetch("../data/players.json")
+      const [gamesResult, playersResult] = await Promise.allSettled([
+        window.loadGameDataShards("../data/games/"),
+        fetch("../data/players.json").then(async (response) => {
+          if (!response.ok) throw new Error(`Could not load ${response.url} (${response.status}).`);
+          return response.json();
+        })
       ]);
 
-      if (mRes.status === "fulfilled" && mRes.value.ok) {
-        mergedMatches = await mRes.value.json();
+      if (gamesResult.status === "fulfilled") {
+        mergedMatches = gamesResult.value;
+      } else {
+        console.error("Could not auto-load game shards.", gamesResult.reason);
       }
-      if (pRes.status === "fulfilled" && pRes.value.ok) {
-        mergedPlayers = await pRes.value.json();
+      if (playersResult.status === "fulfilled") {
+        mergedPlayers = playersResult.value;
+      } else {
+        console.error("Could not auto-load player data.", playersResult.reason);
       }
 
+      if (gamesResult.status === "rejected" || playersResult.status === "rejected") {
+        elements.existingLabel.textContent = "Auto-load incomplete; select all game shards and players.json manually.";
+      }
       updateCounters();
-    } catch (_) {
-      // Fallback manuel si ouvert sans serveur local
+    } catch (error) {
+      console.error("Could not auto-load ingestion data.", error);
+      elements.existingLabel.textContent = "Auto-load unavailable; select all game shards and players.json manually.";
+      updateCounters();
     }
   }
 
@@ -105,15 +160,33 @@
     const loadedNames = [];
 
     try {
+      const loadedMatches = {};
+      let hasGameFiles = false;
+      let loadedPlayers = null;
       for (const file of fileList) {
         const parsed = JSON.parse(await file.text());
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error(`${file.name} does not contain a JSON object.`);
+        }
         if (file.name.toLowerCase().includes("player")) {
-          mergedPlayers = parsed;
+          loadedPlayers = parsed;
           loadedNames.push(file.name);
         } else if (file.name.toLowerCase().includes("match") || file.name.toLowerCase().includes("game")) {
-          mergedMatches = parsed;
+          Object.entries(parsed).forEach(([gameId, game]) => {
+            if (Object.prototype.hasOwnProperty.call(loadedMatches, gameId)) {
+              throw new Error(`Game ${gameId} occurs in more than one selected file.`);
+            }
+            loadedMatches[gameId] = game;
+          });
+          hasGameFiles = true;
           loadedNames.push(file.name);
         }
+      }
+      if (hasGameFiles) {
+        mergedMatches = loadedMatches;
+      }
+      if (loadedPlayers) {
+        mergedPlayers = loadedPlayers;
       }
       elements.existingLabel.textContent = loadedNames.length
         ? `Loaded: ${loadedNames.join(", ")}`
@@ -362,7 +435,13 @@
   elements.existingFile.addEventListener("change", () => loadExistingFiles(elements.existingFile.files));
 
   elements.runButton.addEventListener("click", processIngestion);
-  elements.downloadMatches.addEventListener("click", () => downloadJson(mergedMatches, "games.json"));
+  elements.downloadMatches.addEventListener("click", () => {
+    try {
+      downloadGameShards(mergedMatches);
+    } catch (error) {
+      announce(`Failed to export game shards: ${error.message}`, true);
+    }
+  });
   elements.downloadPlayers.addEventListener("click", () => downloadJson(mergedPlayers, "players.json"));
 
   initAutoLoad();

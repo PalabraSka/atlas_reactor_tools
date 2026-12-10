@@ -9,6 +9,7 @@
     <script src="tools.js" defer></script>
     <script src="map-editor.js" defer></script>
     <script src="freelancer-editor.js" defer></script>
+    <script src="../game-data-loader.js" defer></script>
     <script src="ingest-game-data.js" defer></script>
   </head>
   <body>
@@ -335,7 +336,7 @@
           <div class="file-actions">
             <button class="button button-secondary" id="ingest-run-button" type="button" disabled>Process &amp; Merge</button>
             <button class="button button-primary" id="ingest-download-matches" type="button" disabled>
-              <span aria-hidden="true">↓</span> games.json
+              <span aria-hidden="true">↓</span> games-XXX.json shards
             </button>
             <button class="button button-primary" id="ingest-download-players" type="button" disabled>
               <span aria-hidden="true">↓</span> players.json
@@ -349,7 +350,7 @@
               <p class="eyebrow">DATA SOURCES</p>
               <h2><span id="ingest-match-count">0</span> matches · <span id="ingest-player-count">0</span> players</h2>
             </div>
-            <p>Existing <code>data/games.json</code> and <code>data/players.json</code> are loaded automatically when served locally, or you can select them manually below.</p>
+            <p>Existing <code>data/games/index.json</code> and its game shards, plus <code>data/players.json</code>, are loaded automatically when served locally. Select all shards to load them manually.</p>
           </div>
           <div class="asset-grid">
             <section class="image-asset" aria-label="Discord export logs">
@@ -370,7 +371,7 @@
                 <span class="asset-tag">MERGE</span>
               </div>
               <div class="upload-actions">
-                <button class="button button-secondary" id="ingest-existing-button" type="button">Load games / players JSON</button>
+                <button class="button button-secondary" id="ingest-existing-button" type="button">Load game shards / players JSON</button>
                 <input id="ingest-existing-file" type="file" accept=".json,application/json" multiple hidden>
               </div>
               <span class="asset-note" id="ingest-existing-label">Using auto-loaded data (if available)</span>

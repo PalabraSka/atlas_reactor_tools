@@ -388,18 +388,22 @@
     }
 
     try {
-      const responses = await Promise.all([
+      const [freelancerResponse, games, playerResponse, mapResponse] = await Promise.all([
         fetch("data/freelancers.json"),
-        fetch("data/games.json"),
+        window.loadGameDataShards("data/games/"),
         fetch("data/players.json"),
         fetch("data/maps.json")
       ]);
-      const failedResponse = responses.find((response) => !response.ok);
+      const failedResponse = [freelancerResponse, playerResponse, mapResponse].find((response) => !response.ok);
       if (failedResponse) {
         throw new Error(`Could not load ${failedResponse.url} (${failedResponse.status}).`);
       }
 
-      const [freelancerData, games, players, mapData] = await Promise.all(responses.map((response) => response.json()));
+      const [freelancerData, players, mapData] = await Promise.all([
+        freelancerResponse.json(),
+        playerResponse.json(),
+        mapResponse.json()
+      ]);
       if (!freelancerData || !Array.isArray(freelancerData.freelancers)) {
         throw new Error("Freelancer data has an invalid format.");
       }
