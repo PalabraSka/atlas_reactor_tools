@@ -1,5 +1,5 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 3,
   "name": "Cloudspire",
   "width": 23,
   "height": 19,
@@ -12,15 +12,6 @@
         "type": "wall"
       },
       {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
         "type": "semiWall"
       },
       {
@@ -60,13 +51,22 @@
         "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
       },
       {
         "type": "wall"
@@ -83,22 +83,25 @@
         "type": "wall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
       },
       {
         "type": "semiWall"
@@ -122,93 +125,19 @@
         "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
         "type": "wall"
@@ -252,10 +181,6 @@
         "type": "normal"
       },
       {
-        "type": "powerup",
-        "power": "haste"
-      },
-      {
         "type": "normal"
       },
       {
@@ -268,16 +193,19 @@
         "type": "normal"
       },
       {
-        "type": "normal"
+        "type": "bush"
       },
       {
-        "type": "normal"
+        "type": "bush"
       },
       {
-        "type": "normal"
+        "type": "bush"
       },
       {
-        "type": "normal"
+        "type": "bush"
+      },
+      {
+        "type": "bush"
       },
       {
         "type": "wall"
@@ -300,582 +228,7 @@
         "type": "wall"
       },
       {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
         "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "powerup",
-        "power": "energy"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "powerup",
-        "power": "heal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "powerup",
-        "power": "might"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "powerup",
-        "power": "xRay"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "powerup",
-        "power": "xRay"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "powerup",
-        "power": "might"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "powerup",
-        "power": "heal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
       },
       {
         "type": "normal"
@@ -943,6 +296,645 @@
         "type": "wall"
       },
       {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "bush"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
         "type": "bush"
       },
       {
@@ -1020,8 +1012,7 @@
         "type": "normal"
       },
       {
-        "type": "powerup",
-        "power": "energy"
+        "type": "normal"
       },
       {
         "type": "wall"
@@ -1113,78 +1104,6 @@
         "type": "normal"
       },
       {
-        "type": "powerup",
-        "power": "haste"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "bush"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
         "type": "normal"
       },
       {
@@ -1232,52 +1151,52 @@
         "type": "wall"
       },
       {
-        "type": "wall"
+        "type": "bush"
       },
       {
-        "type": "wall"
+        "type": "bush"
       },
       {
-        "type": "wall"
+        "type": "bush"
       },
       {
-        "type": "wall"
+        "type": "bush"
       },
       {
-        "type": "wall"
+        "type": "bush"
       },
       {
-        "type": "semiWall"
+        "type": "normal"
       },
       {
-        "type": "semiWall"
+        "type": "normal"
       },
       {
-        "type": "semiWall"
+        "type": "normal"
       },
       {
-        "type": "semiWall"
+        "type": "normal"
       },
       {
-        "type": "semiWall"
+        "type": "normal"
       },
       {
-        "type": "semiWall"
+        "type": "normal"
       },
       {
-        "type": "semiWall"
+        "type": "normal"
       },
       {
-        "type": "wall"
+        "type": "normal"
       },
       {
-        "type": "wall"
+        "type": "normal"
       },
       {
-        "type": "wall"
+        "type": "normal"
       },
       {
-        "type": "wall"
+        "type": "normal"
       },
       {
         "type": "wall"
@@ -1300,15 +1219,77 @@
         "type": "wall"
       },
       {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
         "type": "wall"
       },
       {
         "type": "wall"
       },
       {
-        "type": "wall"
-      },
-      {
         "type": "semiWall"
       },
       {
@@ -1348,13 +1329,22 @@
         "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
       },
       {
-        "type": "wall"
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
+      },
+      {
+        "type": "semiWall"
       },
       {
         "type": "wall"
@@ -1364,170 +1354,1233 @@
       }
     ]
   ],
-  "covers": [
+  "powerups": [
+    {
+      "x": 11,
+      "y": 3,
+      "power": "haste"
+    },
+    {
+      "x": 18,
+      "y": 4,
+      "power": "energy"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "power": "heal"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "power": "might"
+    },
+    {
+      "x": 9,
+      "y": 9,
+      "power": "xRay"
+    },
+    {
+      "x": 13,
+      "y": 9,
+      "power": "xRay"
+    },
+    {
+      "x": 11,
+      "y": 11,
+      "power": "might"
+    },
+    {
+      "x": 18,
+      "y": 11,
+      "power": "heal"
+    },
+    {
+      "x": 4,
+      "y": 14,
+      "power": "energy"
+    },
+    {
+      "x": 11,
+      "y": 15,
+      "power": "haste"
+    }
+  ],
+  "powerupRules": {
+    "might": {
+      "firstSpawnTurn": 1,
+      "respawnTurns": 6
+    },
+    "heal": {
+      "firstSpawnTurn": 4,
+      "respawnTurns": 4
+    },
+    "energy": {
+      "firstSpawnTurn": 4,
+      "respawnTurns": 4
+    },
+    "haste": {
+      "firstSpawnTurn": 4,
+      "respawnTurns": 4
+    },
+    "xRay": {
+      "firstSpawnTurn": 15,
+      "respawnTurns": 0
+    },
+    "carousel": {
+      "firstSpawnTurn": 1,
+      "respawnTurns": 3,
+      "startsWith": "might"
+    }
+  },
+  "spawns": [
+    {
+      "team": "A",
+      "player": 1,
+      "x": 9,
+      "y": 16
+    },
+    {
+      "team": "A",
+      "player": 2,
+      "x": 10,
+      "y": 16
+    },
+    {
+      "team": "A",
+      "player": 3,
+      "x": 12,
+      "y": 16
+    },
+    {
+      "team": "A",
+      "player": 4,
+      "x": 13,
+      "y": 16
+    },
+    {
+      "team": "B",
+      "player": 1,
+      "x": 13,
+      "y": 2
+    },
+    {
+      "team": "B",
+      "player": 2,
+      "x": 12,
+      "y": 2
+    },
+    {
+      "team": "B",
+      "player": 3,
+      "x": 9,
+      "y": 2
+    },
+    {
+      "team": "B",
+      "player": 4,
+      "x": 8,
+      "y": 2
+    }
+  ],
+  "firstTurnMoves": {
+    "A": [
+      {
+        "x": 3,
+        "y": 16
+      },
+      {
+        "x": 4,
+        "y": 16
+      },
+      {
+        "x": 5,
+        "y": 16
+      },
+      {
+        "x": 6,
+        "y": 16
+      },
+      {
+        "x": 7,
+        "y": 16
+      },
+      {
+        "x": 8,
+        "y": 16
+      },
+      {
+        "x": 9,
+        "y": 16
+      },
+      {
+        "x": 10,
+        "y": 16
+      },
+      {
+        "x": 11,
+        "y": 16
+      },
+      {
+        "x": 12,
+        "y": 16
+      },
+      {
+        "x": 13,
+        "y": 16
+      },
+      {
+        "x": 14,
+        "y": 16
+      },
+      {
+        "x": 15,
+        "y": 16
+      },
+      {
+        "x": 16,
+        "y": 16
+      },
+      {
+        "x": 17,
+        "y": 16
+      },
+      {
+        "x": 18,
+        "y": 16
+      },
+      {
+        "x": 18,
+        "y": 15
+      },
+      {
+        "x": 17,
+        "y": 15
+      },
+      {
+        "x": 16,
+        "y": 15
+      },
+      {
+        "x": 15,
+        "y": 15
+      },
+      {
+        "x": 14,
+        "y": 15
+      },
+      {
+        "x": 13,
+        "y": 15
+      },
+      {
+        "x": 12,
+        "y": 15
+      },
+      {
+        "x": 11,
+        "y": 15
+      },
+      {
+        "x": 10,
+        "y": 15
+      },
+      {
+        "x": 9,
+        "y": 15
+      },
+      {
+        "x": 8,
+        "y": 15
+      },
+      {
+        "x": 7,
+        "y": 15
+      },
+      {
+        "x": 6,
+        "y": 15
+      },
+      {
+        "x": 5,
+        "y": 15
+      },
+      {
+        "x": 4,
+        "y": 15
+      },
+      {
+        "x": 3,
+        "y": 15
+      },
+      {
+        "x": 3,
+        "y": 14
+      },
+      {
+        "x": 4,
+        "y": 14
+      },
+      {
+        "x": 2,
+        "y": 12
+      },
+      {
+        "x": 3,
+        "y": 12
+      },
+      {
+        "x": 4,
+        "y": 12
+      },
+      {
+        "x": 5,
+        "y": 12
+      },
+      {
+        "x": 6,
+        "y": 12
+      },
+      {
+        "x": 7,
+        "y": 12
+      },
+      {
+        "x": 8,
+        "y": 12
+      },
+      {
+        "x": 9,
+        "y": 12
+      },
+      {
+        "x": 10,
+        "y": 12
+      },
+      {
+        "x": 11,
+        "y": 12
+      },
+      {
+        "x": 12,
+        "y": 12
+      },
+      {
+        "x": 13,
+        "y": 12
+      },
+      {
+        "x": 14,
+        "y": 12
+      },
+      {
+        "x": 15,
+        "y": 12
+      },
+      {
+        "x": 16,
+        "y": 12
+      },
+      {
+        "x": 17,
+        "y": 12
+      },
+      {
+        "x": 18,
+        "y": 12
+      },
+      {
+        "x": 19,
+        "y": 12
+      },
+      {
+        "x": 19,
+        "y": 13
+      },
+      {
+        "x": 18,
+        "y": 13
+      },
+      {
+        "x": 17,
+        "y": 13
+      },
+      {
+        "x": 16,
+        "y": 13
+      },
+      {
+        "x": 15,
+        "y": 13
+      },
+      {
+        "x": 14,
+        "y": 13
+      },
+      {
+        "x": 13,
+        "y": 13
+      },
+      {
+        "x": 12,
+        "y": 13
+      },
+      {
+        "x": 11,
+        "y": 13
+      },
+      {
+        "x": 10,
+        "y": 13
+      },
+      {
+        "x": 9,
+        "y": 13
+      },
+      {
+        "x": 8,
+        "y": 13
+      },
+      {
+        "x": 7,
+        "y": 13
+      },
+      {
+        "x": 6,
+        "y": 13
+      },
+      {
+        "x": 5,
+        "y": 13
+      },
+      {
+        "x": 4,
+        "y": 13
+      },
+      {
+        "x": 3,
+        "y": 13
+      },
+      {
+        "x": 2,
+        "y": 13
+      },
+      {
+        "x": 7,
+        "y": 14
+      },
+      {
+        "x": 8,
+        "y": 14
+      },
+      {
+        "x": 9,
+        "y": 14
+      },
+      {
+        "x": 13,
+        "y": 14
+      },
+      {
+        "x": 14,
+        "y": 14
+      },
+      {
+        "x": 17,
+        "y": 14
+      },
+      {
+        "x": 18,
+        "y": 14
+      },
+      {
+        "x": 19,
+        "y": 14
+      },
+      {
+        "x": 15,
+        "y": 11
+      },
+      {
+        "x": 14,
+        "y": 11
+      },
+      {
+        "x": 13,
+        "y": 11
+      },
+      {
+        "x": 12,
+        "y": 11
+      },
+      {
+        "x": 11,
+        "y": 11
+      },
+      {
+        "x": 10,
+        "y": 11
+      },
+      {
+        "x": 9,
+        "y": 11
+      },
+      {
+        "x": 8,
+        "y": 11
+      },
+      {
+        "x": 8,
+        "y": 10
+      },
+      {
+        "x": 9,
+        "y": 10
+      },
+      {
+        "x": 13,
+        "y": 10
+      },
+      {
+        "x": 14,
+        "y": 10
+      },
+      {
+        "x": 15,
+        "y": 10
+      },
+      {
+        "x": 16,
+        "y": 10
+      },
+      {
+        "x": 17,
+        "y": 10
+      },
+      {
+        "x": 5,
+        "y": 10
+      },
+      {
+        "x": 6,
+        "y": 10
+      },
+      {
+        "x": 6,
+        "y": 11
+      },
+      {
+        "x": 5,
+        "y": 11
+      }
+    ],
+    "B": [
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 5,
+        "y": 2
+      },
+      {
+        "x": 6,
+        "y": 2
+      },
+      {
+        "x": 7,
+        "y": 2
+      },
+      {
+        "x": 8,
+        "y": 2
+      },
+      {
+        "x": 9,
+        "y": 2
+      },
+      {
+        "x": 10,
+        "y": 2
+      },
+      {
+        "x": 11,
+        "y": 2
+      },
+      {
+        "x": 12,
+        "y": 2
+      },
+      {
+        "x": 13,
+        "y": 2
+      },
+      {
+        "x": 14,
+        "y": 2
+      },
+      {
+        "x": 15,
+        "y": 2
+      },
+      {
+        "x": 16,
+        "y": 2
+      },
+      {
+        "x": 17,
+        "y": 2
+      },
+      {
+        "x": 18,
+        "y": 2
+      },
+      {
+        "x": 19,
+        "y": 2
+      },
+      {
+        "x": 19,
+        "y": 3
+      },
+      {
+        "x": 18,
+        "y": 3
+      },
+      {
+        "x": 17,
+        "y": 3
+      },
+      {
+        "x": 16,
+        "y": 3
+      },
+      {
+        "x": 15,
+        "y": 3
+      },
+      {
+        "x": 14,
+        "y": 3
+      },
+      {
+        "x": 13,
+        "y": 3
+      },
+      {
+        "x": 12,
+        "y": 3
+      },
+      {
+        "x": 11,
+        "y": 3
+      },
+      {
+        "x": 10,
+        "y": 3
+      },
+      {
+        "x": 9,
+        "y": 3
+      },
+      {
+        "x": 8,
+        "y": 3
+      },
+      {
+        "x": 7,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 5
+      },
+      {
+        "x": 7,
+        "y": 5
+      },
+      {
+        "x": 8,
+        "y": 5
+      },
+      {
+        "x": 9,
+        "y": 5
+      },
+      {
+        "x": 10,
+        "y": 5
+      },
+      {
+        "x": 11,
+        "y": 5
+      },
+      {
+        "x": 12,
+        "y": 5
+      },
+      {
+        "x": 13,
+        "y": 5
+      },
+      {
+        "x": 14,
+        "y": 5
+      },
+      {
+        "x": 15,
+        "y": 5
+      },
+      {
+        "x": 16,
+        "y": 5
+      },
+      {
+        "x": 17,
+        "y": 5
+      },
+      {
+        "x": 18,
+        "y": 5
+      },
+      {
+        "x": 19,
+        "y": 5
+      },
+      {
+        "x": 19,
+        "y": 4
+      },
+      {
+        "x": 18,
+        "y": 4
+      },
+      {
+        "x": 15,
+        "y": 4
+      },
+      {
+        "x": 14,
+        "y": 4
+      },
+      {
+        "x": 13,
+        "y": 4
+      },
+      {
+        "x": 9,
+        "y": 4
+      },
+      {
+        "x": 8,
+        "y": 4
+      },
+      {
+        "x": 19,
+        "y": 6
+      },
+      {
+        "x": 18,
+        "y": 6
+      },
+      {
+        "x": 17,
+        "y": 6
+      },
+      {
+        "x": 16,
+        "y": 6
+      },
+      {
+        "x": 15,
+        "y": 6
+      },
+      {
+        "x": 14,
+        "y": 6
+      },
+      {
+        "x": 13,
+        "y": 6
+      },
+      {
+        "x": 12,
+        "y": 6
+      },
+      {
+        "x": 11,
+        "y": 6
+      },
+      {
+        "x": 10,
+        "y": 6
+      },
+      {
+        "x": 9,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": 8,
+        "y": 7
+      },
+      {
+        "x": 9,
+        "y": 7
+      },
+      {
+        "x": 10,
+        "y": 7
+      },
+      {
+        "x": 11,
+        "y": 7
+      },
+      {
+        "x": 12,
+        "y": 7
+      },
+      {
+        "x": 13,
+        "y": 7
+      },
+      {
+        "x": 14,
+        "y": 7
+      },
+      {
+        "x": 14,
+        "y": 8
+      },
+      {
+        "x": 13,
+        "y": 8
+      },
+      {
+        "x": 9,
+        "y": 8
+      },
+      {
+        "x": 8,
+        "y": 8
+      },
+      {
+        "x": 7,
+        "y": 8
+      },
+      {
+        "x": 6,
+        "y": 8
+      },
+      {
+        "x": 5,
+        "y": 8
+      },
+      {
+        "x": 17,
+        "y": 7
+      },
+      {
+        "x": 17,
+        "y": 8
+      },
+      {
+        "x": 16,
+        "y": 7
+      },
+      {
+        "x": 16,
+        "y": 8
+      }
+    ]
+  },
+  "edges": [
     {
       "x": 9,
       "y": 4,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 13,
       "y": 4,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 14,
       "y": 6,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 12,
       "y": 7,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 11,
       "y": 7,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 10,
       "y": 7,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 9,
       "y": 8,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 9,
       "y": 9,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 9,
       "y": 10,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 10,
       "y": 10,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 11,
       "y": 10,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 12,
       "y": 10,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 12,
       "y": 10,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 12,
       "y": 9,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 12,
       "y": 8,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 14,
       "y": 9,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 7,
       "y": 9,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 7,
       "y": 12,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 4,
       "y": 9,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 4,
       "y": 10,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 4,
       "y": 11,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 4,
       "y": 11,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 3,
       "y": 11,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 3,
       "y": 10,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 9,
       "y": 13,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 13,
       "y": 13,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 18,
       "y": 6,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 18,
       "y": 7,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 18,
       "y": 8,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 18,
       "y": 8,
-      "edge": "south"
+      "edge": "south",
+      "type": "halfCover"
     },
     {
       "x": 17,
       "y": 8,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
     },
     {
       "x": 17,
       "y": 7,
-      "edge": "east"
+      "edge": "east",
+      "type": "halfCover"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 16,
+      "y": 14,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 15,
+      "y": 14,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 15,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 17,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 18,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 19,
+      "y": 1,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 3,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 4,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 5,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 6,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 7,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 18,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 17,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 16,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
+    },
+    {
+      "x": 15,
+      "y": 16,
+      "edge": "south",
+      "type": "wall"
     }
-  ],
-  "images": {
-    "background": null,
-    "thumbnail": "Cloudspire-thumbnail.webp"
-  }
+  ]
 }

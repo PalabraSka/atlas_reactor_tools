@@ -13,6 +13,9 @@
 
   const TEAM_A_INDICES = new Array(4, 7, 10, 13);
   const TEAM_B_INDICES = new Array(6, 9, 12, 15);
+  const FREELANCER_NAME_ALIASES = new Map([
+    ["nev:3", "nev"]
+  ]);
 
   const elements = {
     view: document.querySelector("#ingest-editor-view"),
@@ -74,10 +77,13 @@
         freelancerByName = new Map(
           (fData.freelancers || []).map((f) => [f.name.toLowerCase(), f.id])
         );
+        FREELANCER_NAME_ALIASES.forEach((freelancerId, alias) => {
+          freelancerByName.set(alias, freelancerId);
+        });
       }
 
       const [mRes, pRes] = await Promise.allSettled([
-        fetch("../data/matches.json"),
+        fetch("../data/games.json"),
         fetch("../data/players.json")
       ]);
 
@@ -104,14 +110,14 @@
         if (file.name.toLowerCase().includes("player")) {
           mergedPlayers = parsed;
           loadedNames.push(file.name);
-        } else if (file.name.toLowerCase().includes("match")) {
+        } else if (file.name.toLowerCase().includes("match") || file.name.toLowerCase().includes("game")) {
           mergedMatches = parsed;
           loadedNames.push(file.name);
         }
       }
       elements.existingLabel.textContent = loadedNames.length
         ? `Loaded: ${loadedNames.join(", ")}`
-        : "No valid matches/players JSON detected";
+        : "No valid games/players JSON detected";
       updateCounters();
       announce("Existing database files loaded.");
     } catch (error) {
@@ -210,7 +216,7 @@
               return;
             }
 
-            const characterId = freelancerByName.get(rawCharName.toLowerCase());
+            const characterId = freelancerByName.get(rawCharName.trim().toLowerCase());
             if (!characterId) {
               invalidReason = "Unknown freelancer name";
               invalidSample = rawCharName;
@@ -356,41 +362,8 @@
   elements.existingFile.addEventListener("change", () => loadExistingFiles(elements.existingFile.files));
 
   elements.runButton.addEventListener("click", processIngestion);
-  elements.downloadMatches.addEventListener("click", () => downloadJson(mergedMatches, "matches.json"));
+  elements.downloadMatches.addEventListener("click", () => downloadJson(mergedMatches, "games.json"));
   elements.downloadPlayers.addEventListener("click", () => downloadJson(mergedPlayers, "players.json"));
-
-  const tabs = Array.from(document.querySelectorAll(".editor-tab"));
-  const views = Array.from(document.querySelectorAll(".editor-view"));
-  const contextLabel = document.querySelector("#editor-context");
-
-  const CONTEXT_TITLES = {
-    "map-editor-view": 'MAP EDITOR <span class="version">V1</span>',
-    "freelancer-editor-view": 'FREELANCER EDITOR <span class="version">V1</span>',
-    "ingest-editor-view": 'MATCH INGESTION <span class="version">V1</span>'
-  };
-
-  function activateTab(selectedTab) {
-    const targetId = selectedTab.getAttribute("aria-controls");
-
-    tabs.forEach((tab) => {
-      const isSelected = tab === selectedTab;
-      tab.classList.toggle("is-active", isSelected);
-      tab.setAttribute("aria-selected", String(isSelected));
-      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
-    });
-
-    views.forEach((view) => {
-      view.hidden = view.id !== targetId;
-    });
-
-    if (contextLabel && CONTEXT_TITLES[targetId]) {
-      contextLabel.innerHTML = CONTEXT_TITLES[targetId];
-    }
-  }
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => activateTab(tab));
-  });
 
   initAutoLoad();
 })();

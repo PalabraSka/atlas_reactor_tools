@@ -1,98 +1,315 @@
 "use strict";
 
 (() => {
-  const freelancers = [
-    { name: "Asana", image: "Asana-Game_Portrait.webp" },
-    { name: "Aurora", image: "Aurora-Game_Portrait.webp" },
-    { name: "Blackburn", image: "Blackburn-Game_Portrait.webp" },
-    { name: "Brynn", image: "Brynn-Game_Portrait.webp" },
-    { name: "Celeste", image: "Celeste-Game_Portrait.webp" },
-    { name: "Dr. Finn", image: "Dr._Finn-Game_Portrait.webp" },
-    { name: "Elle", image: "Elle-Game_Portrait.webp" },
-    { name: "Garrison", image: "Garrison-Game_Portrait.webp" },
-    { name: "Gremolitions Inc.", image: "Gremolitions_Inc.-Game_Portrait.webp" },
-    { name: "Grey", image: "Grey-Game_Portrait.webp" },
-    { name: "Helio", image: "Helio-Game_Portrait.webp" },
-    { name: "Isadora", image: "Isadora-Game_Portrait.webp" },
-    { name: "Juno", image: "Juno-Game_Portrait.webp" },
-    { name: "Kaigin", image: "Kaigin-Game_Portrait.webp" },
-    { name: "Khita", image: "Khita-Game_Portrait.webp" },
-    { name: "Lex", image: "Lex-Game_Portrait.webp" },
-    { name: "Lockwood", image: "Lockwood-Game_Portrait.webp" },
-    { name: "Magnus", image: "Magnus-Game_Portrait.webp" },
-    { name: "Meridian", image: "Meridian-Game_Portrait.webp" },
-    { name: "Nev", image: "Nev-Game_Portrait.webp" },
-    { name: "Nix", image: "Nix-Game_Portrait.webp" },
-    { name: "Orion", image: "Orion-Game_Portrait.webp" },
-    { name: "Oz", image: "Oz-Game_Portrait.webp" },
-    { name: "Phaedra", image: "Phaedra-Game_Portrait.webp" },
-    { name: "PuP", image: "PuP-Game_Portrait.webp" },
-    { name: "Quark", image: "Quark-Game_Portrait.webp" },
-    { name: "Rampart", image: "Rampart-Game_Portrait.webp" },
-    { name: "Rask", image: "Rask-Game_Portrait.webp" },
-    { name: "Su-Ren", image: "Su-Ren-Game_Portrait.webp" },
-    { name: "Titus", image: "Titus-Game_Portrait.webp" },
-    { name: "Tol-Ren", image: "Tol-Ren-Game_Portrait.webp" },
-    { name: "Vonn", image: "Vonn-Game_Portrait.webp" },
-    { name: "Zuki", image: "Zuki-Game_Portrait.webp" }
-  ];
-
-  const grid = document.querySelector("#freelancer-grid");
   const search = document.querySelector("#freelancer-search");
   const total = document.querySelector("#roster-total");
   const resultCount = document.querySelector("#results-count");
   const emptyState = document.querySelector("#empty-state");
+  const loadStatus = document.querySelector("#load-status");
+  const statsScroll = document.querySelector("#stats-scroll");
+  const rows = document.querySelector("#freelancer-rows");
+  const MIN_BEST_PLAYER_GAMES = 20;
+  const DELTA_PRIOR_GAMES = 20;
+  const integerFormatter = new Intl.NumberFormat("en-US");
+  const sortButtons = [...document.querySelectorAll(".sort-button")];
+  const percentFormatter = new Intl.NumberFormat("en-US", {
+    style: "percent",
+    maximumFractionDigits: 1
+  });
+  let rosterRows = [];
+  let sortState = { key: "rank", direction: "ascending" };
 
-  function createCard(freelancer) {
-    const item = document.createElement("li");
-    const card = document.createElement("article");
-    card.className = "freelancer-card";
-
+  function createPortrait(freelancer) {
     const image = document.createElement("img");
     image.className = "freelancer-portrait";
-    image.src = `assets/freelancers/${freelancer.image}`;
-    image.alt = "";
+    image.src = freelancer.image;
+    image.alt = `${freelancer.name} portrait`;
     image.loading = "lazy";
     image.decoding = "async";
     image.addEventListener("error", () => {
       const placeholder = document.createElement("span");
       placeholder.className = "portrait-placeholder";
-      placeholder.setAttribute("aria-hidden", "true");
       placeholder.textContent = freelancer.name.charAt(0);
+      placeholder.setAttribute("role", "img");
+      placeholder.setAttribute("aria-label", `${freelancer.name} portrait unavailable`);
       image.replaceWith(placeholder);
     }, { once: true });
+    return image;
+  }
 
-    const name = document.createElement("h2");
-    name.className = "freelancer-name";
-    name.textContent = freelancer.name;
+  function createCell(value, className = "") {
+    const cell = document.createElement("td");
+    if (className) cell.className = className;
+    cell.textContent = value;
+    return cell;
+  }
 
-    card.append(image, name);
-    item.append(card);
-    return item;
+  function createPortraitCell(freelancer) {
+    const cell = document.createElement("td");
+    cell.className = "portrait-cell";
+    cell.append(createPortrait(freelancer));
+    return cell;
+  }
+
+  function createFreelancerCell(freelancer) {
+    const cell = document.createElement("td");
+    cell.className = "freelancer-name";
+    cell.append(createFreelancerLink(freelancer));
+    return cell;
+  }
+
+  function createFreelancerLink(freelancer) {
+    const link = document.createElement("a");
+    link.className = "freelancer-link";
+    link.href = `freelancer.html?id=${encodeURIComponent(freelancer.id)}`;
+    link.textContent = freelancer.name;
+    return link;
   }
 
   function normalizeSearchValue(value) {
     return value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
+  function formatInteger(value) {
+    return integerFormatter.format(value).replace(/,/g, "'");
+  }
+
+  function formatRate(rate) {
+    return rate === null ? "—" : percentFormatter.format(rate);
+  }
+
+  function formatDelta(delta) {
+    if (delta === null) return "—";
+    const sign = delta > 0 ? "+" : delta < 0 ? "-" : "";
+    return `${sign}${percentFormatter.format(Math.abs(delta))}`;
+  }
+
+  function summarizeGames(games, freelancers, players) {
+    const freelancerStats = new Map(freelancers.map((freelancer) => [
+      freelancer.id,
+      { games: 0, wins: 0, players: new Map() }
+    ]));
+    const playerStats = new Map();
+    let normalGameCount = 0;
+
+    Object.values(games).forEach((game) => {
+      if (game.gameMode !== "Normal") return;
+      if (!Array.isArray(game.participants)) {
+        throw new Error(`Normal game ${game.id || "(unknown)"} has no participant list.`);
+      }
+
+      normalGameCount++;
+      game.participants.forEach((participant) => {
+        const freelancer = freelancerStats.get(participant.characterId);
+        if (!freelancer || !participant.playerId || typeof participant.won !== "boolean") {
+          throw new Error(`Normal game ${game.id || "(unknown)"} contains invalid participant data.`);
+        }
+
+        freelancer.games++;
+        if (participant.won) freelancer.wins++;
+
+        const freelancerPlayer = freelancer.players.get(participant.playerId) || { games: 0, wins: 0 };
+        freelancerPlayer.games++;
+        if (participant.won) freelancerPlayer.wins++;
+        freelancer.players.set(participant.playerId, freelancerPlayer);
+
+        const player = playerStats.get(participant.playerId) || { games: 0, wins: 0 };
+        player.games++;
+        if (participant.won) player.wins++;
+        playerStats.set(participant.playerId, player);
+      });
+    });
+
+    return { freelancerStats, playerStats, normalGameCount, players };
+  }
+
+  function getBestPlayer(freelancerStats, playerStats, players) {
+    const qualifiedPlayers = [...freelancerStats.players.entries()]
+      .filter(([, stats]) => stats.games >= MIN_BEST_PLAYER_GAMES)
+      .map(([playerId, freelancerRecord]) => {
+        const overall = playerStats.get(playerId);
+        const otherGames = overall.games - freelancerRecord.games;
+        const otherWins = overall.wins - freelancerRecord.wins;
+        const otherWinRate = otherGames > 0 ? otherWins / otherGames : null;
+        const freelancerWinRate = freelancerStats.games > 0
+          ? freelancerStats.wins / freelancerStats.games
+          : null;
+        const delta = otherWinRate === null || freelancerWinRate === null
+          ? null
+          : (freelancerRecord.wins - freelancerRecord.games * (otherWinRate + freelancerWinRate - 0.5))
+            / (freelancerRecord.games + DELTA_PRIOR_GAMES);
+        return { playerId, freelancer: freelancerRecord, overall, delta };
+      })
+      .filter((player) => player.delta !== null)
+      .sort((a, b) => {
+        if (a.delta !== b.delta) return b.delta - a.delta;
+        if (a.freelancer.games !== b.freelancer.games) return b.freelancer.games - a.freelancer.games;
+        return a.playerId.localeCompare(b.playerId);
+      });
+
+    if (qualifiedPlayers.length === 0) return null;
+
+    const bestPlayer = qualifiedPlayers[0];
+    return {
+      name: players[bestPlayer.playerId]?.name || bestPlayer.playerId,
+      overall: bestPlayer.overall,
+      freelancer: bestPlayer.freelancer,
+      delta: bestPlayer.delta
+    };
+  }
+
+  function createRankedRoster(summary, freelancers) {
+    const rankedRoster = freelancers.map((freelancer) => {
+      const stats = summary.freelancerStats.get(freelancer.id);
+      const bestPlayer = getBestPlayer(stats, summary.playerStats, summary.players);
+      return {
+        freelancer,
+        rank: 0,
+        games: stats.games,
+        winRate: stats.games > 0 ? stats.wins / stats.games : null,
+        pickRate: summary.normalGameCount > 0 ? stats.games / summary.normalGameCount : null,
+        bestPlayerName: bestPlayer?.name || null,
+        playerWinRate: bestPlayer ? bestPlayer.overall.wins / bestPlayer.overall.games : null,
+        bestWinRate: bestPlayer ? bestPlayer.freelancer.wins / bestPlayer.freelancer.games : null,
+        bestGames: bestPlayer?.freelancer.games ?? null,
+        bestDelta: bestPlayer?.delta ?? null
+      };
+    });
+
+    rankedRoster.sort((a, b) => {
+      if (a.winRate === null && b.winRate !== null) return 1;
+      if (b.winRate === null && a.winRate !== null) return -1;
+      if (a.winRate !== b.winRate) return (b.winRate ?? 0) - (a.winRate ?? 0);
+      if (a.games !== b.games) return b.games - a.games;
+      return a.freelancer.name.localeCompare(b.freelancer.name);
+    });
+    rankedRoster.forEach((entry, index) => {
+      entry.rank = index + 1;
+    });
+    return rankedRoster;
+  }
+
+  function createRow(data) {
+    const row = document.createElement("tr");
+
+    row.append(
+      createCell(formatInteger(data.rank), "rank-cell"),
+      createPortraitCell(data.freelancer),
+      createFreelancerCell(data.freelancer),
+      createCell(formatRate(data.winRate), "number-cell"),
+      createCell(formatRate(data.pickRate), "number-cell"),
+      createCell(formatInteger(data.games), "number-cell"),
+      createCell("—", "number-cell placeholder-cell"),
+      createCell(data.bestPlayerName || "—", "best-player-name group-start-cell"),
+      createCell(formatRate(data.playerWinRate), "number-cell"),
+      createCell(formatRate(data.bestWinRate), "number-cell"),
+      createCell(data.bestGames === null ? "—" : formatInteger(data.bestGames), "number-cell"),
+      createCell(formatDelta(data.bestDelta), "number-cell")
+    );
+    return row;
+  }
+
+  function compareRows(a, b) {
+    const valueA = sortState.key === "name" ? a.freelancer.name : a[sortState.key];
+    const valueB = sortState.key === "name" ? b.freelancer.name : b[sortState.key];
+    if (valueA === null && valueB !== null) return 1;
+    if (valueB === null && valueA !== null) return -1;
+
+    let comparison = typeof valueA === "string"
+      ? valueA.localeCompare(valueB, undefined, { sensitivity: "base" })
+      : (valueA ?? 0) - (valueB ?? 0);
+    if (comparison === 0) comparison = a.rank - b.rank;
+    return sortState.direction === "ascending" ? comparison : -comparison;
+  }
+
+  function updateSortIndicators() {
+    sortButtons.forEach((button) => {
+      const header = button.closest("th");
+      const active = button.dataset.sortKey === sortState.key;
+      header.setAttribute("aria-sort", active ? sortState.direction : "none");
+      button.setAttribute("aria-label", active
+        ? `${button.textContent.trim()}, sorted ${sortState.direction}. Activate to reverse.`
+        : `Sort by ${button.textContent.trim()}`);
+    });
+  }
+
   function renderRoster(query) {
     const normalizedQuery = normalizeSearchValue(query);
-    const visibleFreelancers = freelancers.filter((freelancer) =>
-      normalizeSearchValue(freelancer.name).includes(normalizedQuery)
-    );
+    const visibleFreelancers = rosterRows
+      .filter((entry) => normalizeSearchValue(entry.freelancer.name).includes(normalizedQuery))
+      .sort(compareRows);
     const fragment = document.createDocumentFragment();
 
     visibleFreelancers.forEach((freelancer) => {
-      fragment.append(createCard(freelancer));
+      fragment.append(createRow(freelancer));
     });
 
-    grid.replaceChildren(fragment);
-    resultCount.textContent = `Showing ${visibleFreelancers.length} of ${freelancers.length} freelancers`;
+    rows.replaceChildren(fragment);
+    resultCount.textContent = `Showing ${visibleFreelancers.length} of ${rosterRows.length} freelancers · ${formatInteger(normalGameCount)} Normal games`;
     emptyState.hidden = visibleFreelancers.length > 0;
   }
 
-  total.textContent = String(freelancers.length);
+  let normalGameCount = 0;
+
+  async function loadRoster() {
+    try {
+      const responses = await Promise.all([
+        fetch("data/freelancers.json"),
+        fetch("data/games.json"),
+        fetch("data/players.json")
+      ]);
+      const failedResponse = responses.find((response) => !response.ok);
+      if (failedResponse) {
+        throw new Error(`Could not load ${failedResponse.url} (${failedResponse.status}).`);
+      }
+
+      const [freelancerData, games, players] = await Promise.all(responses.map((response) => response.json()));
+      if (!freelancerData || !Array.isArray(freelancerData.freelancers)) {
+        throw new Error("Freelancer data has an invalid format.");
+      }
+      if (!games || typeof games !== "object" || Array.isArray(games)) {
+        throw new Error("Game data has an invalid format.");
+      }
+      if (!players || typeof players !== "object" || Array.isArray(players)) {
+        throw new Error("Player data has an invalid format.");
+      }
+      if (freelancerData.freelancers.some((freelancer) => !freelancer.id || !freelancer.name || !freelancer.image)) {
+        throw new Error("Freelancer data is missing an id, name, or portrait path.");
+      }
+
+      const summary = summarizeGames(games, freelancerData.freelancers, players);
+      normalGameCount = summary.normalGameCount;
+      rosterRows = createRankedRoster(summary, freelancerData.freelancers);
+      total.textContent = String(rosterRows.length);
+      loadStatus.hidden = true;
+      statsScroll.hidden = false;
+      updateSortIndicators();
+      renderRoster(search.value);
+    } catch (error) {
+      console.error("Failed to load freelancer statistics.", error);
+      loadStatus.classList.add("is-error");
+      loadStatus.textContent = `Unable to load freelancer statistics: ${error.message}`;
+      resultCount.textContent = "Statistics unavailable";
+    }
+  }
+
   search.addEventListener("input", () => renderRoster(search.value));
+  sortButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const key = button.dataset.sortKey;
+      if (sortState.key === key) {
+        sortState.direction = sortState.direction === "ascending" ? "descending" : "ascending";
+      } else {
+        sortState = {
+          key,
+          direction: key === "rank" || key === "name" ? "ascending" : "descending"
+        };
+      }
+      updateSortIndicators();
+      renderRoster(search.value);
+    });
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "/" && document.activeElement !== search && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
@@ -100,5 +317,5 @@
     }
   });
 
-  renderRoster("");
+  loadRoster();
 })();

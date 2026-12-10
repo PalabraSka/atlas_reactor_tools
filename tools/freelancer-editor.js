@@ -4,12 +4,6 @@
   const HINTS = ["health", "damage", "survival", "difficulty"];
   const ROLES = ["Firepower", "Frontline", "Support"];
   const elements = {
-    tabs: document.querySelector(".editor-tabs"),
-    mapTab: document.querySelector("#map-editor-tab"),
-    freelancerTab: document.querySelector("#freelancer-editor-tab"),
-    mapView: document.querySelector("#map-editor-view"),
-    freelancerView: document.querySelector("#freelancer-editor-view"),
-    context: document.querySelector("#editor-context"),
     importButton: document.querySelector("#freelancer-import-button"),
     importFile: document.querySelector("#freelancer-import-file"),
     exportButton: document.querySelector("#freelancer-export-button"),
@@ -27,20 +21,6 @@
   function announce(message, isError) {
     elements.status.textContent = message;
     elements.status.classList.toggle("is-error", Boolean(isError));
-  }
-
-  function activateTab(tab, moveFocus) {
-    const showMap = tab === elements.mapTab;
-    elements.mapTab.setAttribute("aria-selected", String(showMap));
-    elements.mapTab.tabIndex = showMap ? 0 : -1;
-    elements.mapTab.classList.toggle("is-active", showMap);
-    elements.freelancerTab.setAttribute("aria-selected", String(!showMap));
-    elements.freelancerTab.tabIndex = showMap ? -1 : 0;
-    elements.freelancerTab.classList.toggle("is-active", !showMap);
-    elements.mapView.hidden = !showMap;
-    elements.freelancerView.hidden = showMap;
-    elements.context.firstChild.textContent = showMap ? "MAP EDITOR " : "FREELANCER EDITOR ";
-    if (moveFocus) tab.focus();
   }
 
   function nullableString(value, label) {
@@ -414,23 +394,6 @@
     }
   }
 
-  elements.tabs.addEventListener("click", (event) => {
-    const tab = event.target.closest('[role="tab"]');
-    if (tab) activateTab(tab, false);
-  });
-  elements.tabs.addEventListener("keydown", (event) => {
-    const tabs = [elements.mapTab, elements.freelancerTab];
-    const currentIndex = tabs.indexOf(document.activeElement);
-    if (currentIndex < 0) return;
-    let nextIndex = currentIndex;
-    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-    else if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = tabs.length - 1;
-    else return;
-    event.preventDefault();
-    activateTab(tabs[nextIndex], true);
-  });
   elements.importButton.addEventListener("click", () => elements.importFile.click());
   elements.importFile.addEventListener("change", () => importFreelancers(elements.importFile.files));
   elements.exportButton.addEventListener("click", exportFreelancers);

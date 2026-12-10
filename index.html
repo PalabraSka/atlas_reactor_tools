@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101511">
-    <meta name="description" content="Atlas Reactor tactical tools and freelancer roster.">
+    <meta name="description" content="Atlas Reactor tactical tools and Normal game freelancer statistics.">
     <title>Atlas Reactor Tools</title>
     <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
@@ -43,12 +43,12 @@
       <section class="roster-section" aria-labelledby="page-title">
         <div class="page-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>ATLAS REACTOR / ROSTER</p>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>ATLAS REACTOR / NORMAL MATCH STATS</p>
             <h1 id="page-title">Freelancers</h1>
-            <p class="subtitle">Get to know the roster. Your next winning team starts here.</p>
+            <p class="subtitle">Normal game performance across the freelancer roster.</p>
           </div>
           <div class="roster-total" aria-label="Total freelancers">
-            <span class="total-number" id="roster-total">33</span>
+            <span class="total-number" id="roster-total">—</span>
             <span class="total-label">FREELANCERS</span>
           </div>
         </div>
@@ -63,16 +63,60 @@
             <input id="freelancer-search" type="search" placeholder="Search freelancers..." autocomplete="off">
             <kbd>/</kbd>
           </label>
-          <p class="results-count" id="results-count" aria-live="polite">Showing 33 freelancers</p>
+          <p class="results-count" id="results-count" aria-live="polite">Loading Normal game data...</p>
         </div>
 
-        <ul class="freelancer-grid" id="freelancer-grid" aria-label="Freelancer roster"></ul>
+        <p class="load-status" id="load-status" role="status" aria-live="polite">Loading freelancer and Normal game data...</p>
+        <div class="stats-scroll" id="stats-scroll" hidden>
+          <table class="freelancer-table">
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2" class="rank-column" aria-sort="ascending">
+                  <button class="sort-button" type="button" data-sort-key="rank">Rank</button>
+                </th>
+                <th scope="col" rowspan="2" class="portrait-column"><span class="visually-hidden">Portrait</span></th>
+                <th scope="col" rowspan="2" class="freelancer-column">
+                  <button class="sort-button" type="button" data-sort-key="name">Freelancer</button>
+                </th>
+                <th scope="col" rowspan="2" class="number-column">
+                  <button class="sort-button" type="button" data-sort-key="winRate">Win rate</button>
+                </th>
+                <th scope="col" rowspan="2" class="number-column">
+                  <button class="sort-button" type="button" data-sort-key="pickRate">Pick rate</button>
+                </th>
+                <th scope="col" rowspan="2" class="number-column">
+                  <button class="sort-button" type="button" data-sort-key="games">Games</button>
+                </th>
+                <th scope="col" rowspan="2" class="number-column">Corrected win rate</th>
+                <th scope="colgroup" colspan="5" class="best-group">Best on freelancer</th>
+              </tr>
+              <tr>
+                <th scope="col" class="best-player-column">
+                  <button class="sort-button" type="button" data-sort-key="bestPlayerName">Player</button>
+                </th>
+                <th scope="col" class="number-column">
+                  <button class="sort-button" type="button" data-sort-key="playerWinRate">Player win rate</button>
+                </th>
+                <th scope="col" class="number-column">
+                  <button class="sort-button" type="button" data-sort-key="bestWinRate">Win rate</button>
+                </th>
+                <th scope="col" class="number-column">
+                  <button class="sort-button" type="button" data-sort-key="bestGames">Games</button>
+                </th>
+                <th scope="col" class="number-column">
+                  <button class="sort-button" type="button" data-sort-key="bestDelta">Delta</button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="freelancer-rows"></tbody>
+          </table>
+        </div>
         <p class="empty-state" id="empty-state" hidden>No freelancers match that search.</p>
       </section>
 
       <footer class="page-footer">
         <span>ATLAS REACTOR TOOLKIT</span>
-        <span>ROSTER DATABASE <span class="footer-divider">/</span> V1</span>
+        <span>NORMAL GAME STATS <span class="footer-divider">/</span> V1</span>
       </footer>
     </main>
   </body>

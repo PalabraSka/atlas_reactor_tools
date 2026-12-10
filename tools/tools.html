@@ -7,6 +7,7 @@
     <title>Atlas Reactor — Tool Editors</title>
     <link rel="stylesheet" href="tools.css">
     <script src="tools.js" defer></script>
+    <script src="map-editor.js" defer></script>
     <script src="freelancer-editor.js" defer></script>
     <script src="ingest-game-data.js" defer></script>
   </head>
@@ -54,7 +55,9 @@
         <section class="map-settings panel" aria-label="Map settings">
           <label class="field map-name-field">
             <span class="field-label">MAP NAME</span>
-            <input id="map-name" type="text" value="Untitled map" maxlength="80">
+            <select id="map-name" disabled>
+              <option value="">Loading maps...</option>
+            </select>
           </label>
           <div class="dimension-fields">
             <label class="field">
@@ -76,7 +79,7 @@
               <p class="eyebrow">MAP ASSETS</p>
               <h2>Images</h2>
             </div>
-            <p>Images are previewed while editing; place them in <code>data/images/</code> to load them again later.</p>
+            <p>Map images are referenced in <code>data/maps.json</code>; layout data is saved separately in <code>data/maps/</code>.</p>
           </div>
           <div class="asset-grid">
             <section class="image-asset" aria-label="Editor background image">
@@ -88,11 +91,7 @@
                 <span>No background image</span>
               </div>
               <div class="image-asset-controls">
-                <div class="upload-actions">
-                  <button class="button button-secondary" id="background-upload-button" type="button">Import background</button>
-                  <input id="background-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-                  <button class="button button-quiet" id="background-clear-button" type="button" disabled>Remove</button>
-                </div>
+                <span class="asset-note" id="background-image-label">Selected map background</span>
                 <label class="opacity-control" for="background-opacity">
                   <span>OPACITY</span>
                   <input id="background-opacity" type="range" min="10" max="100" value="55">
@@ -102,19 +101,14 @@
             </section>
             <section class="image-asset" aria-label="Map-list cover image">
               <div class="image-asset-heading">
-                <div><h3>Map-list image</h3><p>Saved with the map as its card artwork</p></div>
+                <div><h3>Map-list image</h3><p>Referenced in maps.json as its card artwork</p></div>
                 <span class="asset-tag">THUMBNAIL</span>
               </div>
               <div class="image-preview thumbnail-preview" id="thumbnail-preview">
                 <span>No map-list image</span>
               </div>
               <div class="image-asset-controls thumbnail-controls">
-                <div class="upload-actions">
-                  <button class="button button-secondary" id="thumbnail-upload-button" type="button">Choose image</button>
-                  <input id="thumbnail-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-                  <button class="button button-quiet" id="thumbnail-clear-button" type="button" disabled>Remove</button>
-                </div>
-                <span class="asset-note">Up to 5 MB · PNG, JPG, WebP, GIF</span>
+                <span class="asset-note" id="thumbnail-image-label">Selected map-list image</span>
               </div>
             </section>
           </div>
@@ -129,7 +123,7 @@
               </div>
               <span class="heading-index">01</span>
             </div>
-            <div class="tool-list" id="tile-tools" role="radiogroup" aria-label="Tile type">
+            <div class="tool-list" id="tile-tools" role="radiogroup" aria-label="Terrain type">
               <button class="tile-tool is-selected" type="button" role="radio" aria-checked="true" data-tile="normal">
                 <span class="swatch swatch-normal" aria-hidden="true"></span><span>Normal</span><kbd>1</kbd>
               </button>
@@ -145,42 +139,126 @@
             </div>
 
             <div class="section-divider"></div>
-            <div class="subsection-heading">
-              <h3>Power-up pad</h3>
-              <span class="swatch swatch-pad" aria-hidden="true"></span>
+            <div class="panel-heading cover-heading">
+              <div>
+                <p class="eyebrow">EDGE DETAILS</p>
+                <h2>Edges</h2>
+              </div>
+              <span class="heading-index">02</span>
             </div>
-            <label class="field power-field">
-              <span class="field-label">POWER-UP TYPE</span>
-              <select id="power-type">
-                <option value="might">Might</option>
-                <option value="heal">Heal</option>
-                <option value="energy">Energy</option>
-                <option value="haste">Haste</option>
-                <option value="xRay">X-Ray vision</option>
-                <option value="carousel">Carousel</option>
-              </select>
-            </label>
-            <button class="tile-tool power-tool" type="button" role="radio" aria-checked="false" data-tile="powerup">
-              <span class="power-icon" aria-hidden="true">✦</span><span>Place pad</span><kbd>5</kbd>
-            </button>
-            <p class="tool-hint">Choose a pad type, then click tiles to paint. Carousel starts with Might.</p>
+            <div class="tool-list" id="edge-tools" role="radiogroup" aria-label="Edge detail tools">
+              <button class="tile-tool edge-tool" type="button" role="radio" aria-checked="false" data-edge-type="wall">
+                <span class="edge-tool-icon edge-tool-wall" aria-hidden="true"></span><span>Full wall</span>
+              </button>
+              <button class="tile-tool edge-tool" type="button" role="radio" aria-checked="false" data-edge-type="halfCover">
+                <span class="edge-tool-icon edge-tool-cover" aria-hidden="true"></span><span>Half cover</span>
+              </button>
+            </div>
+            <p class="tool-hint">Select a detail, then click a shared edge between tiles.</p>
 
             <div class="section-divider"></div>
             <div class="panel-heading cover-heading">
               <div>
-                <p class="eyebrow">EDGE DETAIL</p>
-                <h2>Half cover</h2>
+                <p class="eyebrow">POWER-UP TOOLS</p>
+                <h2>Power-ups</h2>
               </div>
-              <span class="heading-index">02</span>
+              <span class="heading-index">03</span>
             </div>
-            <button class="cover-toggle" id="cover-toggle" type="button" aria-pressed="false">
-              <span class="cover-icon" aria-hidden="true"></span>
-              <span><strong>Place cover</strong><small>Toggle shared edges</small></span>
-              <kbd>C</kbd>
-            </button>
-            <p class="tool-hint">Cover sits between tiles. Turn this on, then click an inner tile edge.</p>
+            <div class="powerup-rule-headings" aria-hidden="true">
+              <span>POWER-UP</span><span>FIRST</span><span>ABSENT</span>
+            </div>
+            <div class="powerup-tools" id="powerup-tools" role="group" aria-label="Power-up tools and map timing">
+              <div class="powerup-tool-row">
+                <button class="powerup-tool" type="button" data-power="might" aria-pressed="false">
+                  <span class="powerup-icon power-might" aria-hidden="true">✦</span><span>Might</span>
+                </button>
+                <input class="powerup-rule-input" type="number" min="1" step="1" value="1" data-power="might" data-rule="firstSpawnTurn" aria-label="Might first spawn turn">
+                <input class="powerup-rule-input" type="number" min="0" step="1" value="6" data-power="might" data-rule="respawnTurns" aria-label="Might turns absent before respawn">
+              </div>
+              <div class="powerup-tool-row">
+                <button class="powerup-tool" type="button" data-power="heal" aria-pressed="false">
+                  <span class="powerup-icon power-heal" aria-hidden="true">+</span><span>Heal</span>
+                </button>
+                <input class="powerup-rule-input" type="number" min="1" step="1" value="1" data-power="heal" data-rule="firstSpawnTurn" aria-label="Heal first spawn turn">
+                <input class="powerup-rule-input" type="number" min="0" step="1" value="4" data-power="heal" data-rule="respawnTurns" aria-label="Heal turns absent before respawn">
+              </div>
+              <div class="powerup-tool-row">
+                <button class="powerup-tool" type="button" data-power="energy" aria-pressed="false">
+                  <span class="powerup-icon power-energy" aria-hidden="true">⚡</span><span>Energy</span>
+                </button>
+                <input class="powerup-rule-input" type="number" min="1" step="1" value="1" data-power="energy" data-rule="firstSpawnTurn" aria-label="Energy first spawn turn">
+                <input class="powerup-rule-input" type="number" min="0" step="1" value="4" data-power="energy" data-rule="respawnTurns" aria-label="Energy turns absent before respawn">
+              </div>
+              <div class="powerup-tool-row">
+                <button class="powerup-tool" type="button" data-power="haste" aria-pressed="false">
+                  <span class="powerup-icon power-haste" aria-hidden="true">»</span><span>Haste</span>
+                </button>
+                <input class="powerup-rule-input" type="number" min="1" step="1" value="1" data-power="haste" data-rule="firstSpawnTurn" aria-label="Haste first spawn turn">
+                <input class="powerup-rule-input" type="number" min="0" step="1" value="4" data-power="haste" data-rule="respawnTurns" aria-label="Haste turns absent before respawn">
+              </div>
+              <div class="powerup-tool-row">
+                <button class="powerup-tool" type="button" data-power="xRay" aria-pressed="false">
+                  <span class="powerup-icon power-xRay" aria-hidden="true">◉</span><span>X-Ray vision</span>
+                </button>
+                <input class="powerup-rule-input" type="number" min="1" step="1" value="15" data-power="xRay" data-rule="firstSpawnTurn" aria-label="X-Ray vision first spawn turn">
+                <input class="powerup-rule-input" type="number" min="0" step="1" value="0" data-power="xRay" data-rule="respawnTurns" aria-label="X-Ray vision turns absent before respawn">
+              </div>
+              <div class="powerup-tool-row">
+                <button class="powerup-tool" type="button" data-power="carousel" aria-pressed="false">
+                  <span class="powerup-icon power-carousel" aria-hidden="true">⟳</span><span>Carousel</span>
+                </button>
+                <input class="powerup-rule-input" type="number" min="1" step="1" value="1" data-power="carousel" data-rule="firstSpawnTurn" aria-label="Carousel first spawn turn">
+                <input class="powerup-rule-input" type="number" min="0" step="1" value="3" data-power="carousel" data-rule="respawnTurns" aria-label="Carousel turns absent before respawn">
+              </div>
+            </div>
+            <p class="tool-hint">Timing applies to every pad of that type on this map. 0 absent turns means no respawn; the carousel starts with Might.</p>
+            <button class="editor-mode-button" id="powerup-remove-toggle" type="button" aria-pressed="false">Remove pad</button>
+            <p class="tool-hint" id="powerup-selected-label">Select a power-up tool, then click a tile to place it.</p>
+
+            <div class="section-divider"></div>
+            <div class="panel-heading cover-heading">
+              <div>
+                <p class="eyebrow">START POSITIONS</p>
+                <h2>Spawns</h2>
+              </div>
+              <span class="heading-index">04</span>
+            </div>
+            <div class="spawn-slot-selector" id="spawn-slots">
+              <div class="spawn-slot-row" role="group" aria-label="Blue Team spawn slots">
+                <span class="spawn-team-label team-a">BLUE TEAM</span>
+                <div class="spawn-slot-buttons">
+                  <button class="spawn-slot team-a" type="button" data-team="A" data-player="1" aria-label="Blue Team, Player 1" aria-pressed="false">1</button>
+                  <button class="spawn-slot team-a" type="button" data-team="A" data-player="2" aria-label="Blue Team, Player 2" aria-pressed="false">2</button>
+                  <button class="spawn-slot team-a" type="button" data-team="A" data-player="3" aria-label="Blue Team, Player 3" aria-pressed="false">3</button>
+                  <button class="spawn-slot team-a" type="button" data-team="A" data-player="4" aria-label="Blue Team, Player 4" aria-pressed="false">4</button>
+                </div>
+              </div>
+              <div class="spawn-slot-row" role="group" aria-label="Red Team spawn slots">
+                <span class="spawn-team-label team-b">RED TEAM</span>
+                <div class="spawn-slot-buttons">
+                  <button class="spawn-slot team-b" type="button" data-team="B" data-player="1" aria-label="Red Team, Player 1" aria-pressed="false">1</button>
+                  <button class="spawn-slot team-b" type="button" data-team="B" data-player="2" aria-label="Red Team, Player 2" aria-pressed="false">2</button>
+                  <button class="spawn-slot team-b" type="button" data-team="B" data-player="3" aria-label="Red Team, Player 3" aria-pressed="false">3</button>
+                  <button class="spawn-slot team-b" type="button" data-team="B" data-player="4" aria-label="Red Team, Player 4" aria-pressed="false">4</button>
+                </div>
+              </div>
+            </div>
+            <p class="tool-hint" id="spawn-selected-label">Select a player slot, then click a tile. Press Delete to clear that spawn.</p>
+            <div class="subsection-heading first-turn-heading">
+              <h3>First-turn tiles</h3>
+            </div>
+            <div class="tool-list" id="first-turn-tools" role="radiogroup" aria-label="First-turn move tile tools">
+              <button class="tile-tool first-turn-tool" type="button" role="radio" aria-checked="false" data-team="A">
+                <span class="swatch swatch-first-turn-a" aria-hidden="true">↗</span><span>Blue Team</span>
+              </button>
+              <button class="tile-tool first-turn-tool" type="button" role="radio" aria-checked="false" data-team="B">
+                <span class="swatch swatch-first-turn-b" aria-hidden="true">↗</span><span>Red Team</span>
+              </button>
+            </div>
+            <p class="tool-hint">Choose a team to mark or erase its shared first-turn move tiles.</p>
             <div class="legend">
               <span><i class="legend-cover" aria-hidden="true"></i> Half cover</span>
+              <span><i class="legend-wall" aria-hidden="true"></i> Full wall</span>
               <span><i class="legend-pad" aria-hidden="true">✦</i> Power-up</span>
             </div>
           </aside>
@@ -257,7 +335,7 @@
           <div class="file-actions">
             <button class="button button-secondary" id="ingest-run-button" type="button" disabled>Process &amp; Merge</button>
             <button class="button button-primary" id="ingest-download-matches" type="button" disabled>
-              <span aria-hidden="true">↓</span> matches.json
+              <span aria-hidden="true">↓</span> games.json
             </button>
             <button class="button button-primary" id="ingest-download-players" type="button" disabled>
               <span aria-hidden="true">↓</span> players.json
@@ -271,7 +349,7 @@
               <p class="eyebrow">DATA SOURCES</p>
               <h2><span id="ingest-match-count">0</span> matches · <span id="ingest-player-count">0</span> players</h2>
             </div>
-            <p>Existing <code>data/matches.json</code> and <code>data/players.json</code> are loaded automatically when served locally, or you can select them manually below.</p>
+            <p>Existing <code>data/games.json</code> and <code>data/players.json</code> are loaded automatically when served locally, or you can select them manually below.</p>
           </div>
           <div class="asset-grid">
             <section class="image-asset" aria-label="Discord export logs">
@@ -292,7 +370,7 @@
                 <span class="asset-tag">MERGE</span>
               </div>
               <div class="upload-actions">
-                <button class="button button-secondary" id="ingest-existing-button" type="button">Load matches / players JSON</button>
+                <button class="button button-secondary" id="ingest-existing-button" type="button">Load games / players JSON</button>
                 <input id="ingest-existing-file" type="file" accept=".json,application/json" multiple hidden>
               </div>
               <span class="asset-note" id="ingest-existing-label">Using auto-loaded data (if available)</span>

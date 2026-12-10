@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101511">
+    <meta name="description" content="Normal game statistics and player performance for an Atlas Reactor freelancer.">
+    <title>Freelancer Stats | Atlas Reactor Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="freelancer.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Atlas Reactor tools home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ATLAS <span class="brand-muted">REACTOR</span></span>
+      </a>
+      <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span>TACTICAL OPERATIONS</span>
+    </header>
+
+    <main class="workspace">
+      <nav class="tool-nav" aria-label="Tool sections">
+        <a class="nav-item is-active" href="index.html" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">01</span>
+          <span>Freelancers</span>
+        </a>
+        <a class="nav-item" href="tools/tools.html">
+          <span class="nav-icon" aria-hidden="true">02</span>
+          <span>Map editor</span>
+        </a>
+        <button class="nav-item" type="button" disabled>
+          <span class="nav-icon" aria-hidden="true">03</span>
+          <span>Draft</span>
+          <span class="nav-soon">SOON</span>
+        </button>
+        <button class="nav-item" type="button" disabled>
+          <span class="nav-icon" aria-hidden="true">04</span>
+          <span>Stats</span>
+          <span class="nav-soon">SOON</span>
+        </button>
+      </nav>
+
+      <section class="freelancer-section" aria-labelledby="profile-name">
+        <a class="back-link" href="index.html">← All freelancers</a>
+        <p class="load-status" id="profile-status" role="status" aria-live="polite">Loading freelancer statistics...</p>
+
+        <div id="profile-content" hidden>
+          <header class="profile-heading">
+            <div class="profile-identity">
+              <div class="profile-portrait-wrap">
+                <img class="profile-portrait" id="profile-image" alt="">
+                <span class="profile-portrait-fallback" id="profile-image-fallback" aria-hidden="true" hidden></span>
+              </div>
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>NORMAL MATCH PROFILE</p>
+                <h1 id="profile-name"></h1>
+                <p class="subtitle" id="profile-details"></p>
+              </div>
+            </div>
+            <div class="profile-meta">
+              <p class="profile-rank"><span>ROSTER RANK</span><strong id="profile-rank">—</strong></p>
+              <dl class="profile-quick-stats">
+                <div><dt>Win rate</dt><dd id="profile-win-rate">—</dd></div>
+                <div><dt>Pick rate</dt><dd id="profile-pick-rate">—</dd></div>
+                <div><dt>Games</dt><dd id="profile-games">—</dd></div>
+                <div><dt>Corrected win rate</dt><dd id="profile-corrected-win-rate">—</dd></div>
+              </dl>
+            </div>
+          </header>
+
+          <section class="profile-stats" aria-label="Freelancer statistics">
+            <article class="profile-stat profile-stat-combat">
+              <h2>Average per game</h2>
+              <dl>
+                <div>
+                  <dt>Takedowns</dt>
+                  <dd id="profile-average-takedowns">—</dd>
+                  <span class="metric-delta" id="profile-delta-takedowns">—</span>
+                </div>
+                <div>
+                  <dt>Deaths</dt>
+                  <dd id="profile-average-deaths">—</dd>
+                  <span class="metric-delta" id="profile-delta-deaths">—</span>
+                </div>
+                <div>
+                  <dt>Deathblows</dt>
+                  <dd id="profile-average-deathblows">—</dd>
+                  <span class="metric-delta" id="profile-delta-deathblows">—</span>
+                </div>
+              </dl>
+            </article>
+            <article class="profile-stat">
+              <h2>Average damage / turn</h2>
+              <p id="profile-average-damage">—</p>
+              <div class="metric-comparison"><span class="metric-delta" id="profile-delta-damage">—</span><span>vs other freelancers</span></div>
+            </article>
+            <article class="profile-stat">
+              <h2>Average healing / turn</h2>
+              <p id="profile-average-healing">—</p>
+              <div class="metric-comparison"><span class="metric-delta" id="profile-delta-healing">—</span><span>vs other freelancers</span></div>
+            </article>
+            <article class="profile-stat">
+              <h2>Average damage received / turn</h2>
+              <p id="profile-average-received">—</p>
+              <div class="metric-comparison"><span class="metric-delta" id="profile-delta-received">—</span><span>vs other freelancers</span></div>
+            </article>
+          </section>
+          <p class="metric-legend">Green means favorable and red unfavorable compared with the average of other freelancers in the same role.</p>
+
+          <div class="detail-tabs" role="tablist" aria-label="Freelancer breakdowns">
+            <button class="detail-tab" id="freelancer-breakdown-tab" type="button" role="tab" aria-selected="false" aria-controls="freelancer-breakdown-panel" tabindex="-1">Freelancers</button>
+            <button class="detail-tab" id="map-breakdown-tab" type="button" role="tab" aria-selected="false" aria-controls="map-breakdown-panel" tabindex="-1">Maps</button>
+            <button class="detail-tab" id="player-leaderboard-tab" type="button" role="tab" aria-selected="true" aria-controls="player-leaderboard-panel" tabindex="0">Player leaderboard</button>
+          </div>
+
+          <section class="detail-panel" id="freelancer-breakdown-panel" role="tabpanel" aria-labelledby="freelancer-breakdown-tab" hidden>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">FREELANCER BREAKDOWN</p>
+                <h2>Freelancer matchups</h2>
+              </div>
+            </div>
+            <p class="empty-state">Freelancer matchup statistics will be added here.</p>
+          </section>
+
+          <section class="detail-panel" id="map-breakdown-panel" role="tabpanel" aria-labelledby="map-breakdown-tab" hidden>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">MAP BREAKDOWN</p>
+                <h2>Performance by map</h2>
+              </div>
+              <p class="results-count" id="map-count"></p>
+            </div>
+            <p class="section-note">Win rate and pick rate for this freelancer on each map. Pick rate is based on all Normal games played on that map.</p>
+            <div class="stats-scroll">
+              <table class="player-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Map</th>
+                    <th scope="col">Win rate</th>
+                    <th scope="col">Games</th>
+                    <th scope="col">Pick rate on map</th>
+                  </tr>
+                </thead>
+                <tbody id="map-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="detail-panel" id="player-leaderboard-panel" role="tabpanel" aria-labelledby="player-leaderboard-tab">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PLAYER BREAKDOWN</p>
+                <h2>Player leaderboard</h2>
+              </div>
+              <p class="results-count" id="qualified-player-count"></p>
+            </div>
+            <p class="section-note">Players with at least 20 Normal games on this freelancer. Select a column heading to sort.</p>
+            <div class="player-toolbar">
+              <label class="search-box player-search-box">
+                <span class="visually-hidden">Filter players</span>
+                <input id="player-search" type="search" placeholder="Filter players..." autocomplete="off">
+              </label>
+              <p class="results-count" id="filtered-player-count" aria-live="polite"></p>
+            </div>
+            <div class="stats-scroll">
+              <table class="player-table">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="none"><button class="player-sort-button" type="button" data-sort-key="rank">Rank</button></th>
+                    <th scope="col" aria-sort="none"><button class="player-sort-button" type="button" data-sort-key="name">Player</button></th>
+                    <th scope="col" aria-sort="none"><button class="player-sort-button" type="button" data-sort-key="winRate">Win rate on freelancer</button></th>
+                    <th scope="col" aria-sort="none"><button class="player-sort-button" type="button" data-sort-key="games">Games on freelancer</button></th>
+                    <th scope="col" aria-sort="none"><button class="player-sort-button" type="button" data-sort-key="overallWinRate">Overall win rate</button></th>
+                    <th scope="col" aria-sort="descending"><button class="player-sort-button" type="button" data-sort-key="delta">Delta</button></th>
+                  </tr>
+                </thead>
+                <tbody id="player-rows"></tbody>
+              </table>
+            </div>
+            <p class="empty-state" id="player-empty-state" hidden>No players match this filter.</p>
+          </section>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>ATLAS REACTOR TOOLKIT</span>
+        <span>NORMAL GAME STATS <span class="footer-divider">/</span> V1</span>
+      </footer>
+    </main>
+  </body>
+</html>

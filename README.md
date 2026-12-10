@@ -10,34 +10,50 @@ Open `tools/tools.html` through a local web server and choose the **Freelancer e
 
 ## Map editor
 
-Open `tools.html` in a browser to create and edit tile-based maps. Choose a terrain or power-up tool and click or drag on the grid to paint. Resize the map while preserving tiles that still fit. Use **Import JSON** to continue editing a saved map, and **Export JSON** to download it.
+Open `tools.html` in a browser to create and edit tile-based maps. Choose a terrain tool or an editor mode, then click or drag on the grid. Resize the map while preserving content that still fits. Use **Import JSON** to continue editing a saved map, and **Export JSON** to download it.
 
-The editor supports maps up to 40 × 40. Normal tiles are walkable; walls block movement and abilities; semi-walls block movement but allow abilities; bushes hide occupants from observers outside the bush. Half cover is stored on the shared edge between two adjacent tiles, separately from the terrain.
+The editor supports maps up to 40 × 40. Normal tiles are walkable; walls block movement and abilities; semi-walls block movement but allow abilities; bushes hide occupants from observers outside the bush. Spawn markers identify the starting position for each of four players on the Blue Team or Red Team. Select a player slot to place or move its spawn; press Delete while the slot is active to clear it. First-turn move tiles are a separate set shared by everyone on that team and use the Blue/Red Team buttons in the spawn section.
 
-Power-up pads use one of `might`, `heal`, `energy`, `haste`, `xRay`, or `carousel`. A Carousel cycles randomly among Might, Heal, Energy, and Haste, starting with Might.
+Power-up pads are overlays on terrain and use one of `might`, `heal`, `energy`, `haste`, `xRay`, or `carousel`. Select a power-up tool and click the grid to place it. Timing rules are stored per map and apply to every pad of the same type; each tool row contains that type's first-spawn and absent-turn settings. `firstSpawnTurn` sets the first appearance; `respawnTurns` counts full turns absent after collection, with `0` meaning no respawn. Defaults are Might: turn 1 and 6 absent turns; Heal, Energy, and Haste: turn 1 and 4 absent turns; X-Ray: turn 15 and never respawns; Carousel: turn 1, starts with Might, and returns after 3 absent turns. A Carousel cycles randomly among Might, Heal, Energy, and Haste.
 
-The map JSON format is:
+Half cover and full walls are exclusive edge details stored between adjacent tiles. Select an edge tool and click a shared tile edge to place or remove it. Map background and thumbnail paths are managed by `data/maps.json`, separately from the map layout.
+
+The map JSON format (version 3) is:
 
 ```json
 {
-  "formatVersion": 1,
+  "formatVersion": 3,
   "name": "Example map",
   "width": 2,
   "height": 1,
   "tiles": [
     [
       { "type": "normal" },
-      { "type": "powerup", "power": "might" }
+      { "type": "bush" }
     ]
   ],
-  "covers": [
-    { "x": 0, "y": 0, "edge": "east" }
+  "powerups": [
+    { "x": 0, "y": 0, "power": "might" }
   ],
-  "images": {
-    "background": "arena-background.png",
-    "thumbnail": "arena-card.png"
-  }
+  "powerupRules": {
+    "might": { "firstSpawnTurn": 1, "respawnTurns": 6 },
+    "heal": { "firstSpawnTurn": 1, "respawnTurns": 4 },
+    "energy": { "firstSpawnTurn": 1, "respawnTurns": 4 },
+    "haste": { "firstSpawnTurn": 1, "respawnTurns": 4 },
+    "xRay": { "firstSpawnTurn": 15, "respawnTurns": 0 },
+    "carousel": { "firstSpawnTurn": 1, "respawnTurns": 3, "startsWith": "might" }
+  },
+  "spawns": [
+    { "team": "A", "player": 1, "x": 0, "y": 0 }
+  ],
+  "firstTurnMoves": {
+    "A": [{ "x": 0, "y": 0 }],
+    "B": []
+  },
+  "edges": [
+    { "x": 0, "y": 0, "edge": "east", "type": "halfCover" }
+  ]
 }
 ```
 
-Coordinates are zero-based. Cover edges use `east` or `south` to represent each shared boundary once. Tile types are `normal`, `wall`, `semiWall`, `bush`, and `powerup`. The optional `images` object stores only the `background` and `thumbnail` filenames, never image contents. Keep those PNG, JPG, WebP, or GIF files (up to 5 MB each) under `data/images/`; the editor previews chosen files for the current session and resolves saved filenames from that folder when reopening a map. The browser editor cannot copy files into that folder, so add the selected image files there separately.
+Coordinates are zero-based. Edge directions use `east` or `south` to represent each shared boundary once; edge types are `halfCover` and `wall`. Terrain types are `normal`, `wall`, `semiWall`, and `bush`. Version 1 and 2 files are accepted. Version 1 power-up tiles and covers migrate to features; version 2 per-pad timings consolidate into map-wide rules, retaining the first non-default timing for each type. Export writes version 3. Shared first-turn tiles are shown with a single team-colored glow, or split diagonally when both teams share a tile.
