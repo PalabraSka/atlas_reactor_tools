@@ -12,6 +12,7 @@
 
   // Statistics adjustments
   const DELTA_PRIOR_GAMES = 30;
+  const MINIMUM_GAMES_ON_FREELANCER = 10
   
   const status = document.querySelector("#profile-status");
   const content = document.querySelector("#profile-content");
