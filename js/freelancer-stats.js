@@ -1,13 +1,13 @@
 "use strict";
 
 (() => {
-  const MIN_PLAYER_GAMES = 20;
   const DELTA_PRIOR_GAMES = 20;
   const integerFormatter = new Intl.NumberFormat("en-US");
   const percentFormatter = new Intl.NumberFormat("en-US", {
     style: "percent",
     maximumFractionDigits: 1
   });
+  const jsonPath = "../data/"
   const status = document.querySelector("#profile-status");
   const content = document.querySelector("#profile-content");
   const playerRows = document.querySelector("#player-rows");
@@ -202,7 +202,6 @@
       ? freelancerStats.wins / freelancerStats.games
       : null;
     return [...(summary.playerFreelancerStats.get(freelancer.id) || new Map()).entries()]
-      .filter(([, stats]) => stats.games >= MIN_PLAYER_GAMES)
       .map(([playerId, stats]) => {
         const overall = summary.playerStats.get(playerId);
         const otherGames = overall.games - stats.games;
@@ -386,7 +385,7 @@
     const modeLabel = window.atlasGameMode.label(selectedGameMode);
     profileModeLabel.textContent = `${modeLabel.toUpperCase()} MATCH PROFILE`;
     mapSectionNote.textContent = `Win rate and pick rate for this freelancer on each map. Pick rate is based on all ${modeLabel} games played on that map.`;
-    playerSectionNote.textContent = `Players with at least ${MIN_PLAYER_GAMES} ${modeLabel} games on this freelancer. Select a column heading to sort.`;
+    playerSectionNote.textContent = `Select a column heading to sort.`;
     footerModeLabel.firstChild.textContent = `${modeLabel.toUpperCase()} GAME STATS `;
   }
 
@@ -414,10 +413,10 @@
 
     try {
       const [freelancerResponse, games, playerResponse, mapResponse] = await Promise.all([
-        fetch("data/freelancers.json"),
-        window.loadGameDataShards("data/games/"),
-        fetch("data/players.json"),
-        fetch("data/maps.json")
+        fetch(jsonPath + "freelancers.json"),
+        window.loadGameDataShards(jsonPath + "/games/"),
+        fetch(jsonPath + "players.json"),
+        fetch(jsonPath + "maps.json")
       ]);
       const failedResponse = [freelancerResponse, playerResponse, mapResponse].find((response) => !response.ok);
       if (failedResponse) {
