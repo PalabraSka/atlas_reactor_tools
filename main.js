@@ -11,7 +11,6 @@
   const modeEyebrow = document.querySelector("#mode-eyebrow");
   const modeSubtitle = document.querySelector("#mode-subtitle");
   const footerModeLabel = document.querySelector("#footer-mode-label");
-  const MIN_BEST_PLAYER_GAMES = 20;
   const DELTA_PRIOR_GAMES = 20;
   const integerFormatter = new Intl.NumberFormat("en-US");
   const sortButtons = [...document.querySelectorAll(".sort-button")];
@@ -130,7 +129,6 @@
 
   function getBestPlayer(freelancerStats, playerStats, players) {
     const qualifiedPlayers = [...freelancerStats.players.entries()]
-      .filter(([, stats]) => stats.games >= MIN_BEST_PLAYER_GAMES)
       .map(([playerId, freelancerRecord]) => {
         const overall = playerStats.get(playerId);
         const otherGames = overall.games - freelancerRecord.games;
