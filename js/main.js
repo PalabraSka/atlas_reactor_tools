@@ -65,7 +65,7 @@
   function createFreelancerLink(freelancer) {
     const link = document.createElement("a");
     link.className = "freelancer-link";
-    link.href = `freelancer.html?id=${encodeURIComponent(freelancer.id)}`;
+    link.href = `html/freelancer.html?id=${encodeURIComponent(freelancer.id)}`;
     link.textContent = freelancer.name;
     return link;
   }
