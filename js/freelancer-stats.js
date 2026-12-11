@@ -1,13 +1,18 @@
 "use strict";
 
 (() => {
-  const DELTA_PRIOR_GAMES = 20;
   const integerFormatter = new Intl.NumberFormat("en-US");
   const percentFormatter = new Intl.NumberFormat("en-US", {
     style: "percent",
     maximumFractionDigits: 1
   });
+
+  // Pathing constants
   const jsonPath = "../data/"
+
+  // Statistics adjustments
+  const DELTA_PRIOR_GAMES = 30;
+  
   const status = document.querySelector("#profile-status");
   const content = document.querySelector("#profile-content");
   const playerRows = document.querySelector("#player-rows");
