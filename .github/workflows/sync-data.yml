@@ -1,0 +1,31 @@
+name: Sync Atlas Reactor Match Data
+
+on:
+  schedule:
+    - cron: '0 */2 * * *' # Runs every 2 hours automatically
+  workflow_dispatch:       # Allows you to click "Run workflow" manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch incremental match data
+        run: node scripts/sync-db.js
+
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add data/snapshot.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update match snapshot" && git push)
