@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { formatStatItem } from '../js/services/formatter.js';
 
-const API_URL = 'https://evos.live';
+const API_URL = 'https://stats-production.evos.live/api/stats';
 const DATA_DIR = path.resolve('data');
 const MANIFEST_PATH = path.join(DATA_DIR, 'manifest.json');
 const PAGE_SIZE = 100;
