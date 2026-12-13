@@ -441,6 +441,17 @@
     } catch (error) {
       announce(`Failed to export game shards: ${error.message}`, true);
     }
+
+    async function getUsers() {
+  const params = new URLSearchParams({
+    role: 'admin',
+    limit: '10'
+  });
+}
+
+getUsers();
+
+
   });
   elements.downloadPlayers.addEventListener("click", () => downloadJson(mergedPlayers, "players.json"));
 

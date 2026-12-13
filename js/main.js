@@ -23,6 +23,50 @@
   let selectedGameMode = window.atlasGameMode.current();
   let loadedRosterData = null;
 
+
+  document.getElementById('query-test').addEventListener('click', async () => {
+    const button = document.getElementById('query-test');
+    button.disabled = true; // Prevent double-clicks while loading
+
+    try {
+      // 1. Fetch data from the REST API
+      const response = await fetch('https://stats-production.evos.live/api/advancedstats?populate=*', {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+      }
+
+      // 2. Parse JSON and format it nicely (2-space indentation)
+      const data = await response.json();
+      const jsonString = JSON.stringify(data, null, 2);
+
+      // 3. Create a Blob and trigger the file download
+      const blob = new Blob([jsonString], { type: 'application/json' });
+      const downloadUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = 'api-result.json'; // Name of the downloaded file
+      document.body.appendChild(link);
+      link.click();
+
+      // 4. Clean up the temporary link and URL
+      document.body.removeChild(link);
+      URL.revokeObjectURL(downloadUrl);
+
+    } catch (error) {
+      console.error('Download failed:', error);
+      alert('Failed to fetch or download the data.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   function createPortrait(freelancer) {
     const image = document.createElement("img");
     image.className = "freelancer-portrait";
