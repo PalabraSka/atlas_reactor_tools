@@ -21,7 +21,7 @@ jobs:
           node-version: '24'
 
       - name: Fetch incremental match data
-        run: node scripts/sync-db.js
+        run: node js/workflows/sync-db.js
 
       - name: Commit updated snapshot if changed
         run: |
