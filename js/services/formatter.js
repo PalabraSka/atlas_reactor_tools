@@ -5,10 +5,12 @@
 export const ALLOWED_GAMETYPES = new Set(['PvP', 'FourLancer']);
 
 /**
- * Formats one raw Strapi /stats item into JSON-safe { monthKey, match, row },
- * or returns null if the row lacks game metadata or is Coop/Custom.
+ * Formats one raw Strapi `/stats` item into JSON-safe match and participant objects.
+ * Returns `null` when game metadata is missing or when `gametype` is not `PvP` or `FourLancer`.
+ * @param {Object} item - Raw Strapi record containing `id` and `attributes` (with populated `game` and optional `advancedstats`)
+ * @returns {{ monthKey: string, match: Object, row: Object } | null} Formatted payload grouped by `YYYY-MM`, or `null` if skipped
  */
-export function formatStatItem(item) {
+export function formatStatItem(item)
 	const attr = item?.attributes;
 	const gameRel = attr?.game?.data;
 	if (!attr || !gameRel) return null;
