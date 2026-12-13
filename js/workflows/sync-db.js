@@ -1,7 +1,7 @@
 // scripts/sync-db.js
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { formatStatItem } from '../js/services/formatter.js';
+import { formatStatItem } from '../services/formatter.js';
 
 const API_URL = 'https://stats-production.evos.live/api/stats';
 const DATA_DIR = path.resolve('data');
