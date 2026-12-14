@@ -59,6 +59,7 @@ const state = {
 const navButtons = [...document.querySelectorAll(".nav-item[data-tab]")];
 const tabPanels = [...document.querySelectorAll("[data-tab-panel]")];
 const modeButtons = [...document.querySelectorAll(".game-mode-button[data-mode]")];
+const timeRangeSelect = document.querySelector("#time-range-select");
 
 const modeEyebrow = document.querySelector("#mode-eyebrow");
 const heroTitle = document.querySelector("#hero-title");
@@ -136,6 +137,12 @@ navButtons.forEach((btn) => {
 
 modeButtons.forEach((btn) => {
   btn.addEventListener("click", () => setGameMode(btn.dataset.mode));
+});
+
+timeRangeSelect.addEventListener("change", () => {
+  state.range = timeRangeSelect.value;
+  updateHeroAndChrome();
+  renderActiveTab();
 });
 
 window.addEventListener("hashchange", () => {

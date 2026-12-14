@@ -9,22 +9,47 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#freelancers" class="brand">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>ATLAS REACTOR <span class="brand-muted">/ TOOLKIT</span></span>
-      </a>
 
-      <div class="topbar-actions">
-        <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span> LIVE SNAPSHOTS</span>
-        <div class="game-mode-switch" role="group" aria-label="Game mode">
-          <button type="button" class="game-mode-button is-selected" data-mode="PvP" aria-pressed="true">NORMAL</button>
-          <button type="button" class="game-mode-button" data-mode="FourLancer" aria-pressed="false">4 LANCERS</button>
-        </div>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <!-- Left: Global Data Filters -->
+    <div class="topbar-filters">
+
+      <!-- Game Mode Switch -->
+      <div class="game-mode-switch" role="group" aria-label="Game mode">
+        <button type="button" class="game-mode-button is-selected" data-mode="PvP" aria-pressed="true">NORMAL</button>
+        <button type="button" class="game-mode-button" data-mode="FourLancer" aria-pressed="false">4 LANCERS</button>
+      </div>
+
+      <!-- Time Range Select -->
+      <div class="select-wrap">
+        <label class="visually-hidden" for="time-range-select">Time range</label>
+        <select id="time-range-select" class="time-range-select">
+          <option value="30d">LAST 30 DAYS</option>
+          <option value="6m">LAST 6 MONTHS</option>
+          <option value="1y">LAST YEAR</option>
+          <option value="all" selected>ALL TIME</option>
+        </select>
       </div>
     </div>
-  </header>
+
+    <!-- Center: Brand Logo & Title -->
+    <a href="#home" class="brand">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>ATLAS REACTOR <span class="brand-muted">/ TOOLKIT</span></span>
+    </a>
+
+    <!-- Right: Snapshot Status -->
+    <div class="topbar-status">
+      <span class="topbar-label">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="snapshot-status-text">LIVE SNAPSHOTS</span>
+      </span>
+    </div>
+  </div>
+</header>
+
 
   <main class="container workspace">
 
