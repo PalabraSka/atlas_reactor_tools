@@ -1,0 +1,94 @@
+.stats-scroll {
+  overflow: auto;
+  border: 1px solid #303c33;
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 11px;
+}
+
+.data-table--wide { min-width: 1240px; }
+
+.data-table th,
+.data-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table th {
+  background: var(--panel-elevated);
+  color: #aab5ac;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table thead th { border-bottom-color: var(--line-strong); }
+.data-table th.best-group { color: var(--green); text-align: center; }
+.data-table .number-column { text-align: right; }
+
+/* Sort Buttons */
+.sort-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.sort-button::after { margin-left: 5px; color: #647367; content: "↕"; }
+.data-table th[aria-sort="ascending"] .sort-button::after { color: var(--green); content: "↑"; }
+.data-table th[aria-sort="descending"] .sort-button::after { color: var(--green); content: "↓"; }
+.sort-button:focus-visible { outline: 1px solid var(--green); outline-offset: 3px; }
+
+/* Rows & Cells */
+.data-table td { color: #dce4dc; white-space: nowrap; }
+.data-table tbody tr { transition: background 0.15s; }
+.data-table tbody tr:hover { background: var(--panel-elevated); }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+
+.data-table .rank-cell { width: 58px; color: #92a087; font: 10px "DM Mono", monospace; text-align: center; }
+.data-table .portrait-cell { width: 58px; padding: 5px 8px; }
+.data-table .number-cell { min-width: 84px; font: 11px "DM Mono", monospace; font-variant-numeric: tabular-nums; text-align: right; }
+.data-table .group-start-cell { border-left: 1px solid var(--line-strong); }
+.data-table .placeholder-cell { color: #78857b; }
+
+/* Entity Names & Links */
+.entity-name { min-width: 165px; color: #f0f3ee; font: 600 12px "Space Grotesk", sans-serif; }
+.best-player-name { min-width: 150px; color: var(--green); font-weight: 600; }
+
+.entity-link {
+  color: inherit;
+  text-decoration-color: #596c57;
+  text-underline-offset: 3px;
+}
+
+.entity-link:hover { color: var(--green); text-decoration-color: currentColor; }
+.entity-link:focus-visible { border-radius: 2px; outline: 1px solid var(--green); outline-offset: 3px; }
+
+/* Portraits */
+.freelancer-portrait,
+.portrait-placeholder {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #3a493d;
+  border-radius: 4px;
+  background: #19211b;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.portrait-placeholder { color: #98a58f; font: 600 16px "Space Grotesk", sans-serif; }

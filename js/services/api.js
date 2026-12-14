@@ -1,7 +1,7 @@
 // js/services/api.js
 import { formatStatItem } from './formatter.js';
 
-const API_BASE_URL = 'https://evos.live';
+const API_BASE_URL = 'https://stats-production.evos.live/api';
 const ENDPOINT = '/stats';
 const DATA_DIR = './data';
 const PAGE_SIZE = 100;

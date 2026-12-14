@@ -1,140 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101511">
-    <meta name="description" content="Atlas Reactor tactical tools and game-mode freelancer statistics.">
-    <title>Atlas Reactor Tools</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Scripts -->
-    <script src="js/game-data-loader.js" defer></script>
-    <script src="js/game-mode.js" defer></script>
-    <script src="js/main.js" defer></script>
-    
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="index.html" aria-label="Atlas Reactor tools home">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Reactor Toolkit</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#freelancers" class="brand">
         <span class="brand-mark" aria-hidden="true">A</span>
-        <span>ATLAS <span class="brand-muted">REACTOR</span></span>
+        <span>ATLAS REACTOR <span class="brand-muted">/ TOOLKIT</span></span>
       </a>
-      <div class="topbar-actions">
-        <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span>EvoS Atlas Reactor</span>
-        
-        
-        <button id="query-test">Query Test</button>
 
+      <div class="topbar-actions">
+        <span class="topbar-label"><span class="status-dot" aria-hidden="true"></span> LIVE SNAPSHOTS</span>
         <div class="game-mode-switch" role="group" aria-label="Game mode">
-          <button class="game-mode-button" type="button" data-game-mode="Normal" aria-pressed="true">Normal</button>
-          <button class="game-mode-button" type="button" data-game-mode="4L" aria-pressed="false">4 Lancers</button>
+          <button type="button" class="game-mode-button is-selected" data-mode="PvP" aria-pressed="true">NORMAL</button>
+          <button type="button" class="game-mode-button" data-mode="FourLancer" aria-pressed="false">4 LANCERS</button>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="workspace">
-      <nav class="tool-nav" aria-label="Tool sections">
-        <a class="nav-item is-active" href="index.html" aria-current="page">
-          <span class="nav-icon" aria-hidden="true">01</span>
-          <span>Freelancers</span>
-        </a>
-        <a class="nav-item" href="tools/tools.html">
-          <span class="nav-icon" aria-hidden="true">02</span>
-          <span>Map editor</span>
-        </a>
-        <button class="nav-item" type="button" disabled>
-          <span class="nav-icon" aria-hidden="true">03</span>
-          <span>Draft</span>
-          <span class="nav-soon">SOON</span>
-        </button>
-        <button class="nav-item" type="button" disabled>
-          <span class="nav-icon" aria-hidden="true">04</span>
-          <span>Stats</span>
-          <span class="nav-soon">SOON</span>
-        </button>
-      </nav>
+  <main class="container workspace">
 
-      <section class="roster-section" aria-labelledby="page-title">
-        <div class="page-heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span id="mode-eyebrow">ATLAS REACTOR / NORMAL MATCH STATS</span></p>
-            <h1 id="page-title">Freelancers</h1>
-            <p class="subtitle" id="mode-subtitle">Normal game performance across the freelancer roster.</p>
-          </div>
-          <div class="roster-total" aria-label="Total freelancers">
-            <span class="total-number" id="roster-total">—</span>
-            <span class="total-label">FREELANCERS</span>
-          </div>
-        </div>
+    <!-- Tab Navigation -->
+    <nav class="tool-nav" role="tablist" aria-label="Toolkit sections">
+      <button type="button" class="nav-item is-active" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">
+        <span class="nav-icon">00</span> Home
+      </button>
+      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-freelancers" data-tab="freelancers">
+        <span class="nav-icon">01</span> Freelancers
+      </button>
+      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-maps" data-tab="maps">
+        <span class="nav-icon">02</span> Maps
+      </button>
+      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-players" data-tab="players">
+        <span class="nav-icon">03</span> Players
+      </button>
+      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-history" data-tab="history">
+        <span class="nav-icon">04</span> Game History
+      </button>
+    </nav>
 
-        <div class="roster-toolbar">
-          <label class="search-box">
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-              <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"></circle>
-              <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-            </svg>
-            <span class="visually-hidden">Search freelancers</span>
-            <input id="freelancer-search" type="search" placeholder="Search freelancers..." autocomplete="off">
-            <kbd>/</kbd>
-          </label>
-          <p class="results-count" id="results-count" aria-live="polite">Loading game data...</p>
-        </div>
+    <!-- Shared Hero Header -->
+    <section class="page-heading">
+      <div>
+        <p id="mode-eyebrow" class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> ATLAS REACTOR / NORMAL MATCH STATS</p>
+        <h1 id="hero-title">Freelancers</h1>
+        <p id="mode-subtitle" class="subtitle">Performance in Normal games across the freelancer roster.</p>
+      </div>
+      <div class="roster-total">
+        <span id="roster-total" class="total-number">—</span>
+        <span id="hero-total-label" class="total-label">FREELANCERS</span>
+      </div>
+    </section>
 
-        <p class="load-status" id="load-status" role="status" aria-live="polite">Loading freelancer and game data...</p>
-        <div class="stats-scroll" id="stats-scroll" hidden>
-          <table class="freelancer-table">
-            <thead>
-              <tr>
-                <th scope="col" rowspan="2" class="rank-column" aria-sort="ascending">
-                  <button class="sort-button" type="button" data-sort-key="rank">Rank</button>
-                </th>
-                <th scope="col" rowspan="2" class="portrait-column"><span class="visually-hidden">Portrait</span></th>
-                <th scope="col" rowspan="2" class="freelancer-column">
-                  <button class="sort-button" type="button" data-sort-key="name">Freelancer</button>
-                </th>
-                <th scope="col" rowspan="2" class="number-column">
-                  <button class="sort-button" type="button" data-sort-key="winRate">Win rate</button>
-                </th>
-                <th scope="col" rowspan="2" class="number-column">
-                  <button class="sort-button" type="button" data-sort-key="pickRate">Pick rate</button>
-                </th>
-                <th scope="col" rowspan="2" class="number-column">
-                  <button class="sort-button" type="button" data-sort-key="games">Games</button>
-                </th>
-                <th scope="col" rowspan="2" class="number-column">Corrected win rate</th>
-                <th scope="colgroup" colspan="5" class="best-group">Best on freelancer</th>
-              </tr>
-              <tr>
-                <th scope="col" class="best-player-column">
-                  <button class="sort-button" type="button" data-sort-key="bestPlayerName">Player</button>
-                </th>
-                <th scope="col" class="number-column">
-                  <button class="sort-button" type="button" data-sort-key="playerWinRate">Player win rate</button>
-                </th>
-                <th scope="col" class="number-column">
-                  <button class="sort-button" type="button" data-sort-key="bestWinRate">Win rate</button>
-                </th>
-                <th scope="col" class="number-column">
-                  <button class="sort-button" type="button" data-sort-key="bestGames">Games</button>
-                </th>
-                <th scope="col" class="number-column">
-                  <button class="sort-button" type="button" data-sort-key="bestDelta">Delta</button>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="freelancer-rows"></tbody>
-          </table>
-        </div>
-        <p class="empty-state" id="empty-state" hidden>No freelancers match that search.</p>
-      </section>
+    <p id="load-status" class="load-status" role="status">Loading freelancer and match data...</p>
 
-      <footer class="page-footer">
-        <span>ATLAS REACTOR TOOLKIT</span>
-        <span id="footer-mode-label">NORMAL GAME STATS <span class="footer-divider">/</span> V1</span>
-      </footer>
-    </main>
-  </body>
+    <!-- 01: Freelancers Tab -->
+    <section id="panel-freelancers" role="tabpanel" data-tab-panel="freelancers">
+      <div class="panel-toolbar">
+        <label class="search-box" for="freelancer-search">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="M13 13l4 4" stroke-linecap="round" />
+          </svg>
+          <input id="freelancer-search" type="search" placeholder="Filter freelancers..." autocomplete="off" />
+          <kbd>/</kbd>
+        </label>
+        <p id="results-count" class="results-count">Loading...</p>
+      </div>
+
+      <div id="stats-scroll" class="stats-scroll" hidden>
+        <table class="data-table data-table--wide">
+          <thead>
+            <tr>
+              <th rowspan="2" aria-sort="ascending"><button type="button" class="sort-button" data-sort-key="rank">Rank</button></th>
+              <th rowspan="2"><span class="visually-hidden">Portrait</span></th>
+              <th rowspan="2" aria-sort="none"><button type="button" class="sort-button" data-sort-key="name">Freelancer</button></th>
+              <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="winRate">Win Rate</button></th>
+              <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="pickRate">Pick Rate</button></th>
+              <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="games">Games</button></th>
+              <th colspan="5" class="best-group group-start-cell">Best On Freelancer</th>
+            </tr>
+            <tr>
+              <th class="group-start-cell" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestPlayerName">Player</button></th>
+              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="playerWinRate">Overall WR</button></th>
+              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestWinRate">Lancer WR</button></th>
+              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestGames">Games</button></th>
+              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestDelta">Delta</button></th>
+            </tr>
+          </thead>
+          <tbody id="freelancer-rows"></tbody>
+        </table>
+      </div>
+      <p id="empty-state" class="empty-state" hidden>No freelancers match your filter.</p>
+    </section>
+
+    <!-- 02: Maps Tab -->
+    <section id="panel-maps" role="tabpanel" data-tab-panel="maps" hidden></section>
+
+    <!-- 03: Players Tab -->
+    <section id="panel-players" role="tabpanel" data-tab-panel="players" hidden></section>
+
+    <!-- 04: Game History Tab -->
+    <section id="panel-history" role="tabpanel" data-tab-panel="history" hidden></section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container footer-inner">
+      <span id="footer-mode-label">NORMAL GAME STATS <span class="footer-divider">/</span> V2</span>
+      <span>ATLAS REACTOR TOOLKIT</span>
+    </div>
+  </footer>
+</body>
 </html>
