@@ -2,7 +2,7 @@ name: Sync Atlas Reactor Match Data
 
 on:
   schedule:
-    - cron: '0 */2 * * *' # Runs every 2 hours automatically
+    - cron: '11 1/6 * * *' # Runs every 2 hours automatically
   workflow_dispatch:       # Allows you to click "Run workflow" manually anytime
 
 permissions:
