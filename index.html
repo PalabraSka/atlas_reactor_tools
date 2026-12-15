@@ -23,15 +23,23 @@
       </div>
 
       <!-- Time Range Select -->
-      <div class="select-wrap">
-        <label for="time-range" class="visually-hidden">Time range</label>
-        <select id="time-range" class="time-range-select">
-          <option value="all">ALL TIME</option>
-          <option value="1y">LAST YEAR</option>
-          <option value="6m">LAST 6 MONTHS</option>
-          <option value="30d">LAST 30 DAYS</option>
-        </select>
-        <span class="select-arrow" aria-hidden="true">▾</span>
+      <div class="custom-select" id="time-range-dropdown">
+        <button
+          type="button"
+          class="select-trigger"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span class="select-value">ALL TIME</span>
+          <span class="select-arrow" aria-hidden="true">▾</span>
+        </button>
+      
+        <ul class="select-menu" role="listbox" hidden>
+          <li class="select-option is-selected" role="option" data-value="all" aria-selected="true">ALL TIME</li>
+          <li class="select-option" role="option" data-value="1y" aria-selected="false">LAST YEAR</li>
+          <li class="select-option" role="option" data-value="6m" aria-selected="false">LAST 6 MONTHS</li>
+          <li class="select-option" role="option" data-value="30d" aria-selected="false">LAST 30 DAYS</li>
+        </ul>
       </div>
     </div>
 
