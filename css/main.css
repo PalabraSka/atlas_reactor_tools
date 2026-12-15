@@ -144,7 +144,7 @@ button, input, select { font: inherit; }
   position: relative;
   display: inline-block;
   height: 31px;
-  width: 125px;
+  width: 120px;
 }
 
 .select-trigger {
@@ -153,6 +153,7 @@ button, input, select { font: inherit; }
   justify-content: space-between;
   gap: 12px;
   height: 100%;
+  width: 100%;
   padding: 0 10px;
   border: 1px solid #303c33;
   border-radius: 4px;
@@ -167,7 +168,6 @@ button, input, select { font: inherit; }
 
 .select-trigger:hover {
   border-color: #4a5d4f;
-  width: 100%;
   background: var(--panel-elevated);
 }
 
