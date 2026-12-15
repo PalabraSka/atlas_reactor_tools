@@ -1,0 +1,233 @@
+/* css/home.css */
+.home-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 22px 0 26px;
+  padding: 14px 18px;
+  border: 1px solid #2b372e;
+  border-left: 3px solid var(--green);
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.summary-line {
+  margin: 0;
+  color: #9aa59d;
+  font-size: 12px;
+}
+
+.summary-line strong {
+  color: var(--green);
+  font: 600 12px "DM Mono", monospace;
+}
+
+/* 3 columns -> 2 columns -> 1 column */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #303c33;
+  border-radius: 5px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.home-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--panel-elevated);
+}
+
+.home-card-title {
+  margin: 0;
+  color: var(--text);
+  font: 600 15px "Space Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.carousel-controls {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.home-card-subtitle {
+  color: var(--green);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.carousel-btn {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid #354238;
+  border-radius: 3px;
+  background: var(--panel);
+  color: #aab5ac;
+  font: 600 13px/1 "DM Mono", monospace;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.carousel-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: #202a20;
+}
+
+.carousel-btn:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Headerless 5-row table inside Cards 1-3 */
+.home-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.home-mini-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.home-mini-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.home-mini-table tr:hover {
+  background: var(--panel-elevated);
+}
+
+.mini-rank {
+  width: 30px;
+  color: #829087;
+  font: 10px "DM Mono", monospace;
+  text-align: center;
+}
+
+.mini-portrait {
+  width: 40px;
+  padding-inline: 4px;
+}
+
+.mini-portrait img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #3a493d;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.mini-name {
+  font: 600 12px "Space Grotesk", sans-serif;
+  color: var(--text);
+}
+
+.mini-value {
+  color: var(--green);
+  font: 500 11px "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Graph Placeholders (Cards 4-6) */
+.card-placeholder-body {
+  display: grid;
+  min-height: 215px;
+  place-items: center;
+  color: #68766b;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comp-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 50px;
+  height: 28px;
+  padding: 0 9px 0 6px;
+  border: 1px solid #303c33;
+  border-radius: 4px;
+  background: #18201a;
+  font: 700 13px/1 "Space Grotesk", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.role-pill span {
+  display: inline-block;
+  transform: translateY(-0.5px);
+}
+
+.role-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.role-firepower {
+  color: #f28b7d;
+  border-color: #4f312d;
+  background: rgba(242, 139, 125, 0.08);
+}
+
+.role-frontline {
+  color: #7ec4f2;
+  border-color: #2b4454;
+  background: rgba(126, 196, 242, 0.08);
+}
+
+.role-support {
+  color: #c4f26b;
+  border-color: #3a4f2d;
+  background: rgba(196, 242, 107, 0.08);
+}
+
+
+.role-fp  { color: #f08c7d; border-color: #49312e; }
+.role-fl  { color: #7ec4f2; border-color: #2c414f; }
+.role-sup { color: #c4f26b; border-color: #38492e; }

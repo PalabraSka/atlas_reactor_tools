@@ -4,9 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atlas Reactor Toolkit</title>
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/tabs/home.css" />
+
+  <!-- Components stylesheets -->
+  <link rel="stylesheet" href="css/components/charts.css" />
+
+  <!-- Scripts -->
   <script type="module" src="js/main.js"></script>
+
 </head>
 <body>
 
@@ -96,6 +105,9 @@
 
     <p id="load-status" class="load-status" role="status">Loading freelancer and match data...</p>
 
+    <!-- 01: Freelancers Tab -->
+    <section id="panel-home" role="tabpanel" data-tab-panel="home"></section>
+    
     <!-- 01: Freelancers Tab -->
     <section id="panel-freelancers" role="tabpanel" data-tab-panel="freelancers">
       <div class="panel-toolbar">

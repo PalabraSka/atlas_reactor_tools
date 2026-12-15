@@ -53,6 +53,7 @@ const TAB_CONFIG = {
 const state = {
   db: null,
   mode: "PvP",
+  range: "all",
   activeTab: "home",
   initializedTabs: new Set(),
 };
@@ -99,7 +100,7 @@ function renderActiveTab() {
     state.initializedTabs.add(state.activeTab);
   }
 
-  const count = tabMeta.module.render?.(panel, state.db, state.mode);
+  const count = tabMeta.module.render?.(panel, state.db, state.mode, state.range);
   rosterTotal.textContent = count != null ? String(count) : "—";
 }
 
@@ -149,9 +150,9 @@ window.addEventListener("hashchange", () => {
 
 initDropdown("time-range-dropdown", (selectedRange) => {
   console.log("New time range selected:", selectedRange);
-  // Call your data refresh / filter function here, e.g.:
-  // state.timeRange = selectedRange;
-  // render();
+  state.range = selectedRange;
+  updateHeroAndChrome();
+  renderActiveTab();
 });
 
 async function boot() {
