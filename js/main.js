@@ -5,6 +5,7 @@ import * as freelancersTab from "./tabs/freelancers.js";
 import * as mapsTab from "./tabs/maps.js";
 import * as playersTab from "./tabs/players.js";
 import * as historyTab from "./tabs/games-history.js";
+import { initDropdown } from "./ui/dropdown.js";
 
 const MODE_LABELS = {
   PvP: "Normal",
@@ -173,6 +174,13 @@ async function boot() {
     loadStatus.classList.add("is-error");
     loadStatus.textContent = `Unable to load match data: ${error.message}`;
   }
+
+  initDropdown("time-range-dropdown", (selectedRange) => {
+    console.log("New time range selected:", selectedRange);
+    // Call your data refresh / filter function here, e.g.:
+    // state.timeRange = selectedRange;
+    // render();
+  });
 }
 
 boot();
