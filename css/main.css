@@ -157,8 +157,8 @@ button, input, select { font: inherit; }
 }
 
 .select-wrap:focus-within {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
+  outline: 1px solid var(--green);
+  outline-offset: 1px;
 }
 
 .time-range-select {
