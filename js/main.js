@@ -147,6 +147,13 @@ window.addEventListener("hashchange", () => {
   }
 });
 
+initDropdown("time-range-dropdown", (selectedRange) => {
+  console.log("New time range selected:", selectedRange);
+  // Call your data refresh / filter function here, e.g.:
+  // state.timeRange = selectedRange;
+  // render();
+});
+
 async function boot() {
   const initialHash = location.hash.replace("#", "");
   if (TAB_CONFIG[initialHash]) {
@@ -168,13 +175,6 @@ async function boot() {
     loadStatus.classList.add("is-error");
     loadStatus.textContent = `Unable to load match data: ${error.message}`;
   }
-
-  initDropdown("time-range-dropdown", (selectedRange) => {
-    console.log("New time range selected:", selectedRange);
-    // Call your data refresh / filter function here, e.g.:
-    // state.timeRange = selectedRange;
-    // render();
-  });
 }
 
 boot();
