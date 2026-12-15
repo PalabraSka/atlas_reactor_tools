@@ -140,12 +140,6 @@ modeButtons.forEach((btn) => {
   btn.addEventListener("click", () => setGameMode(btn.dataset.mode));
 });
 
-timeRangeSelect.addEventListener("change", () => {
-  state.range = timeRangeSelect.value;
-  updateHeroAndChrome();
-  renderActiveTab();
-});
-
 window.addEventListener("hashchange", () => {
   const hashTab = location.hash.replace("#", "");
   if (TAB_CONFIG[hashTab] && hashTab !== state.activeTab) {
