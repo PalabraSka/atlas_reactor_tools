@@ -204,7 +204,7 @@ function renderMatchupsTab(panel, data) {
                     <img class="fl-avatar" src="${other.image}" alt="" loading="lazy" />
                   </td>
                   <td class="name-cell">
-                    <a href="#freelancer/${other.freelancer.id}" class="fl-link">
+                    <a href="#freelancer/${other.id}" class="fl-link">
                       ${other.name}
                     </a>
                   </td>
