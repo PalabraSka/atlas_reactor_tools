@@ -218,7 +218,9 @@ function renderRows(panel) {
             <img class="fl-avatar" src="${fl.image}" alt="" loading="lazy" />
           </td>
           <td class="name-cell">
-            ${fl.name}</a>
+            <a href="#freelancer/${fl.id}" class="fl-link">
+                ${fl.name}
+            </a>
           </td>
           <td class="col-center">
             <span class="table-role-badge role-${fl.role.toLowerCase()}" title="${fl.role}">

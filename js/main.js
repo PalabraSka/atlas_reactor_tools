@@ -6,6 +6,10 @@ import * as mapsTab from "./tabs/maps.js";
 import * as playersTab from "./tabs/players.js";
 import * as historyTab from "./tabs/games-history.js";
 import { initDropdown } from "./ui/dropdown.js";
+import { renderFreelancerDetail } from "./views/freelancer-detail.js";
+
+const mainWorkspace = document.querySelector("#main-workspace");
+const detailView = document.querySelector("#detail-view");
 
 const MODE_LABELS = {
   PvP: "Normal",
@@ -55,6 +59,7 @@ const state = {
   mode: "PvP",
   range: "all",
   activeTab: "home",
+  detailRoute: null, // e.g. { type: "freelancer", id: "asana" }
   initializedTabs: new Set(),
 };
 
@@ -86,6 +91,21 @@ function updateHeroAndChrome() {
     btn.classList.toggle("is-selected", selected);
     btn.setAttribute("aria-pressed", String(selected));
   });
+}
+
+function renderCurrentView() {
+  if (!state.db) return;
+
+  if (state.detailRoute?.type === "freelancer") {
+    mainWorkspace.hidden = true;
+    detailView.hidden = false;
+    renderFreelancerDetail(detailView, state.db, state.detailRoute.id, state.mode, state.range);
+    return;
+  }
+
+  detailView.hidden = true;
+  mainWorkspace.hidden = false;
+  renderActiveTab();
 }
 
 function renderActiveTab() {
@@ -177,5 +197,24 @@ async function boot() {
     loadStatus.textContent = `Unable to load match data: ${error.message}`;
   }
 }
+
+function handleHashChange() {
+  const hash = location.hash.replace(/^#/, "");
+
+  if (hash.startsWith("freelancer/")) {
+    const id = decodeURIComponent(hash.slice("freelancer/".length));
+    state.detailRoute = { type: "freelancer", id };
+    window.scrollTo({ top: 0 });
+    renderCurrentView();
+    return;
+  }
+
+  state.detailRoute = null;
+  const tabKey = TAB_CONFIG[hash] ? hash : state.activeTab;
+  setActiveTab(tabKey, { updateHash: false });
+  renderCurrentView();
+}
+
+window.addEventListener("hashchange", handleHashChange);
 
 boot();

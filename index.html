@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/tables.css" />
   <link rel="stylesheet" href="css/tabs/home.css" />
+  <link rel="stylesheet" href="css/details.css" />
 
   <!-- Components stylesheets -->
   <link rel="stylesheet" href="css/components/charts.css" />
@@ -68,95 +69,100 @@
   </div>
 </header>
 
+  <div id="main-workspace">
+    <main class="container workspace">
 
-  <main class="container workspace">
+      <!-- Tab Navigation -->
+      <nav class="tool-nav" role="tablist" aria-label="Toolkit sections">
+        <button type="button" class="nav-item is-active" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">
+          <span class="nav-icon">00</span> Home
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-freelancers" data-tab="freelancers">
+          <span class="nav-icon">01</span> Freelancers
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-maps" data-tab="maps">
+          <span class="nav-icon">02</span> Maps
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-players" data-tab="players">
+          <span class="nav-icon">03</span> Players
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-history" data-tab="history">
+          <span class="nav-icon">04</span> Game History
+        </button>
+      </nav>
 
-    <!-- Tab Navigation -->
-    <nav class="tool-nav" role="tablist" aria-label="Toolkit sections">
-      <button type="button" class="nav-item is-active" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">
-        <span class="nav-icon">00</span> Home
-      </button>
-      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-freelancers" data-tab="freelancers">
-        <span class="nav-icon">01</span> Freelancers
-      </button>
-      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-maps" data-tab="maps">
-        <span class="nav-icon">02</span> Maps
-      </button>
-      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-players" data-tab="players">
-        <span class="nav-icon">03</span> Players
-      </button>
-      <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="panel-history" data-tab="history">
-        <span class="nav-icon">04</span> Game History
-      </button>
-    </nav>
+      <!-- Shared Hero Header -->
+      <section class="page-heading">
+        <div>
+          <p id="mode-eyebrow" class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> ATLAS REACTOR / NORMAL MATCH STATS</p>
+          <h1 id="hero-title">Freelancers</h1>
+          <p id="mode-subtitle" class="subtitle">Performance in Normal games across the freelancer roster.</p>
+        </div>
+        <div class="roster-total">
+          <span id="roster-total" class="total-number">—</span>
+          <span id="hero-total-label" class="total-label">FREELANCERS</span>
+        </div>
+      </section>
 
-    <!-- Shared Hero Header -->
-    <section class="page-heading">
-      <div>
-        <p id="mode-eyebrow" class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> ATLAS REACTOR / NORMAL MATCH STATS</p>
-        <h1 id="hero-title">Freelancers</h1>
-        <p id="mode-subtitle" class="subtitle">Performance in Normal games across the freelancer roster.</p>
-      </div>
-      <div class="roster-total">
-        <span id="roster-total" class="total-number">—</span>
-        <span id="hero-total-label" class="total-label">FREELANCERS</span>
-      </div>
-    </section>
+      <p id="load-status" class="load-status" role="status">Loading freelancer and match data...</p>
 
-    <p id="load-status" class="load-status" role="status">Loading freelancer and match data...</p>
+      <!-- 01: Freelancers Tab -->
+      <section id="panel-home" role="tabpanel" data-tab-panel="home"></section>
+      
+      <!-- 01: Freelancers Tab -->
+      <section id="panel-freelancers" role="tabpanel" data-tab-panel="freelancers">
+        <div class="panel-toolbar">
+          <label class="search-box" for="freelancer-search">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <path d="M13 13l4 4" stroke-linecap="round" />
+            </svg>
+            <input id="freelancer-search" type="search" placeholder="Filter freelancers..." autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+          <p id="results-count" class="results-count">Loading...</p>
+        </div>
 
-    <!-- 01: Freelancers Tab -->
-    <section id="panel-home" role="tabpanel" data-tab-panel="home"></section>
-    
-    <!-- 01: Freelancers Tab -->
-    <section id="panel-freelancers" role="tabpanel" data-tab-panel="freelancers">
-      <div class="panel-toolbar">
-        <label class="search-box" for="freelancer-search">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="8.5" cy="8.5" r="5.5" />
-            <path d="M13 13l4 4" stroke-linecap="round" />
-          </svg>
-          <input id="freelancer-search" type="search" placeholder="Filter freelancers..." autocomplete="off" />
-          <kbd>/</kbd>
-        </label>
-        <p id="results-count" class="results-count">Loading...</p>
-      </div>
+        <div id="stats-scroll" class="stats-scroll" hidden>
+          <table class="data-table data-table--wide">
+            <thead>
+              <tr>
+                <th rowspan="2" aria-sort="ascending"><button type="button" class="sort-button" data-sort-key="rank">Rank</button></th>
+                <th rowspan="2"><span class="visually-hidden">Portrait</span></th>
+                <th rowspan="2" aria-sort="none"><button type="button" class="sort-button" data-sort-key="name">Freelancer</button></th>
+                <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="winRate">Win Rate</button></th>
+                <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="pickRate">Pick Rate</button></th>
+                <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="games">Games</button></th>
+                <th colspan="5" class="best-group group-start-cell">Best On Freelancer</th>
+              </tr>
+              <tr>
+                <th class="group-start-cell" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestPlayerName">Player</button></th>
+                <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="playerWinRate">Overall WR</button></th>
+                <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestWinRate">Lancer WR</button></th>
+                <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestGames">Games</button></th>
+                <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestDelta">Delta</button></th>
+              </tr>
+            </thead>
+            <tbody id="freelancer-rows"></tbody>
+          </table>
+        </div>
+        <p id="empty-state" class="empty-state" hidden>No freelancers match your filter.</p>
+      </section>
 
-      <div id="stats-scroll" class="stats-scroll" hidden>
-        <table class="data-table data-table--wide">
-          <thead>
-            <tr>
-              <th rowspan="2" aria-sort="ascending"><button type="button" class="sort-button" data-sort-key="rank">Rank</button></th>
-              <th rowspan="2"><span class="visually-hidden">Portrait</span></th>
-              <th rowspan="2" aria-sort="none"><button type="button" class="sort-button" data-sort-key="name">Freelancer</button></th>
-              <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="winRate">Win Rate</button></th>
-              <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="pickRate">Pick Rate</button></th>
-              <th rowspan="2" class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="games">Games</button></th>
-              <th colspan="5" class="best-group group-start-cell">Best On Freelancer</th>
-            </tr>
-            <tr>
-              <th class="group-start-cell" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestPlayerName">Player</button></th>
-              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="playerWinRate">Overall WR</button></th>
-              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestWinRate">Lancer WR</button></th>
-              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestGames">Games</button></th>
-              <th class="number-column" aria-sort="none"><button type="button" class="sort-button" data-sort-key="bestDelta">Delta</button></th>
-            </tr>
-          </thead>
-          <tbody id="freelancer-rows"></tbody>
-        </table>
-      </div>
-      <p id="empty-state" class="empty-state" hidden>No freelancers match your filter.</p>
-    </section>
+      <!-- 02: Maps Tab -->
+      <section id="panel-maps" role="tabpanel" data-tab-panel="maps" hidden></section>
 
-    <!-- 02: Maps Tab -->
-    <section id="panel-maps" role="tabpanel" data-tab-panel="maps" hidden></section>
+      <!-- 03: Players Tab -->
+      <section id="panel-players" role="tabpanel" data-tab-panel="players" hidden></section>
 
-    <!-- 03: Players Tab -->
-    <section id="panel-players" role="tabpanel" data-tab-panel="players" hidden></section>
+      <!-- 04: Game History Tab -->
+      <section id="panel-history" role="tabpanel" data-tab-panel="history" hidden></section>
+    </main>
 
-    <!-- 04: Game History Tab -->
-    <section id="panel-history" role="tabpanel" data-tab-panel="history" hidden></section>
-  </main>
+  </div>
+
+  <!-- Detail page overlay (Freelancer, Player, or Match) -->
+  <section id="detail-view" class="detail-view" hidden></section>
 
   <footer class="page-footer">
     <div class="container footer-inner">

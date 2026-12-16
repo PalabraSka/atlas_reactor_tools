@@ -181,7 +181,7 @@ function renderRoleCard(card, role) {
           <img src="${item.freelancer.image}" alt="" loading="lazy" />
         </td>
         <td class="mini-name">
-          
+          <a href="#freelancer/${item.freelancer.id}" class="mini-link">
             ${item.freelancer.name}
           </a>
         </td>
