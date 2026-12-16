@@ -13,11 +13,6 @@ export function getRangeCutoffMs(range = "all") {
   return days !== null ? Date.now() - days * MS_PER_DAY : -Infinity;
 }
 
-/**
- * Computes top-level match & player summary metrics for the Home tab.
- * Respects `range` for match totals (ignoring `mode` so Normal vs 4 Lancers can be compared),
- * and computes rolling 30d / 7d unique active players across all modes.
- */
 export function computeGeneralSummary(db, range = "all") {
   const now = Date.now();
   const cutoffRange = getRangeCutoffMs(range);
@@ -57,9 +52,6 @@ export function computeGeneralSummary(db, range = "all") {
   };
 }
 
-/**
- * Aggregates per-freelancer stats for a given `mode` ("PvP" | "FourLancer") and `range` ("30d" | "6m" | "1y" | "all").
- */
 export function computeFreelancerStats(db, mode = "PvP", range = "all") {
   const cutoffMs = getRangeCutoffMs(range);
   const roster = db.getAllFreelancers();
@@ -70,8 +62,10 @@ export function computeFreelancerStats(db, mode = "PvP", range = "all") {
       {
         freelancer,
         games: 0,
-        mirrorGames: 0,
+        matchesPresent: 0,
         wins: 0,
+        mirrorGames: 0,
+        mirrorWins: 0,
         turns: 0,
         damage: 0,
         healing: 0,
@@ -79,6 +73,7 @@ export function computeFreelancerStats(db, mode = "PvP", range = "all") {
         deathblows: 0,
         takedowns: 0,
         deaths: 0,
+        playerMap: new Map(),
       },
     ])
   );
@@ -86,13 +81,12 @@ export function computeFreelancerStats(db, mode = "PvP", range = "all") {
   let gameCount = 0;
 
   for (const match of db.getAllMatches()) {
-    if (mode && match.gametype !== mode) continue;
+    if (!isValidMatch(match, mode)) continue;
     if (match.date.getTime() < cutoffMs) continue;
 
     gameCount++;
-    const turns = match.turns || 0;
+    const turns = Math.max(0, (match.turns || 0) - 1);
 
-    // Detect freelancers picked on more than one team in this match
     const teamsByFreelancer = new Map();
     for (const p of match.players) {
       if (!teamsByFreelancer.has(p.freelancer)) {
@@ -101,41 +95,99 @@ export function computeFreelancerStats(db, mode = "PvP", range = "all") {
       teamsByFreelancer.get(p.freelancer).add(p.team);
     }
 
+    for (const freelancerName of teamsByFreelancer.keys()) {
+      const entry = statsMap.get(freelancerName);
+      if (entry) entry.matchesPresent++;
+    }
+
     for (const p of match.players) {
       const entry = statsMap.get(p.freelancer);
       if (!entry) continue;
-      
+
       const isMirror = (teamsByFreelancer.get(p.freelancer)?.size ?? 0) > 1;
 
       entry.games++;
       if (p.won) entry.wins++;
-      entry.mirrorGames += isMirror ? 1 : 0;
-      entry.turns += turns-1;
+
+      if (isMirror) {
+        entry.mirrorGames++;
+        if (p.won) entry.mirrorWins++;
+      }
+
+      entry.turns += turns;
       entry.damage += p.damage || 0;
       entry.healing += p.healing || 0;
       entry.damageReceived += p.damageReceived || 0;
       entry.deathblows += p.deathblows || 0;
       entry.takedowns += p.takedowns || 0;
       entry.deaths += p.deaths || 0;
+
+      if (p.user) {
+        if (!entry.playerMap.has(p.user)) {
+          entry.playerMap.set(p.user, { name: p.user, games: 0, wins: 0 });
+        }
+        const pRec = entry.playerMap.get(p.user);
+        pRec.games++;
+        if (p.won) pRec.wins++;
+      }
     }
   }
- 
-  return Array.from(statsMap.values()).map((entry) => ({
-    ...entry,
-    winRate: entry.games > 0 ? entry.wins / (entry.games - entry.mirrorGames) : null,
-    pickRate: gameCount > 0 ? entry.games / gameCount : null,
-    damagePerTurn: entry.turns > 0 ? entry.damage / entry.turns : null,
-    damagePerGame: entry.games > 0 ? entry.damage / entry.games : null,
-    damagePerLive: entry.deaths > 0 ? entry.damage / (entry.deaths + entry.games) : null,
-    healingPerTurn: entry.turns > 0 ? entry.healing / entry.turns : null,
-    healingPerGame: entry.games > 0 ? entry.healing / entry.games : null,
-    damageReceivedPerTurn: entry.turns > 0 ? entry.damageReceived / entry.turns : null,
-    damageReceivedPerGame: entry.games > 0 ? entry.damageReceived / entry.games : null,
-    damageReceivedPerLive: entry.deaths > 0 ? entry.damageReceived / (entry.deaths + entry.games) : null,
-    deathblowsPerTurn: entry.turns > 0 ? entry.deathblows / entry.turns : null,
-    deathPerTurn: entry.turns > 0 ? entry.deaths / entry.turns : null,
-    takedownsPerTurn: entry.turns > 0 ? entry.takedowns / entry.turns : null,
-  }));
+
+  return Array.from(statsMap.values()).map((entry) => {
+    const nonMirrorGames = entry.games - entry.mirrorGames;
+    const nonMirrorWins = entry.wins - entry.mirrorWins;
+
+    const winRate = nonMirrorGames > 0 ? nonMirrorWins / nonMirrorGames : null;
+    const rawWinRate = entry.games > 0 ? entry.wins / entry.games : null;
+    const baseline = rawWinRate ?? winRate ?? 0.5;
+
+    const PRIOR_WEIGHT = 100;
+    const players = Array.from(entry.playerMap.values());
+    const eligiblePlayers = players.some((pl) => pl.games >= 3)
+      ? players.filter((pl) => pl.games >= 3)
+      : players;
+
+    let bestPlayer = null;
+    let bestScore = -Infinity;
+
+    for (const pl of eligiblePlayers) {
+      const plWinRate = pl.wins / pl.games;
+      const score = (pl.wins + PRIOR_WEIGHT * baseline) / (pl.games + PRIOR_WEIGHT);
+      if (score > bestScore || (score === bestScore && pl.games > (bestPlayer?.games ?? 0))) {
+        bestScore = score;
+        bestPlayer = {
+          name: pl.name,
+          games: pl.games,
+          wins: pl.wins,
+          winRate: plWinRate,
+          delta: plWinRate - baseline,
+          score,
+        };
+      }
+    }
+
+    const { playerMap, ...cleanEntry } = entry;
+
+    return {
+      ...cleanEntry,
+      nonMirrorGames,
+      winRate,
+      rawWinRate,
+      pickRate: gameCount > 0 ? entry.matchesPresent / gameCount : null,
+      damagePerTurn: entry.turns > 0 ? entry.damage / (entry.turns - entry.games) : null,
+      damagePerGame: entry.games > 0 ? entry.damage / entry.games : null,
+      damagePerLive: entry.games > 0 ? entry.damage / (entry.deaths + entry.games) : null,
+      healingPerTurn: entry.turns > 0 ? entry.healing / (entry.turns - entry.games) : null,
+      healingPerGame: entry.games > 0 ? entry.healing / entry.games : null,
+      damageReceivedPerTurn: entry.turns > 0 ? entry.damageReceived / (entry.turns - entry.games) : null,
+      damageReceivedPerGame: entry.games > 0 ? entry.damageReceived / entry.games : null,
+      damageReceivedPerLive: entry.games > 0 ? entry.damageReceived / (entry.deaths + entry.games) : null,
+      deathblowsPerTurn: entry.turns > 0 ? entry.deathblows / (entry.turns - entry.games) : null,
+      deathPerTurn: entry.turns > 0 ? entry.deaths / (entry.turns - entry.games) : null,
+      takedownsPerTurn: entry.turns > 0 ? entry.takedowns / (entry.turns - entry.games) : null,
+      bestPlayer,
+    };
+  });
 }
 
 export function computeCompStats(db, mode = "PvP", range = "all") {
@@ -144,7 +196,7 @@ export function computeCompStats(db, mode = "PvP", range = "all") {
   let totalTeamEntries = 0;
 
   for (const match of db.getAllMatches()) {
-    if (mode && match.gametype !== mode) continue;
+    if (!isValidMatch(match, mode)) continue;
     if (match.date.getTime() < cutoffMs) continue;
 
     const teams = new Map();
@@ -259,4 +311,23 @@ export function computeHomeCharts(db, mode = "PvP", range = "all") {
     timeline,
     turns,
   };
+}
+
+/**
+ * Returns true only for true human-vs-human matches in the requested mode.
+ * Excludes Co-op vs. AI games (fewer than 8 human players or bot entries).
+ */
+function isValidMatch(match, mode) {
+  if (mode && match.gametype !== mode) return false;
+
+  const players = match.players || [];
+  if (players.length < 8) return false;
+
+  const teams = new Set();
+  for (const p of players) {
+    if (!p.user || p.isBot || /^bot\b/i.test(p.user)) return false;
+    teams.add(p.team);
+  }
+
+  return teams.size === 2;
 }
