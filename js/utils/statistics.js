@@ -416,7 +416,7 @@ export function computeFreelancerDetailStats(db, freelancerId, mode = "PvP", ran
 
       if (isMirror) continue;
 
-      const mapName = match.map || "Unknown";
+      const mapName = normalizeMapName(match.map);
       if (!mapBuckets.has(mapName)) {
         mapBuckets.set(mapName, { map: mapName, games: 0, wins: 0 });
       }
@@ -493,3 +493,12 @@ export function computeFreelancerDetailStats(db, freelancerId, mode = "PvP", ran
     recentMatches: recentMatches.slice(0, 20),
   };
 }
+
+export function normalizeMapName(mapName) {
+  const name = String(mapName || "Unknown").trim();
+  if (/^christmas\s+cloudspire$/i.test(name)) {
+    return "Cloudspire";
+  }
+  return name;
+}
+

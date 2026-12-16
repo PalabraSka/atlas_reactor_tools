@@ -1,7 +1,23 @@
 /* css/detail.css */
 .detail-view {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding-inline: 32px;
   padding-top: 8px;
 }
+
+@media (max-width: 900px) {
+  .detail-view {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  .detail-view {
+    padding-inline: 14px;
+  }
+}
+
 
 .detail-topbar {
   display: flex;

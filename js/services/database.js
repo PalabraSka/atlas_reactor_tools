@@ -56,8 +56,13 @@ export function buildDatabase({ games = {}, rows = [], freelancers = [] } = {}) 
     rowsByLancer.get(row.freelancer).push(row);
   }
 
+  const allMatches = Array.from(matches.values());
+  const humanMatches = allMatches.filter(
+    (match) => !match.players.some((p) => Boolean(p.isBot))
+  );
+
   return {
-    getAllMatches: () => Array.from(matches.values()),
+    getAllMatches: ({ botGames = false } = {}) => (botGames ? allMatches : humanMatches),
     getMatch: (gameDbId) => matches.get(gameDbId),
     getAllPlayerRows: () => playersRows,
     getPlayerRows: (userTag) => rowsByPlayer.get(userTag) ?? [],
