@@ -175,7 +175,7 @@ function renderRoleCard(card, role) {
   tbody.innerHTML = topFive
     .map(
       (item, index) => `
-      <tr>
+      <tr class="clickable-row">
         <td class="mini-rank">${index + 1}</td>
         <td class="mini-portrait">
           <img src="${item.freelancer.image}" alt="" loading="lazy" />
