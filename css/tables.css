@@ -285,4 +285,10 @@ th.sortable.is-sorted[data-dir="asc"]::after { content: " ▲"; font-size: 8px; 
   inset: 0;
 }
 
+/* Makes the link look like plain text */
+.mini-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 
