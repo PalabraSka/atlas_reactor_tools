@@ -212,7 +212,7 @@ function renderRows(panel) {
       const deltaClass = !bp ? "" : bp.delta >= 0 ? "stat-pos" : "stat-neg";
 
       return `
-        <tr>
+        <tr class="clickable-row">
           <td class="col-center rank-cell">${idx + 1}</td>
           <td class="col-icon">
             <img class="fl-avatar" src="${fl.image}" alt="" loading="lazy" />
