@@ -271,3 +271,18 @@ th.sortable.is-sorted[data-dir="asc"]::after { content: " ▲"; font-size: 8px; 
 .stat-pos { color: var(--green); }
 .stat-neg { color: #e58b7f; }
 .muted-dash { color: #68766b; }
+
+/* Clickable row */
+.clickable-row {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Stretches the link's clickable area across the entire <tr> */
+.clickable-row .mini-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+
