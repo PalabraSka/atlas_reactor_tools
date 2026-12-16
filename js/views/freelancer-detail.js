@@ -199,12 +199,14 @@ function renderMatchupsTab(panel, data) {
               const wDeltaClass = r.withDelta == null ? "" : r.withDelta >= 0 ? "stat-pos" : "stat-neg";
 
               return `
-                <tr>
+                <tr class="clickable-row">
                   <td class="col-icon">
                     <img class="fl-avatar" src="${other.image}" alt="" loading="lazy" />
                   </td>
                   <td class="name-cell">
-                    ${other.name}</a>
+                    <a href="#freelancer/${other.freelancer.id}" class="fl-link">
+                      ${other.name}
+                    </a>
                   </td>
 
                   <td class="col-num mono-val group-divider ${agWrClass}">${formatPct(r.againstWinRate)}</td>
