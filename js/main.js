@@ -150,7 +150,7 @@ function setGameMode(newMode) {
   if (!MODE_LABELS[newMode] || newMode === state.mode) return;
   state.mode = newMode;
   updateHeroAndChrome();
-  renderActiveTab();
+  renderCurrentView();
 }
 
 navButtons.forEach((btn) => {
@@ -172,31 +172,42 @@ initDropdown("time-range-dropdown", (selectedRange) => {
   console.log("New time range selected:", selectedRange);
   state.range = selectedRange;
   updateHeroAndChrome();
-  renderActiveTab();
+  renderCurrentView();
 });
 
 async function boot() {
-  const initialHash = location.hash.replace("#", "");
-  if (TAB_CONFIG[initialHash]) {
-    state.activeTab = initialHash;
-  }
+  const initialHash = location.hash.replace(/^#/, "");
 
-  setActiveTab(state.activeTab, { updateHash: false });
+  // Highlight the background tab (defaulting to "freelancers" if landing directly on a freelancer profile)
+  const bgTab = initialHash.startsWith("freelancer/")
+    ? "freelancers"
+    : TAB_CONFIG[initialHash]
+      ? initialHash
+      : "home";
+
+  setActiveTab(bgTab, { updateHash: false });
+
+  // Restore detailRoute if the URL hash is a detail route
+  if (initialHash.startsWith("freelancer/")) {
+    const id = decodeURIComponent(initialHash.slice("freelancer/".length));
+    state.detailRoute = { type: "freelancer", id };
+  }
 
   try {
     state.db = await initDatabase({
       onProgress: (loaded, total) => {
         loadStatus.textContent = `Loading match data: page ${loaded} of ${total}`;
       },
-  });
+    });
     loadStatus.hidden = true;
-    renderActiveTab();
+    renderCurrentView();
   } catch (error) {
     console.error("Failed to initialize database:", error);
     loadStatus.classList.add("is-error");
     loadStatus.textContent = `Unable to load match data: ${error.message}`;
   }
 }
+
 
 function handleHashChange() {
   const hash = location.hash.replace(/^#/, "");

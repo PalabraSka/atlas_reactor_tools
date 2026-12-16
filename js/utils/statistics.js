@@ -331,3 +331,165 @@ function isValidMatch(match, mode) {
 
   return teams.size === 2;
 }
+
+/**
+ * Computes deep-dive analytics for a single freelancer:
+ * - Matchups (against) & Synergies (teamed with) across all other freelancers
+ * - Map win rates & deltas
+ * - Player leaderboard with per-player combat & win stats
+ */
+export function computeFreelancerDetailStats(db, freelancerId, mode = "PvP", range = "all") {
+  const allStats = computeFreelancerStats(db, mode, range);
+  const entry = allStats.find(
+    (item) => item.freelancer.id.toLowerCase() === String(freelancerId).toLowerCase()
+  );
+  if (!entry) return null;
+
+  const target = entry.freelancer;
+  const baselineWR = entry.winRate ?? entry.rawWinRate ?? 0.5;
+  const cutoffMs = getRangeCutoffMs(range);
+  const roster = db.getAllFreelancers();
+
+  const byKey = new Map();
+  for (const f of roster) {
+    byKey.set(f.name.toLowerCase(), f);
+    byKey.set(f.id.toLowerCase(), f);
+  }
+
+  const relationMap = new Map();
+  for (const f of roster) {
+    if (f.id === target.id) continue;
+    relationMap.set(f.id, {
+      freelancer: f,
+      againstGames: 0,
+      againstWins: 0,
+      withGames: 0,
+      withWins: 0,
+    });
+  }
+
+  const mapBuckets = new Map();
+  const playerBuckets = new Map();
+  const recentMatches = [];
+
+  for (const match of db.getAllMatches()) {
+    if (mode && match.gametype !== mode) continue;
+    if (match.date.getTime() < cutoffMs) continue;
+
+    const targetRows = match.players.filter(
+      (p) => byKey.get(String(p.freelancer || "").toLowerCase())?.id === target.id
+    );
+    if (targetRows.length === 0) continue;
+
+    const isMirror = new Set(targetRows.map((p) => p.team)).size > 1;
+    const turns = Math.max(0, (match.turns || 0) - 1);
+
+    for (const tRow of targetRows) {
+      recentMatches.push({ match, player: tRow });
+
+      if (tRow.user) {
+        if (!playerBuckets.has(tRow.user)) {
+          playerBuckets.set(tRow.user, {
+            name: tRow.user,
+            games: 0,
+            wins: 0,
+            turns: 0,
+            damage: 0,
+            healing: 0,
+            damageReceived: 0,
+            deathblows: 0,
+            deaths: 0,
+            takedowns: 0,
+          });
+        }
+        const pl = playerBuckets.get(tRow.user);
+        pl.games++;
+        if (tRow.won) pl.wins++;
+        pl.turns += turns;
+        pl.damage += tRow.damage || 0;
+        pl.healing += tRow.healing || 0;
+        pl.damageReceived += tRow.damageReceived || 0;
+        pl.deathblows += tRow.deathblows || 0;
+        pl.deaths += tRow.deaths || 0;
+        pl.takedowns += tRow.takedowns || 0;
+      }
+
+      if (isMirror) continue;
+
+      const mapName = match.map || "Unknown";
+      if (!mapBuckets.has(mapName)) {
+        mapBuckets.set(mapName, { map: mapName, games: 0, wins: 0 });
+      }
+      const mRec = mapBuckets.get(mapName);
+      mRec.games++;
+      if (tRow.won) mRec.wins++;
+
+      for (const other of match.players) {
+        if (other === tRow) continue;
+        const otherFl = byKey.get(String(other.freelancer || "").toLowerCase());
+        if (!otherFl || otherFl.id === target.id) continue;
+
+        const rel = relationMap.get(otherFl.id);
+        if (!rel) continue;
+
+        if (other.team === tRow.team) {
+          rel.withGames++;
+          if (tRow.won) rel.withWins++;
+        } else {
+          rel.againstGames++;
+          if (tRow.won) rel.againstWins++;
+        }
+      }
+    }
+  }
+
+  const relations = Array.from(relationMap.values()).map((r) => {
+    const againstWinRate = r.againstGames > 0 ? r.againstWins / r.againstGames : null;
+    const withWinRate = r.withGames > 0 ? r.withWins / r.withGames : null;
+    return {
+      ...r,
+      againstWinRate,
+      againstDelta: againstWinRate != null ? againstWinRate - baselineWR : null,
+      withWinRate,
+      withDelta: withWinRate != null ? withWinRate - baselineWR : null,
+    };
+  });
+
+  const nonMirrorTotal = entry.nonMirrorGames || 0;
+  const maps = Array.from(mapBuckets.values()).map((m) => {
+    const winRate = m.games > 0 ? m.wins / m.games : null;
+    return {
+      ...m,
+      pickRate: nonMirrorTotal > 0 ? m.games / nonMirrorTotal : null,
+      winRate,
+      delta: winRate != null ? winRate - baselineWR : null,
+    };
+  });
+
+  const PRIOR_WEIGHT = 10;
+  const leaderboard = Array.from(playerBuckets.values()).map((pl) => {
+    const winRate = pl.games > 0 ? pl.wins / pl.games : null;
+    const score =
+      pl.games > 0 ? (pl.wins + PRIOR_WEIGHT * baselineWR) / (pl.games + PRIOR_WEIGHT) : null;
+    return {
+      ...pl,
+      winRate,
+      delta: winRate != null ? winRate - baselineWR : null,
+      score,
+      damagePerTurn: pl.turns > 0 ? pl.damage / pl.turns : null,
+      healingPerTurn: pl.turns > 0 ? pl.healing / pl.turns : null,
+      kdaRatio: (pl.deathblows + pl.takedowns) / Math.max(1, pl.deaths),
+    };
+  });
+
+  recentMatches.sort((a, b) => b.match.date - a.match.date);
+
+  return {
+    entry,
+    baselineWR,
+    relations,
+    maps,
+    leaderboard,
+    recentMatches: recentMatches.slice(0, 20),
+  };
+}
