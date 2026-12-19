@@ -16,6 +16,13 @@ const CATALYSTS = new Map([
   ["DebuffSingleSquareScramble", { name: "Chronosurge", category: "BlastPhase", image: "assets/catalysts/Catalyst-Chronosurge.webp" }],
 ]);
 
+const ACHIEVEMENTS = new Map([
+  ["mostDecorated", { name: "Exemplar", color: "gold", image: "assets/medals/exemplaer.webp" }],
+  ["deadliest", { name: "Devastator", color: "red", image: "assets/medals/devastator.webp" }],
+  ["supportiest", { name: "Cornerstone", color: "green", image: "assets/medals/cornerstone.webp" }],
+  ["tankiest", { name: "Vanguard", color: "blue", image: "assets/medals/vanguard.webp" }],
+]);
+
 /**
  * Builds in-memory `Map` indexes and read-only query helpers from formatted `{ games, rows }` data,
  * deduplicating participant entries by `rowId`.
@@ -32,6 +39,7 @@ const CATALYSTS = new Map([
  *   getFreelancerRows: (freelancerName: string) => Object[],
  *   getAllFreelancers: () => Object[],
  *   getCatalyst: (catalystId: string) => Object | null,
+ *   getAchievement: (achievementId: string) => Object | null,
  *   getMapMeta: (mapName: string) => Object | null
  * }} Query interface over indexed matches, players, and freelancers
  */
@@ -93,6 +101,7 @@ export function buildDatabase({ games = {}, rows = [], freelancers = [], maps = 
     getAllFreelancers: () => Array.from(freelancerMeta.values()),
     getFreelancerMeta: (freelancerName) => freelancerMeta.get(freelancerName) ?? null,
     getCatalyst: (catalystId) => CATALYSTS.get(String(catalystId)) ?? null,
+    getAchievement: (achievementId) => ACHIEVEMENTS.get(String(achievementId)) ?? null,
     getMapMeta: (mapName) => mapMeta.get(String(mapName || "").trim().toLowerCase()) ?? null,
   };
 }

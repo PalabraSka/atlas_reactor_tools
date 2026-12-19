@@ -530,10 +530,19 @@ export function computeGameDetailStats(db, matchId) {
 
     return { ...team, side };
   });
+  const scoredTeams = teamDetails.map((team) => ({
+    ...team,
+    score: teamDetails
+      .filter((opponent) => opponent.id !== team.id)
+      .reduce((total, opponent) => total + opponent.players.reduce((deaths, player) => {
+        const playerDeaths = Number(player.deaths);
+        return deaths + (Number.isFinite(playerDeaths) ? Math.max(0, playerDeaths) : 0);
+      }, 0), 0),
+  }));
 
   return {
     match,
-    teams: teamDetails,
+    teams: scoredTeams,
   };
 }
 

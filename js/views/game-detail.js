@@ -13,51 +13,62 @@ const escapeHtml = (value) => String(value ?? "")
   .replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;");
 
-function renderMedals(player) {
-  const medals = [
-    ["deadliest", "Deadliest", "DL"],
-    ["supportiest", "Supportiest", "SP"],
-    ["tankiest", "Tankiest", "TK"],
-    ["mostDecorated", "Most Decorated", "MD"],
-  ];
+function renderMedals(player, db) {
+  const earnedMedals = ["mostDecorated", "deadliest", "supportiest", "tankiest"]
+    .filter((key) => player.awards?.[key])
+    .map((key) => db.getAchievement(key))
+    .filter(Boolean);
 
-  return medals.map(([key, label, shortName]) => {
-    const earned = Boolean(player.awards?.[key]);
-    return `
-      <span
-        class="match-medal ${earned ? "is-earned" : "is-empty"}"
-        title="${label}${earned ? " medal" : " - not awarded"}"
-        aria-label="${label}${earned ? " medal" : " - not awarded"}"
-      >${earned ? shortName : ""}</span>
-    `;
-  }).join("");
+  if (earnedMedals.length === 0) return "";
+
+  return `
+    <span class="match-player-medals">
+      ${earnedMedals.map((medal) => `
+        <img
+          class="match-medal match-medal--${medal.color}"
+          src="${escapeHtml(medal.image)}"
+          alt="${escapeHtml(medal.name)}"
+          title="${escapeHtml(medal.name)}"
+        />
+      `).join("")}
+    </span>
+  `;
+}
+
+function splitPlayerTag(user) {
+  const value = String(user || "Unknown");
+  const tagStart = value.lastIndexOf("#");
+  return tagStart > 0
+    ? { name: value.slice(0, tagStart), tag: value.slice(tagStart) }
+    : { name: value, tag: "" };
+}
+
+function renderCatalyst(catalystId, db) {
+  if (!catalystId) return `<span class="match-catalyst-empty">-</span>`;
+
+  const catalyst = db.getCatalyst(catalystId);
+  if (!catalyst) {
+    return `<span class="match-catalyst is-unknown" title="Unknown catalyst: ${escapeHtml(catalystId)}">${escapeHtml(catalystId)}</span>`;
+  }
+
+  const color = catalyst.category.toLowerCase().replace(/phase$/, "");
+  const title = `${catalyst.category}: ${catalyst.name}`;
+  return `
+    <span class="match-catalyst match-catalyst--${color}" title="${escapeHtml(title)}">
+      <img src="${escapeHtml(catalyst.image)}" alt="${escapeHtml(catalyst.name)}" />
+    </span>
+  `;
 }
 
 function renderCatalysts(player, db) {
-  const categories = [
-    [player.catalysts?.prep, "prep"],
-    [player.catalysts?.dash, "dash"],
-    [player.catalysts?.combat, "blast"],
-  ];
+  const catalystIds = [
+    player.catalysts?.prep,
+    player.catalysts?.dash,
+    player.catalysts?.combat,
+  ].filter(Boolean);
+  const catalysts = catalystIds.map((catalystId) => renderCatalyst(catalystId, db)).join("");
 
-  const catalysts = categories
-    .filter(([catalystId]) => catalystId)
-    .map(([catalystId, color]) => {
-      const catalyst = db.getCatalyst(catalystId);
-      if (!catalyst) {
-        return `<span class="match-catalyst is-unknown" title="Unknown catalyst: ${escapeHtml(catalystId)}">${escapeHtml(catalystId)}</span>`;
-      }
-
-      const title = `${catalyst.category}: ${catalyst.name}`;
-      return `
-        <span class="match-catalyst match-catalyst--${color}" title="${escapeHtml(title)}">
-          <img src="${escapeHtml(catalyst.image)}" alt="${escapeHtml(catalyst.name)}" />
-        </span>
-      `;
-    })
-    .join("");
-
-  return catalysts || `<span class="match-catalyst is-empty">-</span>`;
+  return catalysts || `<span class="match-catalyst-empty">-</span>`;
 }
 
 function renderTeamTable(team, db) {
@@ -69,6 +80,7 @@ function renderTeamTable(team, db) {
   const rows = players.map((player) => {
     const freelancer = db.getFreelancerMeta(player.freelancer);
     const name = freelancer?.name || player.freelancer || "Unknown";
+    const playerTag = splitPlayerTag(player.user);
     const image = freelancer?.image || "";
     const takedowns = Number(player.takedowns) || 0;
     const deaths = Number(player.deaths) || 0;
@@ -79,33 +91,35 @@ function renderTeamTable(team, db) {
     const avatar = freelancer?.id
       ? `<a class="match-detail-avatar match-detail-avatar-link" href="#freelancer/${encodeURIComponent(freelancer.id)}" aria-label="View ${escapeHtml(name)} freelancer details">${portrait}</a>`
       : `<span class="match-detail-avatar">${portrait}</span>`;
+    const medals = renderMedals(player, db);
 
     return `
       <tr>
-        <td class="match-player-cell">
-          ${avatar}
+        <td class="match-freelancer-icon-cell">${avatar}</td>
+        <td class="match-detail-player-cell">
           <span class="match-detail-player">
-            <strong>${escapeHtml(player.user || "Unknown")}</strong>
-            <small>${escapeHtml(name)}</small>
+            <strong>
+              ${escapeHtml(playerTag.name)}
+              ${playerTag.tag ? `<span class="match-player-tag">${escapeHtml(playerTag.tag)}</span>` : ""}
+            </strong>
+            <span class="match-detail-freelancer-line">
+              <small>${escapeHtml(name)}</small>
+            </span>
           </span>
         </td>
-        <td class="match-medals-cell">${renderMedals(player)}</td>
-        <td class="match-kdt-cell">
-          <strong>${killingBlows} / ${deaths} / ${takedowns}</strong>
-        </td>
+        <td class="match-medals-cell">${medals}</td>
+        <td class="match-stat-cell match-kdt-cell">${killingBlows} / ${deaths} / ${takedowns}</td>
         <td class="match-number-cell">
           <strong>${formatInt(Number(player.damage) || 0)}</strong>
-          <small>damage</small>
         </td>
         <td class="match-number-cell">
           <strong>${formatInt(Number(player.healing) || 0)}</strong>
-          <small>healing</small>
         </td>
         <td class="match-number-cell">
           <strong>${formatInt(Number(player.damageReceived) || 0)}</strong>
-          <small>received</small>
         </td>
         <td class="match-catalysts-cell">${renderCatalysts(player, db)}</td>
+        <td class="match-tool-score-cell">-</td>
       </tr>
     `;
   }).join("");
@@ -120,15 +134,28 @@ function renderTeamTable(team, db) {
       </header>
       <div class="match-table-wrap">
         <table class="match-detail-table">
+          <colgroup>
+            <col class="match-col-freelancer-icon" />
+            <col class="match-col-player" />
+            <col class="match-col-medals" />
+            <col class="match-col-kdt" />
+            <col class="match-col-damage" />
+            <col class="match-col-healing" />
+            <col class="match-col-received" />
+            <col class="match-col-catalysts" />
+            <col class="match-col-tool-score" />
+          </colgroup>
           <thead>
             <tr>
-              <th>Player</th>
-              <th>Medals</th>
-              <th>Kill / Death / Takedown</th>
+              <th aria-label="Freelancer"></th>
+              <th class="match-player-heading">Player</th>
+              <th aria-label="Medals"></th>
+              <th class="match-kdt-heading">Kill / Death / Takedown</th>
               <th>Damage</th>
               <th>Healing</th>
               <th>Received</th>
-              <th>Catalysts</th>
+              <th class="match-catalysts-heading">Catalysts</th>
+              <th>Tool Score</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -151,6 +178,10 @@ export function renderGameDetail(container, db, matchId) {
   }
 
   const { match, teams } = detail;
+  const blueTeam = teams.find((team) => team.side === "Blue");
+  const redTeam = teams.find((team) => team.side === "Red");
+  const blueScore = formatInt(blueTeam?.score ?? 0);
+  const redScore = formatInt(redTeam?.score ?? 0);
   const mapName = normalizeMapName(match.map);
   const map = db.getMapMeta(mapName);
   const date = match.date instanceof Date && !Number.isNaN(match.date.getTime())
@@ -175,6 +206,11 @@ export function renderGameDetail(container, db, matchId) {
       <div class="match-detail-title">
         <span class="match-detail-type-date">${escapeHtml(MODE_LABELS[match.gametype] || match.gametype)} · ${escapeHtml(date)}</span>
         <span class="match-detail-map">${escapeHtml(mapName)}</span>
+      </div>
+      <div class="match-detail-score" aria-label="Score: Blue ${blueScore}, Red ${redScore}">
+        <span class="match-score-blue">Blue <strong>${blueScore}</strong></span>
+        <span class="match-score-divider">-</span>
+        <span class="match-score-red"><strong>${redScore}</strong> Red</span>
       </div>
       <span class="match-detail-turns">${formatInt(match.turns || 0)} turns</span>
     </header>
