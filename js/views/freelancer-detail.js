@@ -310,7 +310,7 @@ function renderLeaderboardTab(panel, data) {
             <th class="sortable col-num" data-sort="delta">Delta</th>
             <th class="sortable col-num" data-sort="damagePerTurn">Dmg / Turn</th>
             <th class="sortable col-num" data-sort="healingPerTurn">Heal / Turn</th>
-            <th class="sortable col-num" data-sort="kdaRatio">KDA</th>
+            <th class="sortable col-num" data-sort="damageReceivedPerLife">Dmg Received / Life</th>
           </tr>
         </thead>
         <tbody>
@@ -332,7 +332,7 @@ function renderLeaderboardTab(panel, data) {
                         <td class="col-num mono-val ${deltaClass}">${formatDelta(pl.delta)}</td>
                         <td class="col-num mono-val">${formatNum(pl.damagePerTurn)}</td>
                         <td class="col-num mono-val">${formatNum(pl.healingPerTurn)}</td>
-                        <td class="col-num mono-val">${formatNum(pl.kdaRatio, 2)}</td>
+                        <td class="col-num mono-val">${formatNum(pl.damageReceivedPerLife)}</td>
                       </tr>
                     `;
                   })
@@ -342,7 +342,7 @@ function renderLeaderboardTab(panel, data) {
       </table>
     </div>
   `;
-
+  
   panel.querySelectorAll("[data-min-games]").forEach((btn) => {
     btn.addEventListener("click", () => {
       detailState.minLeaderboardGames = Number(btn.dataset.minGames);
@@ -413,10 +413,10 @@ function renderDetailedStatsTab(panel, data, modeLabel) {
               : recentMatches
                   .map(
                     ({ match, player }) => `
-                  <tr>
+                  <tr class="clickable-row">
                     <td class="mono-val ${player.won ? "stat-pos" : "stat-neg"}">${player.won ? "WIN" : "LOSS"}</td>
                     <td class="name-cell">
-                      ${player.user}</a>
+                      <a href="#match/${player.game_id}">${player.user}</a>
                     </td>
                     <td>${match.map || "—"}</td>
                     <td class="col-num mono-val">${match.turns || "—"}</td>

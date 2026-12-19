@@ -1,6 +1,21 @@
 // js/services/database.js
 import { fetchAllData } from "./api.js";
 
+const CATALYSTS = new Map([
+  ["SecondWind_Prep", { name: "Second Wind", category: "PrepPhase", image: "assets/catalysts/Catalyst-Second_Wind.webp" }],
+  ["ReduceCooldown_Prep", { name: "Brain Juice", category: "PrepPhase", image: "assets/catalysts/Catalyst-Brain_Juice.webp" }],
+  ["StarterCritShot", { name: "Critical Shot", category: "PrepPhase", image: "assets/catalysts/Catalyst-Critical_Shot.webp" }],
+  ["StarterEnergyRegen", { name: "Regenergy", category: "PrepPhase", image: "assets/catalysts/Catalyst-Regenergy.webp" }],
+  ["Flash", { name: "Shift", category: "DashPhase", image: "assets/catalysts/Catalyst-Shift.webp" }],
+  ["FlashAndStealth", { name: "Fade", category: "DashPhase", image: "assets/catalysts/Catalyst-Fade.webp" }],
+  ["FlashToAlly", { name: "Regroup", category: "DashPhase", image: "assets/catalysts/Catalyst-Regroup.webp" }],
+  ["FlashAndRoot", { name: "Fetter", category: "DashPhase", image: "assets/catalysts/Catalyst-Fetter.webp" }],
+  ["Cleanse", { name: "Adrenaline", category: "BlastPhase", image: "assets/catalysts/Catalyst-Adrenaline.webp" }],
+  ["BuffEnhancer", { name: "Echo Boost", category: "BlastPhase", image: "assets/catalysts/Catalyst-Echo_Boost.webp" }],
+  ["RevealArea", { name: "Probe", category: "BlastPhase", image: "assets/catalysts/Catalyst-Probe.webp" }],
+  ["DebuffSingleSquareScramble", { name: "Chronosurge", category: "BlastPhase", image: "assets/catalysts/Catalyst-Chronosurge.webp" }],
+]);
+
 /**
  * Builds in-memory `Map` indexes and read-only query helpers from formatted `{ games, rows }` data,
  * deduplicating participant entries by `rowId`.
@@ -15,15 +30,22 @@ import { fetchAllData } from "./api.js";
  *   getPlayerRows: (userTag: string) => Object[],
  *   getAllPlayers: () => string[],
  *   getFreelancerRows: (freelancerName: string) => Object[],
- *   getAllFreelancers: () => string[]
+ *   getAllFreelancers: () => Object[],
+ *   getCatalyst: (catalystId: string) => Object | null,
+ *   getMapMeta: (mapName: string) => Object | null
  * }} Query interface over indexed matches, players, and freelancers
  */
-export function buildDatabase({ games = {}, rows = [], freelancers = [] } = {}) {
+export function buildDatabase({ games = {}, rows = [], freelancers = [], maps = [] } = {}) {
 	const matches = new Map();
 	const playersRows = [];
 	const rowsByPlayer = new Map();
 	const rowsByLancer = new Map();
 	const freelancerMeta = new Map();
+  const mapMeta = new Map(
+    maps
+      .filter((map) => map?.name)
+      .map((map) => [String(map.name).trim().toLowerCase(), map])
+  );
   const seenRowIds = new Set();
 
   for (const lancer of freelancers) {
@@ -70,23 +92,31 @@ export function buildDatabase({ games = {}, rows = [], freelancers = [] } = {}) 
     getFreelancerRows: (freelancerName) => rowsByLancer.get(freelancerName) ?? [],
     getAllFreelancers: () => Array.from(freelancerMeta.values()),
     getFreelancerMeta: (freelancerName) => freelancerMeta.get(freelancerName) ?? null,
+    getCatalyst: (catalystId) => CATALYSTS.get(String(catalystId)) ?? null,
+    getMapMeta: (mapName) => mapMeta.get(String(mapName || "").trim().toLowerCase()) ?? null,
   };
 }
 
 export async function initDatabase({ onProgress, forceRefresh = false } = {}) {
-  const [{ games, rows }, freelancersRes] = await Promise.all([
-	fetchAllData({ onProgress, forceRefresh }),
+  const [{ games, rows }, freelancersRes, mapsRes] = await Promise.all([
+    fetchAllData({ onProgress, forceRefresh }),
     fetch("./data/static/freelancers.json"),
+    fetch("./data/static/maps.json"),
   ]);
 
   if (!freelancersRes.ok) {
     throw new Error(`Failed to load freelancers.json (${freelancersRes.status})`);
   }
+  if (!mapsRes.ok) {
+    throw new Error(`Failed to load maps.json (${mapsRes.status})`);
+  }
 
   const freelancerData = await freelancersRes.json();
+  const mapData = await mapsRes.json();
   return buildDatabase({
     games,
     rows,
     freelancers: freelancerData.freelancers ?? [],
+    maps: mapData.maps ?? [],
   });
 }

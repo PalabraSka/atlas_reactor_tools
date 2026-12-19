@@ -181,7 +181,7 @@ export function computeFreelancerStats(db, mode = "PvP", range = "all") {
       healingPerGame: entry.games > 0 ? entry.healing / entry.games : null,
       damageReceivedPerTurn: entry.turns > 0 ? entry.damageReceived / (entry.turns - entry.games) : null,
       damageReceivedPerGame: entry.games > 0 ? entry.damageReceived / entry.games : null,
-      damageReceivedPerLive: entry.games > 0 ? entry.damageReceived / (entry.deaths + entry.games) : null,
+      damageReceivedPerLife: entry.games > 0 ? entry.damageReceived / (entry.deaths + entry.games) : null,
       deathblowsPerTurn: entry.turns > 0 ? entry.deathblows / (entry.turns - entry.games) : null,
       deathPerTurn: entry.turns > 0 ? entry.deaths / (entry.turns - entry.games) : null,
       takedownsPerTurn: entry.turns > 0 ? entry.takedowns / (entry.turns - entry.games) : null,
@@ -500,5 +500,40 @@ export function normalizeMapName(mapName) {
     return "Cloudspire";
   }
   return name;
+}
+
+export function computeGameDetailStats(db, matchId) {
+  const match = db.getMatch(Number(matchId));
+  if (!match) return null;
+
+  const teams = new Map();
+  for (const player of match.players) {
+    if (!teams.has(player.team)) {
+      teams.set(player.team, {
+        id: player.team,
+        won: Boolean(player.won),
+        players: [],
+      });
+    }
+    teams.get(player.team).players.push(player);
+  }
+
+  const teamDetails = Array.from(teams.values(), (team, index) => {
+    const id = String(team.id);
+    const side = /^(?:team)?a$/i.test(id)
+      ? "Blue"
+      : /^(?:team)?b$/i.test(id)
+        ? "Red"
+        : index === 0
+          ? "Blue"
+          : "Red";
+
+    return { ...team, side };
+  });
+
+  return {
+    match,
+    teams: teamDetails,
+  };
 }
 

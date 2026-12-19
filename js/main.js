@@ -7,6 +7,7 @@ import * as playersTab from "./tabs/players.js";
 import * as historyTab from "./tabs/games-history.js";
 import { initDropdown } from "./ui/dropdown.js";
 import { renderFreelancerDetail } from "./views/freelancer-detail.js";
+import { renderGameDetail } from "./views/game-detail.js";
 
 const mainWorkspace = document.querySelector("#main-workspace");
 const detailView = document.querySelector("#detail-view");
@@ -102,6 +103,12 @@ function renderCurrentView() {
     renderFreelancerDetail(detailView, state.db, state.detailRoute.id, state.mode, state.range);
     return;
   }
+  if (state.detailRoute?.type === "match") {
+    mainWorkspace.hidden = true;
+    detailView.hidden = false;
+    renderGameDetail(detailView, state.db, state.detailRoute.id);
+    return;
+  }
 
   detailView.hidden = true;
   mainWorkspace.hidden = false;
@@ -192,6 +199,10 @@ async function boot() {
     const id = decodeURIComponent(initialHash.slice("freelancer/".length));
     state.detailRoute = { type: "freelancer", id };
   }
+  if (initialHash.startsWith("match/")) {
+    const id = decodeURIComponent(initialHash.slice("match/".length));
+    state.detailRoute = { type: "match", id };
+  }
 
   try {
     state.db = await initDatabase({
@@ -215,6 +226,13 @@ function handleHashChange() {
   if (hash.startsWith("freelancer/")) {
     const id = decodeURIComponent(hash.slice("freelancer/".length));
     state.detailRoute = { type: "freelancer", id };
+    window.scrollTo({ top: 0 });
+    renderCurrentView();
+    return;
+  }
+  if (hash.startsWith("match/")) {
+    const id = decodeURIComponent(hash.slice("match/".length));
+    state.detailRoute = { type: "match", id };
     window.scrollTo({ top: 0 });
     renderCurrentView();
     return;
