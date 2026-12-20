@@ -4,51 +4,51 @@
     {
       "id": "oblivion",
       "name": "Oblivion",
-      "thumbnail": "assets/maps/Maps-Oblivion.webp",
+      "thumbnail": "assets/maps/Maps-Oblivion.png",
       "background": "assets/maps/Maps-Oblivion-Topography.webp",
-      "topologyFile": "data/topography/oblivion.json"
+      "topologyFile": "data/static/maps/oblivion.json"
     },
     {
       "id": "flyway",
       "name": "Flyway Freighter",
       "thumbnail": "assets/maps/Maps-Flyway_Freighter.webp",
       "background": "assets/maps/Maps-Flyway_Freighter-Topography.webp",
-      "topologyFile": "data/topography/flyway.json"
+      "topologyFile": "data/static/maps/flyway.json"
     },
     {
       "id": "cloudspire",
       "name": "Cloudspire",
       "thumbnail": "assets/maps/Maps-Cloudspire.webp",
       "background": "assets/maps/Maps-Cloudspire-Topography.webp",
-      "topologyFile": "data/topography/cloudspire.json"
+      "topologyFile": "data/static/maps/cloudspire.json"
     },
     {
       "id": "hyperforge",
       "name": "Hyperforge",
       "thumbnail": "assets/maps/Maps-Hyperforge.webp",
       "background": "assets/maps/Maps-Hyperforge-Topography.webp",
-      "topologyFile": "data/topography/hyperforge.json"
+      "topologyFile": "data/static/maps/hyperforge.json"
     },
     {
       "id": "omni",
       "name": "Omni Reactor Core",
       "thumbnail": "assets/maps/Maps-Omni_Reactor_Core.webp",
       "background": "assets/maps/Maps-Omni_Reactor_Core-Topography.webp",
-      "topologyFile": "data/topography/omni.json"
+      "topologyFile": "data/static/maps/omni.json"
     },
     {
       "id": "evos",
       "name": "EvoS Labs",
       "thumbnail": "assets/maps/Maps-EvoS_Labs.webp",
       "background": "assets/maps/Maps-EvoS_Labs-Topography.webp",
-      "topologyFile": "data/topography/evos.json"
+      "topologyFile": "data/static/maps/evos.json"
     },
     {
       "id": "hexcelence",
       "name": "Hexcelence",
-      "thumbnail": "assets/maps/Maps-Hexcellence.webp",
-      "background": "assets/maps/Maps-Hexcellence-Topography.webp",
-      "topologyFile": "data/topography/hexcellence.json"
+      "thumbnail": "assets/maps/Maps-Hexcelence.png",
+      "background": "assets/maps/Maps-Hexcelence-Topography.webp",
+      "topologyFile": "data/static/maps/hexcelence.json"
     }
   ]
 }

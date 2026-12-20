@@ -38,6 +38,7 @@ const ACHIEVEMENTS = new Map([
  *   getAllPlayers: () => string[],
  *   getFreelancerRows: (freelancerName: string) => Object[],
  *   getAllFreelancers: () => Object[],
+ *   getAllMaps: () => Object[],
  *   getCatalyst: (catalystId: string) => Object | null,
  *   getAchievement: (achievementId: string) => Object | null,
  *   getMapMeta: (mapName: string) => Object | null
@@ -99,6 +100,7 @@ export function buildDatabase({ games = {}, rows = [], freelancers = [], maps = 
     getAllPlayers: () => Array.from(rowsByPlayer.keys()),
     getFreelancerRows: (freelancerName) => rowsByLancer.get(freelancerName) ?? [],
     getAllFreelancers: () => Array.from(freelancerMeta.values()),
+    getAllMaps: () => Array.from(mapMeta.values()),
     getFreelancerMeta: (freelancerName) => freelancerMeta.get(freelancerName) ?? null,
     getCatalyst: (catalystId) => CATALYSTS.get(String(catalystId)) ?? null,
     getAchievement: (achievementId) => ACHIEVEMENTS.get(String(achievementId)) ?? null,

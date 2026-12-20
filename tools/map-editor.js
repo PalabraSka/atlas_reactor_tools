@@ -461,8 +461,8 @@
   function updateMapImages() {
     const map = state.selectedMap;
     if (!map) return;
-    setPreview(elements.backgroundPreview, map.background, "No background image in data/maps.json");
-    setPreview(elements.thumbnailPreview, map.thumbnail, "No map-list image in data/maps.json");
+    setPreview(elements.backgroundPreview, map.background, "No background image in data/static/maps.json");
+    setPreview(elements.thumbnailPreview, map.thumbnail, "No map-list image in data/static/maps.json");
     elements.backgroundLabel.textContent = map.background || "No background image configured";
     elements.thumbnailLabel.textContent = map.thumbnail || "No map-list image configured";
     renderGrid();
@@ -544,6 +544,7 @@
   async function loadSelectedMap() {
     const map = state.maps.find((entry) => entry.id === elements.mapSelect.value);
     if (!map) return;
+    const topologyFile = map.topologyFile || `data/maps/${map.name}.json`;
     const requestId = ++state.mapLoadRequest;
     state.selectedMap = map;
     state.tiles = createBlankTiles(12, 10);
@@ -560,17 +561,17 @@
     announce(`Loading ${map.name}...`);
 
     try {
-      const response = await fetch(`../data/maps/${encodeURIComponent(map.name)}.json`, { cache: "no-store" });
+      const response = await fetch(`../${topologyFile}`, { cache: "no-store" });
       if (requestId !== state.mapLoadRequest) return;
       if (response.status === 404) {
-        announce(`No saved layout for ${map.name}; started a blank map.`);
+        announce(`No saved layout at ${topologyFile}; started a blank map.`);
         return;
       }
       if (!response.ok) throw new Error(`Map data request failed (HTTP ${response.status}).`);
       const data = await response.json();
       if (requestId !== state.mapLoadRequest) return;
       installMapData(data);
-      announce(`Loaded ${map.name} from data/maps/${map.name}.json.`);
+      announce(`Loaded ${map.name} from ${topologyFile}.`);
     } catch (error) {
       if (requestId !== state.mapLoadRequest) return;
       announce(`Could not load ${map.name}: ${error.message}`, true);
@@ -579,11 +580,11 @@
 
   async function loadMapCatalog() {
     try {
-      const response = await fetch("../data/maps.json", { cache: "no-store" });
+      const response = await fetch("../data/static/maps.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`Map catalog request failed (HTTP ${response.status}).`);
       const catalog = await response.json();
       if (!catalog || catalog.schemaVersion !== 1 || !Array.isArray(catalog.maps)) {
-        throw new Error("data/maps.json must contain a maps array with schemaVersion 1.");
+        throw new Error("data/static/maps.json must contain a maps array with schemaVersion 1.");
       }
       state.maps = catalog.maps.map((map, index) => {
         if (!map || typeof map.id !== "string" || !map.id ||
@@ -594,9 +595,10 @@
           id: map.id,
           name: map.name,
           background: typeof map.background === "string" ? map.background : "",
-          thumbnail: typeof map.thumbnail === "string" ? map.thumbnail : ""
+          thumbnail: typeof map.thumbnail === "string" ? map.thumbnail : "",
+          topologyFile: typeof map.topologyFile === "string" ? map.topologyFile : ""
         };
-      });
+      }).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
       if (state.maps.length === 0) throw new Error("The map catalog is empty.");
 
       elements.mapSelect.replaceChildren(...state.maps.map((map) => {
@@ -836,12 +838,15 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = mapFilename(state.selectedMap.name);
+    const topologyFile = state.selectedMap.topologyFile;
+    link.download = topologyFile
+      ? topologyFile.split(/[\\/]/).pop()
+      : mapFilename(state.selectedMap.name);
     document.body.append(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    announce(`Exported ${link.download}. Save it in data/maps/. Image paths remain in data/maps.json.`);
+    announce(`Exported ${link.download}. Save it to ${topologyFile || `data/maps/${link.download}`}. Image paths remain in data/static/maps.json.`);
   }
 
   async function importMap(file) {
@@ -852,7 +857,7 @@
         map.name.toLocaleLowerCase() === String(data.name || "").toLocaleLowerCase() ||
         map.id.toLocaleLowerCase() === String(data.name || "").toLocaleLowerCase()
       );
-      if (!importedMap) throw new Error("The map name must match an entry in data/maps.json.");
+      if (!importedMap) throw new Error("The map name must match an entry in data/static/maps.json.");
       const validated = validateMapData(data);
       state.mapLoadRequest++;
       elements.mapSelect.value = importedMap.id;
@@ -869,7 +874,7 @@
       updatePowerupSelectedLabel();
       updateSpawnSelectedLabel();
       renderGrid();
-      announce(`Imported layout for ${importedMap.name}. Export it to save under data/maps/.`);
+      announce(`Imported layout for ${importedMap.name}. Export it to save to ${importedMap.topologyFile || `data/maps/${mapFilename(importedMap.name)}`}.`);
     } catch (error) {
       announce(`Import failed: ${error.message}`, true);
     } finally {

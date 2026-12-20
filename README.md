@@ -16,7 +16,7 @@ The editor supports maps up to 40 × 40. Normal tiles are walkable; walls block 
 
 Power-up pads are overlays on terrain and use one of `might`, `heal`, `energy`, `haste`, `xRay`, or `carousel`. Select a power-up tool and click the grid to place it. Timing rules are stored per map and apply to every pad of the same type; each tool row contains that type's first-spawn and absent-turn settings. `firstSpawnTurn` sets the first appearance; `respawnTurns` counts full turns absent after collection, with `0` meaning no respawn. Defaults are Might: turn 1 and 6 absent turns; Heal, Energy, and Haste: turn 1 and 4 absent turns; X-Ray: turn 15 and never respawns; Carousel: turn 1, starts with Might, and returns after 3 absent turns. A Carousel cycles randomly among Might, Heal, Energy, and Haste.
 
-Half cover and full walls are exclusive edge details stored between adjacent tiles. Select an edge tool and click a shared tile edge to place or remove it. Map background and thumbnail paths are managed by `data/maps.json`, separately from the map layout.
+Half cover and full walls are exclusive edge details stored between adjacent tiles. Select an edge tool and click a shared tile edge to place or remove it. Map metadata, image paths, and layout paths are managed by `data/static/maps.json`; each layout path is configured with `topologyFile`.
 
 The map JSON format (version 3) is:
 

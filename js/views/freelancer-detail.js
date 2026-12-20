@@ -377,7 +377,7 @@ function renderDetailedStatsTab(panel, data, modeLabel) {
       <div class="kpi-card">
         <span class="kpi-label">DAMAGE TAKEN</span>
         <strong class="kpi-value">${formatNum(entry.damageReceivedPerTurn)} / turn</strong>
-        <small>${formatNum(entry.damageReceivedPerGame, 0)} / game · ${formatNum(entry.damageReceivedPerLive, 0)} / life</small>
+        <small>${formatNum(entry.damageReceivedPerGame, 0)} / game · ${formatNum(entry.damageReceivedPerLife, 0)} / life</small>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">ELIMINATIONS / TURN</span>
@@ -416,7 +416,7 @@ function renderDetailedStatsTab(panel, data, modeLabel) {
                   <tr class="clickable-row">
                     <td class="mono-val ${player.won ? "stat-pos" : "stat-neg"}">${player.won ? "WIN" : "LOSS"}</td>
                     <td class="name-cell">
-                      <a href="#match/${player.game_id}">${player.user}</a>
+                      <a href="#match/${player.gameDbId}" class="fl-link">${player.user}</a>
                     </td>
                     <td>${match.map || "—"}</td>
                     <td class="col-num mono-val">${match.turns || "—"}</td>

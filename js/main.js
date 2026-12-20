@@ -2,7 +2,7 @@
 import { initDatabase } from "./services/database.js";
 import * as homeTab from "./tabs/home.js";
 import * as freelancersTab from "./tabs/freelancers.js";
-import * as mapsTab from "./tabs/maps.js";
+import * as tacticalToolTab from "./tabs/tactical-tool.js";
 import * as playersTab from "./tabs/players.js";
 import * as historyTab from "./tabs/games-history.js";
 import { initDropdown } from "./ui/dropdown.js";
@@ -33,11 +33,12 @@ const TAB_CONFIG = {
     totalLabel: "FREELANCERS",
   },
   maps: {
-    module: mapsTab,
+    module: tacticalToolTab,
     panelId: "panel-maps",
-    title: "Maps & Tactics",
-    subtitle: (mode) => `Arena layouts, positioning, and top compositions in ${MODE_LABELS[mode]} games.`,
-    totalLabel: "ARENAS",
+    title: "Tactical Tool",
+    subtitle: () => "Inspect arena layouts and plan positioning tile by tile.",
+    totalLabel: "MAPS",
+    showTotal: false,
   },
   players: {
     module: playersTab,
@@ -85,6 +86,7 @@ function updateHeroAndChrome() {
   heroTitle.textContent = tabMeta.title;
   modeSubtitle.textContent = tabMeta.subtitle(state.mode);
   heroTotalLabel.textContent = tabMeta.totalLabel;
+  rosterTotal.parentElement.hidden = tabMeta.showTotal === false;
   footerModeLabel.innerHTML = `${modeLabel.toUpperCase()} GAME STATS <span class="footer-divider">/</span> V1`;
 
   modeButtons.forEach((btn) => {
@@ -128,7 +130,9 @@ function renderActiveTab() {
   }
 
   const count = tabMeta.module.render?.(panel, state.db, state.mode, state.range);
-  rosterTotal.textContent = count != null ? String(count) : "—";
+  if (tabMeta.showTotal !== false) {
+    rosterTotal.textContent = count != null ? String(count) : "—";
+  }
 }
 
 function setActiveTab(tabKey, { updateHash = true } = {}) {

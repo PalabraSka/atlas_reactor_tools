@@ -478,6 +478,9 @@ export function computeFreelancerDetailStats(db, freelancerId, mode = "PvP", ran
       score,
       damagePerTurn: pl.turns > 0 ? pl.damage / pl.turns : null,
       healingPerTurn: pl.turns > 0 ? pl.healing / pl.turns : null,
+      damageReceivedPerLife: pl.games > 0
+        ? pl.damageReceived / (pl.deaths + pl.games)
+        : null,
       kdaRatio: (pl.deathblows + pl.takedowns) / Math.max(1, pl.deaths),
     };
   });
