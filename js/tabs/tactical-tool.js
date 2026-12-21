@@ -233,29 +233,71 @@ function fitMapToViewport() {
   grid.style.setProperty("--tile-size", `${tileSize}px`);
 }
 
+function hasWallEdgeBetween(map, x, y, nextX, nextY) {
+  const edgeX = Math.min(x, nextX);
+  const edgeY = Math.min(y, nextY);
+  const edge = x !== nextX ? "east" : "south";
+  return (map.edges || []).some((candidate) =>
+    candidate.type === "wall" &&
+    candidate.x === edgeX &&
+    candidate.y === edgeY &&
+    candidate.edge === edge
+  );
+}
+
+function isWallTile(map, x, y) {
+  return map.tiles[y][x].type === "wall";
+}
+
 function hasClearLineOfSight(map, origin, target) {
-  if (map.tiles[target.y][target.x].type === "wall") return false;
+  if (isWallTile(map, target.x, target.y)) return false;
 
   let x = origin.x;
   let y = origin.y;
   const deltaX = Math.abs(target.x - x);
-  const stepX = x < target.x ? 1 : -1;
-  const deltaY = -Math.abs(target.y - y);
-  const stepY = y < target.y ? 1 : -1;
-  let error = deltaX + deltaY;
+  const deltaY = Math.abs(target.y - y);
+  const stepX = Math.sign(target.x - x);
+  const stepY = Math.sign(target.y - y);
+  let crossedX = 0;
+  let crossedY = 0;
 
   while (x !== target.x || y !== target.y) {
-    const doubledError = 2 * error;
-    if (doubledError >= deltaY) {
-      error += deltaY;
-      x += stepX;
-    }
-    if (doubledError <= deltaX) {
-      error += deltaX;
+    if (deltaX === 0) {
+      if (hasWallEdgeBetween(map, x, y, x, y + stepY)) return false;
       y += stepY;
+      crossedY++;
+    } else if (deltaY === 0) {
+      if (hasWallEdgeBetween(map, x, y, x + stepX, y)) return false;
+      x += stepX;
+      crossedX++;
+    } else {
+      const verticalCrossing = (2 * crossedX + 1) * deltaY;
+      const horizontalCrossing = (2 * crossedY + 1) * deltaX;
+
+      if (verticalCrossing === horizontalCrossing) {
+        const sideX = x + stepX;
+        const sideY = y + stepY;
+        if ((isWallTile(map, sideX, y) && isWallTile(map, x, sideY)) ||
+            hasWallEdgeBetween(map, x, y, sideX, y) ||
+            hasWallEdgeBetween(map, x, y, x, sideY)) {
+          return false;
+        }
+        x = sideX;
+        y = sideY;
+        crossedX++;
+        crossedY++;
+      } else if (verticalCrossing < horizontalCrossing) {
+        if (hasWallEdgeBetween(map, x, y, x + stepX, y)) return false;
+        x += stepX;
+        crossedX++;
+      } else {
+        if (hasWallEdgeBetween(map, x, y, x, y + stepY)) return false;
+        y += stepY;
+        crossedY++;
+      }
     }
-    if (x === target.x && y === target.y) break;
-    if (map.tiles[y][x].type === "wall") return false;
+
+    if ((x !== target.x || y !== target.y) && isWallTile(map, x, y)) return false;
   }
 
   return true;
