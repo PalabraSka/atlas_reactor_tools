@@ -85,7 +85,7 @@ export function computeFreelancerStats(db, mode = "PvP", range = "all") {
     if (match.date.getTime() < cutoffMs) continue;
 
     gameCount++;
-    const turns = Math.max(0, (match.turns || 0) - 1);
+    const turns = Math.max(0, (match.turns || 0));
 
     const teamsByFreelancer = new Map();
     for (const p of match.players) {
