@@ -488,6 +488,9 @@
 }
 
 .tactical-unit-vision-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
   padding: 7px 9px;
   border: 0;
@@ -497,6 +500,12 @@
   font: 600 10px "DM Mono", monospace;
   text-align: left;
   cursor: pointer;
+}
+
+.tactical-unit-vision-toggle img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
 
 .tactical-unit-vision-toggle:hover,

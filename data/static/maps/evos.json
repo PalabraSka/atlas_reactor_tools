@@ -148,6 +148,74 @@
         "type": "wall"
       },
       {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      }
+    ],
+    [
+      {
+        "type": "wall"
+      },
+      {
+        "type": "wall"
+      },
+      {
         "type": "bush"
       },
       {
@@ -172,13 +240,13 @@
         "type": "normal"
       },
       {
-        "type": "normal"
+        "type": "wall"
       },
       {
-        "type": "normal"
+        "type": "wall"
       },
       {
-        "type": "normal"
+        "type": "wall"
       },
       {
         "type": "normal"
@@ -231,10 +299,10 @@
         "type": "normal"
       },
       {
-        "type": "normal"
+        "type": "wall"
       },
       {
-        "type": "normal"
+        "type": "bush"
       },
       {
         "type": "normal"
@@ -252,10 +320,10 @@
         "type": "normal"
       },
       {
-        "type": "normal"
+        "type": "bush"
       },
       {
-        "type": "normal"
+        "type": "wall"
       },
       {
         "type": "normal"
@@ -367,31 +435,31 @@
         "type": "normal"
       },
       {
-        "type": "wall"
-      },
-      {
-        "type": "bush"
+        "type": "normal"
       },
       {
         "type": "normal"
       },
       {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
+        "type": "normal"
       },
       {
         "type": "normal"
       },
       {
-        "type": "bush"
+        "type": "normal"
       },
       {
-        "type": "wall"
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
+      },
+      {
+        "type": "normal"
       },
       {
         "type": "normal"
@@ -401,74 +469,6 @@
       },
       {
         "type": "semiWall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "wall"
-      }
-    ],
-    [
-      {
-        "type": "wall"
-      },
-      {
-        "type": "wall"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
-      },
-      {
-        "type": "normal"
       },
       {
         "type": "normal"
@@ -1372,16 +1372,6 @@
       "power": "might"
     },
     {
-      "x": 3,
-      "y": 4,
-      "power": "heal"
-    },
-    {
-      "x": 19,
-      "y": 4,
-      "power": "heal"
-    },
-    {
       "x": 11,
       "y": 17,
       "power": "heal"
@@ -1415,6 +1405,16 @@
       "x": 11,
       "y": 13,
       "power": "xRay"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "power": "heal"
+    },
+    {
+      "x": 19,
+      "y": 5,
+      "power": "heal"
     }
   ],
   "powerupRules": {
@@ -1821,18 +1821,6 @@
         "y": 3
       },
       {
-        "x": 20,
-        "y": 2
-      },
-      {
-        "x": 19,
-        "y": 2
-      },
-      {
-        "x": 18,
-        "y": 2
-      },
-      {
         "x": 17,
         "y": 2
       },
@@ -1923,10 +1911,6 @@
       {
         "x": 18,
         "y": 7
-      },
-      {
-        "x": 18,
-        "y": 6
       },
       {
         "x": 17,
@@ -1987,22 +1971,14 @@
       {
         "x": 14,
         "y": 13
+      },
+      {
+        "x": 18,
+        "y": 5
       }
     ],
     "B": [
       {
-        "x": 2,
-        "y": 2
-      },
-      {
-        "x": 3,
-        "y": 2
-      },
-      {
-        "x": 4,
-        "y": 2
-      },
-      {
         "x": 4,
         "y": 3
       },
@@ -2040,10 +2016,6 @@
       },
       {
         "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
         "y": 6
       },
       {
@@ -2481,22 +2453,14 @@
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 4,
+        "y": 5
       }
     ]
   },
   "edges": [
-    {
-      "x": 4,
-      "y": 4,
-      "edge": "east",
-      "type": "halfCover"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "edge": "south",
-      "type": "halfCover"
-    },
     {
       "x": 7,
       "y": 6,
@@ -2552,18 +2516,6 @@
       "type": "halfCover"
     },
     {
-      "x": 17,
-      "y": 4,
-      "edge": "east",
-      "type": "halfCover"
-    },
-    {
-      "x": 19,
-      "y": 5,
-      "edge": "south",
-      "type": "halfCover"
-    },
-    {
       "x": 12,
       "y": 9,
       "edge": "east",
@@ -2638,18 +2590,6 @@
     {
       "x": 4,
       "y": 5,
-      "edge": "south",
-      "type": "halfCover"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "edge": "east",
-      "type": "halfCover"
-    },
-    {
-      "x": 4,
-      "y": 4,
       "edge": "south",
       "type": "halfCover"
     },
@@ -2733,19 +2673,55 @@
     },
     {
       "x": 18,
-      "y": 4,
+      "y": 5,
       "edge": "south",
       "type": "halfCover"
     },
     {
-      "x": 18,
-      "y": 5,
+      "x": 3,
+      "y": 6,
+      "edge": "south",
+      "type": "halfCover"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "edge": "south",
+      "type": "halfCover"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "edge": "east",
+      "type": "halfCover"
+    },
+    {
+      "x": 3,
+      "y": 6,
       "edge": "east",
       "type": "halfCover"
     },
     {
       "x": 18,
-      "y": 5,
+      "y": 6,
+      "edge": "east",
+      "type": "halfCover"
+    },
+    {
+      "x": 17,
+      "y": 6,
+      "edge": "east",
+      "type": "halfCover"
+    },
+    {
+      "x": 18,
+      "y": 6,
+      "edge": "south",
+      "type": "halfCover"
+    },
+    {
+      "x": 19,
+      "y": 6,
       "edge": "south",
       "type": "halfCover"
     }

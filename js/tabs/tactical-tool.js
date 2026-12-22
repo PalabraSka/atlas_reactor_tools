@@ -233,6 +233,13 @@ function fitMapToViewport() {
   grid.style.setProperty("--tile-size", `${tileSize}px`);
 }
 
+function isWallTile(map, x, y) {
+  const type = map.tiles[y][x].type;
+  return type === "wall" ||
+    (type === "semiWall" &&
+      (x === 0 || y === 0 || x === map.width - 1 || y === map.height - 1));
+}
+
 function hasWallEdgeBetween(map, x, y, nextX, nextY) {
   const edgeX = Math.min(x, nextX);
   const edgeY = Math.min(y, nextY);
@@ -243,10 +250,6 @@ function hasWallEdgeBetween(map, x, y, nextX, nextY) {
     candidate.y === edgeY &&
     candidate.edge === edge
   );
-}
-
-function isWallTile(map, x, y) {
-  return map.tiles[y][x].type === "wall";
 }
 
 function hasClearLineOfSight(map, origin, target) {
@@ -277,13 +280,9 @@ function hasClearLineOfSight(map, origin, target) {
       if (verticalCrossing === horizontalCrossing) {
         const sideX = x + stepX;
         const sideY = y + stepY;
-        if ((isWallTile(map, sideX, y) && isWallTile(map, x, sideY)) ||
-            hasWallEdgeBetween(map, x, y, sideX, y) ||
-            hasWallEdgeBetween(map, x, y, x, sideY)) {
-          return false;
-        }
-        x = sideX;
-        y = sideY;
+        if (isWallTile(map, sideX, y) && isWallTile(map, x, sideY)) return false;
+        x += stepX;
+        y += stepY;
         crossedX++;
         crossedY++;
       } else if (verticalCrossing < horizontalCrossing) {
@@ -354,7 +353,13 @@ function openUnitContextMenu(unit, portrait) {
   toggleButton.className = "tactical-unit-vision-toggle";
   toggleButton.type = "button";
   toggleButton.setAttribute("aria-pressed", String(Boolean(unit.visionEnabled)));
-  toggleButton.textContent = unit.visionEnabled ? "Hide vision lines" : "Show vision lines";
+  const visionIcon = document.createElement("img");
+  visionIcon.src = "assets/icons/vision.webp";
+  visionIcon.alt = "";
+  visionIcon.setAttribute("aria-hidden", "true");
+  const toggleLabel = document.createElement("span");
+  toggleLabel.textContent = unit.visionEnabled ? "Hide vision lines" : "Show vision lines";
+  toggleButton.append(visionIcon, toggleLabel);
   toggleButton.addEventListener("click", () => {
     unit.visionEnabled = !unit.visionEnabled;
     closeUnitContextMenu();
